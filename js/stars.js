@@ -20,7 +20,7 @@ export function createStars(rating, size = 24) {
             role="img"
             aria-label="${safeRating.toFixed(1)} out of 5 stars">
 
-        <div class="flex text-gray-300">
+        <div class="flex text-charcoal/25">
             ${stars}
         </div>
 

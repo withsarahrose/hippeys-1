@@ -57,7 +57,7 @@ function setUp(map, towns) {
     const say = town => {
         const link = document.createElement("a");
         link.href = `./where-to-buy.html?q=${encodeURIComponent(town.city)}#stores`;
-        link.className = "inline-flex items-center min-h-11 font-bold text-navy underline underline-offset-4 decoration-rust";
+        link.className = "inline-flex items-center min-h-11 font-secondary font-bold text-navy underline underline-offset-4 decoration-rust";
         link.textContent = `${town.name}: ${town.stores} ${town.stores === 1 ? "store" : "stores"}`;
         caption.replaceChildren(link);
     };

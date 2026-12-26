@@ -12,7 +12,16 @@
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
-    <title>Factory Sale</title>
+    <title>Factory Sale | Hippey’s</title>
+    <meta name="description" content="Hot dogs straight from the smokehouse, marked down, at 350 Railroad St in Denver, PA. Cash only. Get the next sale date first.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hippey’s">
+    <meta property="og:title" content="Factory Sale | Hippey’s">
+    <meta property="og:description" content="Hot dogs straight from the smokehouse, marked down, at 350 Railroad St in Denver, PA. Cash only. Get the next sale date first.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- TODO: add canonical, og:url and og:image (assets/share.jpg) once the live address is set. They need the full https:// link -->
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <link rel="apple-touch-icon" href="./assets/icon.png">
 </head>
 <body>
     <main-layout>
@@ -20,20 +29,9 @@
                 min-h-[18rem] md:min-h-[clamp(350px,40vw,500px)]
                 bg-navy bg-cover bg-center bg-no-repeat relative isolate
                 flex flex-col justify-end
-                px-5 sm:px-10 lg:px-20
-                pt-16 md:pt-40 pb-6 md:pb-8
-                before:absolute before:inset-0
-                before:content-['']
-                before:bg-linear-to-b
-                before:from-transparent
-                before:from-0%
-                before:via-navy/75
-                before:via-25% md:before:via-45%
-                before:to-navy
-                before:to-100%
-                before:-z-10
-                before:pointer-events-none">
-            <div class="relative text-white w-full">
+                pt-16 md:pt-40 pb-6 md:pb-8">
+            <div class="scrim [--ease:25%] md:[--ease:45%] absolute inset-0 -z-10 pointer-events-none"></div>
+            <div class="text-white w-full max-w-7xl mx-auto px-6 lg:px-12">
                 <h1 class="font-heading text-title leading-tight">
                     Factory sale on Railroad Street
                 </h1>
@@ -46,7 +44,7 @@
             </div>
         </section>
         <section class="bg-cream flex flex-col items-center justify-center
-                        px-5 sm:px-8 lg:px-10 py-10 md:py-16 lg:py-20">
+                        px-6 lg:px-12 py-10 md:py-16 lg:py-20">
             <div class="border border-navy/40 border-t-4 border-t-rust
                         w-full max-w-250 px-5 sm:px-8 lg:px-10 py-5">
                 <p class="text-body text-rust font-secondary font-bold">
@@ -83,13 +81,13 @@
                 </div>
             </div>
         </section>
-        <section id="notify" class="bg-navy flex flex-col items-center justify-center py-8 gap-2">
-            <h2 class="font-heading text-white text-headline text-center px-6">
+        <section id="notify" class="bg-navy flex flex-col items-center justify-center px-6 py-8 gap-2">
+            <h2 class="font-heading text-white text-headline text-center">
                 Get the next date first
             </h2>
             <div class="flex w-full gap-5">
                 <form class="flex flex-col md:flex-row justify-center
-                    items-stretch gap-4 w-4/5 md:w-full max-w-180 mx-auto">
+                    items-stretch gap-4 w-full max-w-180 mx-auto">
                     <!-- First name -->
                     <input
                         type="text"
@@ -100,8 +98,7 @@
                         required
                         class="w-full md:flex-1 min-w-0 px-4 py-3
                             bg-cream border border-cream/50
-                            text-body
-                            focus:outline-none focus:border-cream
+                            text-body placeholder:text-charcoal/75
                             transition-colors duration-300"
                     />
                     <!-- Email address -->
@@ -114,24 +111,14 @@
                         required
                         class="w-full md:flex-1 min-w-0 px-4 py-3
                             bg-cream border border-cream/50
-                            text-body
-                            focus:outline-none focus:border-cream
+                            text-body placeholder:text-charcoal/75
                             transition-colors duration-300"
                     />
                     <!-- Submit button -->
                     <button
                         type="submit"
-                        class="relative isolate inline-flex items-center justify-center
-                                overflow-hidden border border-rust bg-rust
-                                px-[min(2rem,6vw)] md:px-8 py-3 font-secondary font-bold text-body
-                                text-white sm:whitespace-nowrap cursor-pointer
-                                transition-colors duration-300
-                                before:absolute before:inset-0 before:z-0
-                                before:scale-0 before:bg-cream before:content-['']
-                                before:transition-transform before:duration-300
-                                hover:border-cream hover:text-navy
-                                hover:before:scale-100">
-                        <span class="relative z-10">Notify Me &rarr;</span>
+                        class="btn btn-accent hover:border-cream sm:whitespace-nowrap">
+                        <span>Notify me</span>
                     </button>
                 </form>    
             </div>
@@ -140,8 +127,8 @@
             </p>
             <a href="https://www.facebook.com/HippeysMeats" class="inline-flex items-center min-h-11 text-body text-white underline underline-offset-4 decoration-rust-light">Follow us on Facebook for sale dates</a>
         </section>
-        <section class="bg-cream px-6 py-12 md:py-16">
-            <div class="max-w-6xl mx-auto">
+        <section class="bg-cream px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto">
                 <!-- Section heading -->
                 <h2 class="font-heading text-navy
                         text-headline mb-8">
@@ -196,28 +183,15 @@
                         <a href="https://www.google.com/maps/dir/?api=1&destination=Denver+Meat+Company+Denver+PA"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="w-fit relative isolate inline-flex
-                                overflow-hidden border border-rust bg-rust
-                                px-8 py-3 mt-6
-                                font-secondary font-bold text-body text-white
-                                transition-colors duration-300
-                                before:absolute before:inset-0 before:z-0
-                                before:scale-0 before:bg-navy
-                                before:content-['']
-                                before:transition-transform
-                                before:duration-300
-                                hover:border-navy hover:text-cream
-                                hover:before:scale-100">
-                            <span class="relative z-10">
-                                Get directions &rarr;
-                            </span>
+                        class="btn btn-accent mt-6">
+                            <span>Get directions &rarr;</span>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="bg-cream px-6 py-12 md:py-16">
-            <div class="max-w-6xl mx-auto">
+        <section class="bg-cream px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto">
                 <div class="bg-parchment border border-navy/40
                             px-6 py-8 lg:px-10
                             flex flex-col lg:flex-row
@@ -235,38 +209,13 @@
                                 lg:border-l lg:border-navy/30 lg:pl-8">
                         <!-- Primary button -->
                         <a href="./where-to-buy.html"
-                        class="relative isolate inline-flex
-                                items-center justify-center overflow-hidden
-                                border border-navy bg-navy px-8 py-3
-                                font-secondary text-body
-                                text-cream whitespace-nowrap
-                                transition-colors duration-300
-                                before:absolute before:inset-0 before:z-0
-                                before:scale-0 before:bg-rust
-                                before:content-['']
-                                before:transition-transform before:duration-300
-                                hover:border-rust hover:text-cream
-                                hover:before:scale-100">
-                            <span class="relative z-10">
-                                Other places to buy &rarr;
-                            </span>
+                        class="btn btn-nav whitespace-nowrap">
+                            <span>Other places to buy &rarr;</span>
                         </a>
                         <!-- Secondary button -->
                         <a href="./products.html"
-                        class="relative isolate inline-flex
-                                items-center justify-center overflow-hidden
-                                border border-navy bg-transparent px-8 py-3
-                                font-secondary text-body
-                                text-navy whitespace-nowrap
-                                transition-colors duration-300
-                                before:absolute before:inset-0 before:z-0
-                                before:scale-0 before:bg-navy
-                                before:content-['']
-                                before:transition-transform before:duration-300
-                                hover:text-cream hover:before:scale-100">
-                            <span class="relative z-10">
-                                See the meats &rarr;
-                            </span>
+                        class="btn btn-secondary whitespace-nowrap">
+                            <span>See the meats &rarr;</span>
                         </a>
                     </div>
                 </div>

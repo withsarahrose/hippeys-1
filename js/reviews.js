@@ -130,11 +130,9 @@ function createReviewCard(review) {
     card.querySelector("[data-initials]").textContent =
         initials;
 
-    // Prefer town on the dedicated Reviews page
+    // Prefer the town, then the product
     card.querySelector("[data-product]").textContent =
-        layout === "grid"
-            ? review.town || review.product || ""
-            : review.product || review.town || "";
+        review.town || review.product || "";
 
     // Generate dynamic fractional stars
     const stars = card.querySelector("[data-rating]");
