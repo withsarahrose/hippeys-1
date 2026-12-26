@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="preload" as="image" href="./assets/photos/mascot.webp">
+    <script src="js/dogs.js" defer blocking="render"></script>
+    <script src="js/layout.js" defer blocking="render"></script>
+    <title>Areas We Serve | Hippey's Meats in Lancaster County, PA</title>
+    <meta name="description" content="Hippey's ring bologna, franks and meat sticks are made in Denver, PA and sold across Lancaster County: Ronks, Ephrata, Cocalico, Stevens and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hippey’s">
+    <meta property="og:title" content="Areas We Serve | Hippey's Meats in Lancaster County, PA">
+    <meta property="og:description" content="Hippey's ring bologna, franks and meat sticks are made in Denver, PA and sold across Lancaster County: Ronks, Ephrata, Cocalico, Stevens and more.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- TODO: add canonical, og:url and og:image (assets/share.jpg) once the live address is set. They need the full https:// link -->
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <link rel="apple-touch-icon" href="./assets/icon.png">
+</head>
+<body>
+    <main-layout>
+        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
+            <h1 class="text-title text-navy font-heading text-balance">Made in Denver.<br>Sold across Lancaster County.</h1>
+            <p class="text-body mt-4">Find out where Hippey's is sold near you.</p>
+        </section>
+        <section aria-label="Areas we serve" class="bg-cream py-12 md:py-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-3 *:min-w-0 gap-4 lg:gap-6">
+                <a href="./service-area/denver.html" class="group flex flex-col items-start gap-2 bg-white border border-charcoal/20 p-6">
+                    <h2 class="font-heading text-subhead leading-tight text-navy">Denver</h2>
+                    <p class="text-body mb-2 text-charcoal">Try Weaver’s Market on North Reading Road.</p>
+                    <span class="mt-auto font-secondary font-bold text-body text-navy group-hover:text-rust transition-colors">See Denver <span aria-hidden="true" class="text-rust">&rarr;</span></span>
+                </a>
+                <a href="./service-area/ronks.html" class="group flex flex-col items-start gap-2 bg-white border border-charcoal/20 p-6">
+                    <h2 class="font-heading text-subhead leading-tight text-navy">Ronks</h2>
+                    <p class="text-body mb-2 text-charcoal">Stop by Fairview Groceries on Paradise Lane.</p>
+                    <span class="mt-auto font-secondary font-bold text-body text-navy group-hover:text-rust transition-colors">See Ronks <span aria-hidden="true" class="text-rust">&rarr;</span></span>
+                </a>
+                <a href="./service-area/lancaster-county.html" class="group flex flex-col items-start gap-2 bg-white border border-charcoal/20 p-6">
+                    <h2 class="font-heading text-subhead leading-tight text-navy">Lancaster County</h2>
+                    <p class="text-body mb-2 text-charcoal">Explore stores in and around Lancaster.</p>
+                    <span class="mt-auto font-secondary font-bold text-body text-navy group-hover:text-rust transition-colors">See Lancaster County <span aria-hidden="true" class="text-rust">&rarr;</span></span>
+                </a>
+                <a href="./service-area/ephrata.html" class="group flex flex-col items-start gap-2 bg-white border border-charcoal/20 p-6">
+                    <h2 class="font-heading text-subhead leading-tight text-navy">Ephrata</h2>
+                    <p class="text-body mb-2 text-charcoal">Find Hippey’s at Weis Markets or Redner’s.</p>
+                    <span class="mt-auto font-secondary font-bold text-body text-navy group-hover:text-rust transition-colors">See Ephrata <span aria-hidden="true" class="text-rust">&rarr;</span></span>
+                </a>
+                <a href="./service-area/cocalico.html" class="group flex flex-col items-start gap-2 bg-white border border-charcoal/20 p-6">
+                    <h2 class="font-heading text-subhead leading-tight text-navy">Cocalico</h2>
+                    <p class="text-body mb-2 text-charcoal">Check nearby markets in Denver and Reinholds.</p>
+                    <span class="mt-auto font-secondary font-bold text-body text-navy group-hover:text-rust transition-colors">See Cocalico <span aria-hidden="true" class="text-rust">&rarr;</span></span>
+                </a>
+                <a href="./service-area/stevens.html" class="group flex flex-col items-start gap-2 bg-white border border-charcoal/20 p-6">
+                    <h2 class="font-heading text-subhead leading-tight text-navy">Stevens</h2>
+                    <p class="text-body mb-2 text-charcoal">Look for Hippey’s at Weis Markets in nearby Ephrata.</p>
+                    <span class="mt-auto font-secondary font-bold text-body text-navy group-hover:text-rust transition-colors">See Stevens <span aria-hidden="true" class="text-rust">&rarr;</span></span>
+                </a>
+            </div>
+        </section>
+        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
+            <a href="./where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
+            <a href="./products.html" class="inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline underline-offset-4 decoration-rust">Our meats</a>
+        </nav>
+    </main-layout>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fonts and styles load before the page is drawn, so it never shows unstyled -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="preload" as="image" href="/assets/photos/mascot.webp">
+    <script src="/js/dogs.js" defer blocking="render"></script>
+    <script src="/js/layout.js" defer blocking="render"></script>
+    <title>Meat Packing Products in Ephrata PA | Denver Meat, Co.</title>
+    <meta name="description" content="Searching for quality meat packing products in Ephrata PA? At Denver Meat, Co., we offer the highest quality meat products through generations...">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hippey’s">
+    <meta property="og:title" content="Meat Packing Products in Ephrata PA | Denver Meat, Co.">
+    <meta property="og:description" content="Searching for quality meat packing products in Ephrata PA? At Denver Meat, Co., we offer the highest quality meat products through generations...">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- TODO: add canonical, og:url and og:image (assets/share.jpg) once the live address is set. They need the full https:// link -->
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
+</head>
+<body>
+    <main-layout>
+        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
+            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">All meats made just down the road from Ephrata, PA</h1>
+            <p class="max-w-3xl mx-auto text-body mt-6">Hippey’s has been making all our meats on Railroad Street in Denver, PA since 1969, a short drive from Ephrata. Our meats are smoked over real hickory, tied by hand and on the shelf at stores where Ephrata families already shop.</p>
+        </section>
+        <section aria-label="Local favorites" class="bg-cream px-6 py-12 md:py-16">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 items-center gap-8">
+                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
+                    <li><span aria-hidden="true" class="text-rust">&bull;</span> Made in Denver, PA</li>
+                    <li><span aria-hidden="true" class="text-rust">&bull;</span> Real hickory smoke</li>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <li><span aria-hidden="true" class="text-rust">&bull;</span> Sold at Weis Markets and Redner’s Warehouse Market</li>
+                </ul>
+                <a href="../products.html" class="group block bg-white border border-charcoal/20">
+                    <img src="/assets/photos/table-spread.webp" alt="A picnic spread with Hippey’s hot dogs" class="w-full aspect-video object-cover">
+                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore All meats <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
+                </a>
+            </div>
+        </section>
+        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
+            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
+            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
+            <a href="../index.html#contact" class="btn btn-secondary"><span>Contact</span></a>
+        </nav>
+    </main-layout>
+</body>
+</html>

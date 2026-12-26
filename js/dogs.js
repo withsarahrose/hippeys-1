@@ -59,7 +59,7 @@ const PARTS = `<svg class="absolute size-0" aria-hidden="true"><defs>
     <clipPath id="hd-clip-cape"><path d="M316 140H512V240H400L326 200 316 196Z"/></clipPath>
     <clipPath id="hd-clip-a"><path d="M96 383H197V462H96Z"/></clipPath>
     <clipPath id="hd-clip-b"><path d="M243 382H304V492H243Z"/></clipPath>
-    <image id="hd-img" href="./assets/photos/mascot.webp" width="512" height="512"/>
+    <image id="hd-img" href="/assets/photos/mascot.webp" width="512" height="512"/>
     <g id="hd-body"><use href="#hd-img" clip-path="url(#hd-clip-body)"/></g>
     <g id="hd-cape"><use href="#hd-img" clip-path="url(#hd-clip-cape)"/></g>
     <g id="hd-a"><use href="#hd-img" clip-path="url(#hd-clip-a)"/></g>
@@ -81,8 +81,8 @@ window.drawHotDog = drawDog; // js/store-map.js
 window.hotDogStage = () =>
     `<div class="hd-stage" aria-hidden="true">
         <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#E6CF9E" d="M0 92C160 34 300 40 470 84S800 20 990 58s300 24 450-20V200H0Z"/><path fill="#DDBF86" d="M0 142c200-54 380-42 560-8s420-62 880-10v76H0Z"/></svg>
-        <img class="scene-plant" src="./assets/scenes/plant.webp" alt="" width="1000" height="475" loading="lazy">
-        <img class="scene-truck" src="./assets/scenes/truck.webp" alt="" width="458" height="290" loading="lazy">
+        <img class="scene-plant" src="/assets/scenes/plant.webp" alt="" width="1000" height="475" loading="lazy">
+        <img class="scene-truck" src="/assets/scenes/truck.webp" alt="" width="458" height="290" loading="lazy">
         ${(PAGES[pageName(location.pathname)] ?? ["dance"]).map(drawDog).join("")}</div>`;
 
 document.body.insertAdjacentHTML("afterbegin", PARTS);
