@@ -16,9 +16,18 @@
     <script src="js/store-map.js" type="module"></script>
     <script src="js/google-reviews.js" type="module"></script>
     <script src="js/facebook-phone.js" type="module"></script>
-    <title>Denver Meat Co.</title>
+    <title>Hippey’s | Smoked meats made in Denver, PA</title>
+    <meta name="description" content="Franks, meat sticks and ring bologna, smoked over real hickory in Denver, PA. Same recipe, same building since 1969.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hippey’s">
+    <meta property="og:title" content="Hippey’s | Smoked meats made in Denver, PA">
+    <meta property="og:description" content="Franks, meat sticks and ring bologna, smoked over real hickory in Denver, PA. Same recipe, same building since 1969.">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- TODO: add canonical, og:url and og:image (assets/share.jpg) once the live address is set. They need the full https:// link -->
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+    <link rel="apple-touch-icon" href="./assets/icon.png">
 </head>
-<body class="min-h-screen">
+<body class="min-h-svh">
     <main-layout class="flex flex-1 flex-col">
         <section id="hero" class="bg-cream overflow-x-clip">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 py-6 lg:py-8 grid md:grid-cols-[1.2fr_1fr] items-center gap-x-8 gap-y-6">
@@ -62,7 +71,7 @@
                         <text x="80" y="97" text-anchor="middle" font-size="26" class="font-heading" fill="currentColor">1969</text>
                     </svg>
                     <a href="./franks.html" class="plate-note">
-                        <strong class="block text-body leading-tight text-rust">#1 in the country</strong>
+                        <strong class="block text-body leading-tight font-secondary text-rust">#1 in the country</strong>
                         Chili Cheese Franks, The Daily Meal, July 2025
                     </a>
                 </div>
@@ -149,11 +158,11 @@
             </ul>
         </section>
         <section id="testimonials" class="bg-cream py-8 lg:py-10">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-center gap-6 md:gap-10 lg:gap-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10 lg:gap-16">
                 <div class="flex flex-col items-start gap-3 min-w-0 md:w-5/12">
                     <p class="eyebrow">What people say</p>
                     <h2 class="font-heading text-headline leading-tight text-navy">Good meat. Good words.</h2>
-                    <blockquote class="text-subhead leading-snug italic">
+                    <blockquote class="hang-quote text-subhead leading-snug italic">
                         “The best hot dogs I've ever tasted.”
                         <footer class="mt-2 text-body not-italic">The Daily Meal, on our Chili Cheese Franks</footer>
                     </blockquote>

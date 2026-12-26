@@ -128,7 +128,7 @@ class MainLayout extends HTMLElement {
                                 <p>350 Railroad St.<br>Denver, PA 17517</p>
                                 <p class="mt-2">
                                     <a href="tel:+17173366577" class="footer-link">717-336-6577</a><br class="pointer-coarse:hidden">
-                                    <a href="mailto:mattf@hippeysmeats.com" class="footer-link wrap-anywhere">mattf@hippeysmeats.com</a>
+                                    <a href="mailto:mattf@hippeysmeats.com" class="footer-link wrap-anywhere">mattf@<wbr>hippeysmeats.com</a>
                                 </p>
                             </address>
                         </div>
@@ -149,7 +149,7 @@ ${hasOwnForm ? "" : `
                                 class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
                                     text-navy font-body text-body placeholder:text-charcoal/75"
                             >
-                            <button type="submit" class="btn btn-accent shrink-0">
+                            <button type="submit" class="btn btn-accent hover:border-cream shrink-0">
                                 <span>Notify me</span>
                             </button>
                         </span>

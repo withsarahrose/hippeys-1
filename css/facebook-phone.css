@@ -3,7 +3,7 @@
     /* Sizes are in px because Facebook's feed is: in rem, the phone outgrows it when text is set larger */
     facebook-phone { @apply relative block shrink-0 w-[300px] h-[580px] mt-[92px] p-[10px] rounded-[40px] bg-navy shadow-xl; }
     .phone-screen { @apply relative w-[280px] h-[560px] overflow-hidden rounded-[30px] bg-white; }
-    .phone-screen a { @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-body font-bold text-navy underline underline-offset-4; }
+    .phone-screen a { @apply absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-body font-secondary font-bold text-navy underline underline-offset-4; }
     .phone-screen img { @apply w-40 h-auto; }
     .phone-screen iframe { @apply relative block border-0; }
 

@@ -266,8 +266,12 @@ body {
         overflow-wrap: break-word;
     }
 
-    :focus-visible {
+    /* Two colors, so the ring shows on cream, navy, rust and photos.
+       Skipped on <main>, which only takes focus from the skip link */
+    :focus-visible:not(main) {
+        outline: 2px solid var(--color-navy);
         outline-offset: 2px;
+        box-shadow: 0 0 0 6px var(--color-cream);
     }
 }
 
@@ -287,6 +291,26 @@ body {
     .nav-link {
         @apply py-1 underline-offset-4 decoration-rust hover:underline
             aria-[current=page]:underline aria-[current=page]:decoration-2;
+    }
+
+    /* The opening mark hangs in the margin, so the lines share one edge.
+       The number is the width of Unna Italic's curly quote */
+    .hang-quote { text-indent: -0.37em; }
+    .hang-quote > * { text-indent: 0; }
+    @supports (hanging-punctuation: first) {
+        .hang-quote { text-indent: 0; hanging-punctuation: first; }
+    }
+
+    /* Navy fade over a photo, eased so no line shows where it starts */
+    .scrim {
+        --navy: 15 34 64;
+        background: linear-gradient(to bottom,
+            rgb(var(--navy) / 0) 0%, rgb(var(--navy) / 0.04) calc(var(--ease) * 0.1),
+            rgb(var(--navy) / 0.15) calc(var(--ease) * 0.25), rgb(var(--navy) / 0.35) calc(var(--ease) * 0.45),
+            rgb(var(--navy) / 0.58) calc(var(--ease) * 0.7), rgb(var(--navy) / 0.75) var(--ease),
+            rgb(var(--navy) / 0.86) calc(var(--ease) + (100% - var(--ease)) * 0.4),
+            rgb(var(--navy) / 0.96) calc(var(--ease) + (100% - var(--ease)) * 0.75),
+            rgb(var(--navy)) 100%);
     }
 
     /* Phone menu: a full-screen panel that drops from the top */
