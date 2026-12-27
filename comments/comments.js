@@ -7,6 +7,7 @@ const PAGES = {
     "index": "Home", "products": "Our Meats", "ring-bologna": "Ring Bologna", "franks": "Franks",
     "meat-sticks": "Meat Sticks", "how-we-make-it": "How We Make It", "our-story": "Our Story",
     "reviews": "Reviews", "wholesale": "For Retailers", "where-to-buy": "Where to Buy", "factory-sale": "Factory Sale",
+    "privacy-policy": "Privacy Policy", "cookie-policy": "Cookie Policy", "terms-of-use": "Terms of Use",
 };
 // A double-click here already means something else
 const BUSY = "a, button, input, select, textarea, label, summary, iframe, dialog, .leaflet-container";

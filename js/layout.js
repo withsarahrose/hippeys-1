@@ -156,11 +156,14 @@ ${hasOwnForm ? "" : `
                     </form>`}
 
                     <!-- Areas we serve: link each one once its page exists -->
-                    <!-- TODO: add Privacy Policy, Cookie Policy and Instagram links once their URLs exist -->
+                    <!-- TODO: add an Instagram link once its URL exists -->
                     <div class="mt-6 pt-4 border-t border-parchment/25 flex flex-col lg:flex-row justify-between lg:items-center gap-x-8 gap-y-2 text-small">
                         <p>Serving Denver, Pittsburgh, Philadelphia, Baltimore, Washington, D.C. and New York</p>
                         <p class="flex flex-wrap items-center gap-x-5">
                             <span>© 2026 Denver Meat Co.</span>
+                            <a href="/privacy-policy.html" class="footer-link inline-flex items-center min-h-11">Privacy Policy</a>
+                            <a href="/cookie-policy.html" class="footer-link inline-flex items-center min-h-11">Cookie Policy</a>
+                            <a href="/terms-of-use.html" class="footer-link inline-flex items-center min-h-11">Terms of Use</a>
                             <a href="https://www.facebook.com/HippeysMeats" class="footer-link inline-flex items-center gap-2 min-h-11">
                                 <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.6-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
                                 Facebook
