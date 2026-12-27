@@ -10,8 +10,8 @@ class MainLayout extends HTMLElement {
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-(--header-height) py-2
                             flex flex-wrap items-center justify-between gap-x-3 xl:gap-x-8">
                     <!-- Logo -->
-                    <a href="./index.html" class="shrink-0">
-                        <img src="./assets/photos/logo.webp"
+                    <a href="/index.html" class="shrink-0">
+                        <img src="/assets/photos/logo.webp"
                             alt="Denver Meat Co. — Hippey's"
                             width="1842" height="854"
                             class="w-[min(6rem,26vw)] xs:w-28 lg:w-36 xl:w-41 h-auto">
@@ -20,16 +20,16 @@ class MainLayout extends HTMLElement {
                     <nav aria-label="Main"
                         class="hidden lg:flex items-center gap-x-4 xl:gap-x-8 ms-auto
                                 font-secondary text-body text-navy">
-                        <a href="./products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
-                        <a href="./how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
-                        <a href="./our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
-                        <a href="./reviews.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Reviews</a>
-                        <a href="./wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
-                        <a href="#contact" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
+                        <a href="/products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
+                        <a href="/how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
+                        <a href="/our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
+                        <a href="/reviews.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Reviews</a>
+                        <a href="/wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
+                        <a href="/contact.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
                     </nav>
                     <!-- Main action, then the menu button on phones and tablets -->
                     <div class="flex items-center gap-2 xs:gap-4 font-secondary text-navy">
-                        <a href="./where-to-buy.html" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
+                        <a href="/where-to-buy.html" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
                             <span>Where to Buy</span>
                         </a>
                         <button type="button" id="menu-open"
@@ -51,8 +51,8 @@ class MainLayout extends HTMLElement {
                     <div class="min-h-full flex flex-col px-6 pb-8">
                         <div class="sticky top-0 z-10 -mx-6 px-6 py-3 bg-navy
                                     flex items-center justify-between gap-4">
-                            <a href="./index.html" class="w-[min(8rem,36vw)] shrink-0">
-                                <img src="./assets/photos/logo.webp"
+                            <a href="/index.html" class="w-[min(8rem,36vw)] shrink-0">
+                                <img src="/assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854"
                                     class="w-full h-auto">
@@ -69,19 +69,19 @@ class MainLayout extends HTMLElement {
                             </button>
                         </div>
                         <nav aria-label="Main" class="curtain-nav">
-                        <a href="./products.html" class="curtain-link">Our Meats</a>
-                        <a href="./how-we-make-it.html" class="curtain-link">How We Make It</a>
-                        <a href="./our-story.html" class="curtain-link">Our Story</a>
-                        <a href="./reviews.html" class="curtain-link">Reviews</a>
-                        <a href="./wholesale.html" class="curtain-link">For Retailers</a>
+                        <a href="/products.html" class="curtain-link">Our Meats</a>
+                        <a href="/how-we-make-it.html" class="curtain-link">How We Make It</a>
+                        <a href="/our-story.html" class="curtain-link">Our Story</a>
+                        <a href="/reviews.html" class="curtain-link">Reviews</a>
+                        <a href="/wholesale.html" class="curtain-link">For Retailers</a>
                         </nav>
                         <div class="curtain-foot">
-                            <a href="./where-to-buy.html" class="btn btn-secondary">
+                            <a href="/where-to-buy.html" class="btn btn-secondary">
                                 <span>Where to Buy</span>
                             </a>
                             <div class="flex flex-wrap justify-between gap-x-6 text-body">
                                 <a href="tel:+17173366577" class="footer-link py-2.5">Call 717-336-6577</a>
-                                <a href="#contact" class="footer-link py-2.5">Contact</a>
+                                <a href="/contact.html" class="footer-link py-2.5">Contact</a>
                             </div>
                         </div>
                     </div>
@@ -101,8 +101,8 @@ class MainLayout extends HTMLElement {
 
                         <!-- Brand statement -->
                         <div class="col-span-2 lg:col-span-1 flex items-center lg:items-start gap-4 lg:gap-6">
-                            <a href="./index.html" class="w-28 md:w-44 shrink-0">
-                                <img src="./assets/photos/logo.webp"
+                            <a href="/index.html" class="w-28 md:w-44 shrink-0">
+                                <img src="/assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854" loading="lazy"
                                     class="w-full h-auto">
@@ -114,11 +114,11 @@ class MainLayout extends HTMLElement {
                             <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Explore</h2>
                             <!-- TODO: add a Blog link once that page exists -->
                             <ul class="text-body">
-                                <li><a href="./where-to-buy.html" class="footer-link">Where to Buy</a></li>
-                                <li><a href="./factory-sale.html" class="footer-link">Factory Sale</a></li>
-                                <li><a href="./products.html#faq" class="footer-link">FAQs</a></li>
-                                <li><a href="./reviews.html" class="footer-link">Reviews</a></li>
-                                <li><a href="./wholesale.html" class="footer-link">For Retailers</a></li>
+                                <li><a href="/where-to-buy.html" class="footer-link">Where to Buy</a></li>
+                                <li><a href="/factory-sale.html" class="footer-link">Factory Sale</a></li>
+                                <li><a href="/faqs.html" class="footer-link">FAQs</a></li>
+                                <li><a href="/reviews.html" class="footer-link">Reviews</a></li>
+                                <li><a href="/wholesale.html" class="footer-link">For Retailers</a></li>
                             </ul>
                         </nav>
                         <!-- Contact information -->
@@ -178,7 +178,7 @@ ${hasOwnForm ? "" : `
         const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
 
         this.querySelectorAll("header a").forEach(link => {
-            if (link.getAttribute("href") === `./${page}.html`) {
+            if (link.getAttribute("href") === `/${page}.html`) {
                 link.setAttribute("aria-current", "page");
             }
         });
