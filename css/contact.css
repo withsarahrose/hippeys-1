@@ -1,0 +1,57 @@
+/* Contact page: title and pack line-up, then cards and map beside the form */
+@layer components {
+    .contact-top { @apply relative isolate overflow-clip bg-parchment pt-10 md:pt-14 text-center; }
+    .contact-title { @apply flex flex-col items-center font-heading text-display text-navy; }
+    .contact-title span { @apply block leading-none; }
+    .contact-title span + span { @apply mt-1 px-5 pt-1 pb-3 bg-rust text-cream -rotate-4; }
+
+    /* Packs overlap and sit a little below the edge, like a shelf. Wider than a
+       phone on purpose: the outer packs run off both sides */
+    .line-up { @apply grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end mt-8 md:mt-10; --tall: clamp(8rem, 17vw, 15rem); height: var(--tall); }
+    .line-side { @apply flex items-end; }
+    .line-pack {
+        @apply shrink-0 w-auto max-w-none;
+        height: calc(var(--tall) * 0.95); margin: 0 calc(var(--tall) * -0.06) calc(var(--tall) * -0.12);
+        filter: drop-shadow(0 8px 8px rgb(42 38 34 / 0.3));
+    }
+    .line-pack[src*="franks"] { height: calc(var(--tall) * 0.72); }
+    .line-dog { @apply relative z-10 shrink-0; height: calc(var(--tall) * 1.02); margin: 0 calc(var(--tall) * -0.12) calc(var(--tall) * -0.06); aspect-ratio: 450 / 494; }
+    .line-dog .hd { @apply size-full; }
+
+    .contact-card { @apply flex flex-col items-center gap-1 px-3 py-6 bg-white border border-charcoal/20 text-body text-center; }
+    .contact-card svg { @apply size-10 mb-1 fill-rust; }
+    .contact-card h2 { @apply font-heading text-subhead text-navy leading-tight; }
+    .contact-card a { @apply inline-flex flex-wrap justify-center content-center min-h-11 text-navy underline decoration-rust underline-offset-4 hover:decoration-2; }
+
+    .contact-shop { @apply flex items-center gap-4 px-6 py-4 bg-white border border-charcoal/20 text-body text-navy hover:border-rust transition-colors; }
+    .contact-shop svg { @apply size-9 shrink-0 fill-rust; }
+    .contact-shop strong { @apply block font-heading font-normal text-subhead leading-tight; }
+
+    .contact-form { @apply grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 gap-5 mt-6 text-body text-navy; }
+    .contact-form[hidden] { @apply hidden; }
+    .contact-form label { @apply font-secondary font-bold; }
+    .contact-form :is(input, select, textarea) {
+        @apply block mt-1 w-full min-w-0 min-h-13 px-4 py-2 bg-white border-2 border-navy
+            text-navy font-body font-normal text-body focus:border-rust transition-colors;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .line-wait :is(.line-pack, .line-dog) { opacity: 0; }
+        .line-go .line-pack { animation: line-drop 620ms calc(var(--n) * 110ms) backwards; }
+        .line-go .line-dog { animation: line-jump 640ms 520ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+        .line-go .line-pack[style*="--n:1"] { animation: line-drop 620ms 110ms backwards, line-nudge 420ms 760ms ease-out; }
+        .contact-title span + span { animation: line-stamp 380ms 150ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        :root.hd-wait .contact-title span { animation-play-state: paused; }
+        .contact-card svg, .contact-shop svg { transition: rotate 200ms, scale 200ms; }
+        :is(.contact-card, .contact-shop):hover svg { rotate: -8deg; scale: 1.12; }
+    }
+}
+
+@keyframes line-drop {
+    from { transform: translateY(-120%) rotate(-10deg); opacity: 0; animation-timing-function: ease-in; }
+    60% { transform: translateY(0) rotate(2deg); opacity: 1; animation-timing-function: ease-out; }
+    80% { transform: translateY(-5%) rotate(-1deg); animation-timing-function: ease-in; }
+}
+@keyframes line-jump { from { transform: translateY(105%); } }
+@keyframes line-nudge { 40% { translate: 0 -6%; rotate: 2deg; } }
+@keyframes line-stamp { from { transform: scale(1.5) rotate(6deg); opacity: 0; } }

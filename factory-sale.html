@@ -54,7 +54,7 @@
                     No date yet.
                 </h2>
                 <p class="text-body">
-                    Sign up below and you'll hear first.<br>
+                    Want to hear first? See below.<br>
                     350 Railroad St, Denver, PA 17517
                 </p>
                 <hr class="border-navy/25 my-4">
@@ -85,47 +85,54 @@
             <h2 class="font-heading text-white text-headline text-center">
                 Get the next date first
             </h2>
-            <div class="flex w-full gap-5">
-                <form class="flex flex-col md:flex-row justify-center
-                    items-stretch gap-4 w-full max-w-180 mx-auto">
-                    <!-- First name -->
-                    <input
-                        type="text"
-                        name="first_name"
-                        aria-label="First name"
-                        autocomplete="given-name"
-                        placeholder="First name"
-                        required
-                        class="w-full md:flex-1 min-w-0 px-4 py-3
-                            bg-cream border border-cream/50
-                            text-body placeholder:text-charcoal/75
-                            transition-colors duration-300"
-                    />
-                    <!-- Email address -->
-                    <input
-                        type="email"
-                        name="email"
-                        aria-label="Email address"
-                        autocomplete="email"
-                        placeholder="Enter your email address"
-                        required
-                        class="w-full md:flex-1 min-w-0 px-4 py-3
-                            bg-cream border border-cream/50
-                            text-body placeholder:text-charcoal/75
-                            transition-colors duration-300"
-                    />
-                    <!-- Submit button -->
-                    <button
-                        type="submit"
-                        class="btn btn-accent hover:border-cream sm:whitespace-nowrap">
-                        <span>Notify me</span>
-                    </button>
-                </form>    
+            <!-- Sign-up: js/signup.js shows the form once the Google Sheet is connected (signup/README.md) -->
+            <div data-signup-off class="text-center">
+                <p class="text-body text-white">Sale dates go up on our Facebook page.</p>
+                <a href="https://www.facebook.com/HippeysMeats" class="btn btn-accent hover:border-cream mt-4"><span>Follow us on Facebook</span></a>
             </div>
-            <p class="text-body text-white mt-2">
-                One email per sale. No spam.
-            </p>
-            <a href="https://www.facebook.com/HippeysMeats" class="inline-flex items-center min-h-11 text-body text-white underline underline-offset-4 decoration-rust-light">Follow us on Facebook for sale dates</a>
+            <div data-signup-on hidden class="w-full text-center text-white">
+                <div class="w-full">
+                    <form data-signup class="flex flex-col md:flex-row justify-center
+                        items-stretch gap-4 w-full max-w-180 mx-auto text-charcoal">
+                        <!-- First name -->
+                        <input
+                            type="text"
+                            name="first_name"
+                            aria-label="First name"
+                            autocomplete="given-name"
+                            placeholder="First name"
+                            required
+                            class="w-full md:flex-1 min-w-0 px-4 py-3
+                                bg-cream border border-cream/50
+                                text-body placeholder:text-charcoal/75
+                                transition-colors duration-300"
+                        />
+                        <!-- Email address -->
+                        <input
+                            type="email"
+                            name="email"
+                            aria-label="Email address"
+                            autocomplete="email"
+                            placeholder="Enter your email address"
+                            required
+                            class="w-full md:flex-1 min-w-0 px-4 py-3
+                                bg-cream border border-cream/50
+                                text-body placeholder:text-charcoal/75
+                                transition-colors duration-300"
+                        />
+                        <!-- Submit button -->
+                        <button
+                            type="submit"
+                            class="btn btn-accent hover:border-cream sm:whitespace-nowrap">
+                            <span>Notify me</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="text-body text-white mt-2">
+                    One email per sale. No spam.
+                </p>
+                <a href="https://www.facebook.com/HippeysMeats" class="inline-flex items-center min-h-11 text-body text-white underline underline-offset-4 decoration-rust-light">Follow us on Facebook for sale dates</a>
+            </div>
         </section>
         <section class="bg-cream px-6 lg:px-12 py-12 md:py-16">
             <div class="max-w-296 mx-auto">

@@ -138,14 +138,20 @@
                     <img src="./assets/photos/factory-building.webp" alt="The Hippey’s plant on Railroad Street" loading="lazy" class="w-full md:max-lg:w-2/5 h-32 md:max-lg:h-auto lg:h-auto lg:min-h-36 lg:grow lg:basis-0 object-cover">
                     <div class="p-5 lg:p-6 md:max-lg:grow">
                         <h2 class="text-subhead leading-tight text-navy font-heading">Never miss a factory sale</h2>
-                        <!-- Email form. TODO: needs an action; submitting currently sends nothing -->
-                        <form class="card-form">
-                            <label for="sale-email" class="text-body">Email address</label>
-                            <input id="sale-email" type="email" name="email" autocomplete="email" spellcheck="false" required
-                                class="w-full min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
-                            <button type="submit" class="btn btn-secondary px-4"><span>Notify me</span></button>
-                        </form>
-                        <a href="./factory-sale.html" class="inline-flex items-center min-h-11 mt-1 text-body underline underline-offset-4 decoration-rust">About the sale</a>
+                        <!-- Sign-up: js/signup.js shows the form once the Google Sheet is connected (signup/README.md) -->
+                        <div data-signup-off class="mt-1">
+                            <p class="text-body mb-3">Sale dates go up on our Facebook page.</p>
+                            <a href="https://www.facebook.com/HippeysMeats" class="btn btn-secondary px-4"><span>Follow us on Facebook</span></a>
+                        </div>
+                        <div data-signup-on hidden>
+                            <form data-signup class="card-form">
+                                <label for="sale-email" class="text-body">Email address</label>
+                                <input id="sale-email" type="email" name="email" autocomplete="email" spellcheck="false" required
+                                    class="w-full min-h-12 px-3 py-2 bg-white border border-navy/60 text-navy font-body text-body focus:border-rust transition-colors">
+                                <button type="submit" class="btn btn-secondary px-4"><span>Notify me</span></button>
+                            </form>
+                        </div>
+                        <a href="./factory-sale.html" class="flex w-fit items-center min-h-11 mt-1 text-body underline underline-offset-4 decoration-rust">About the sale</a>
                     </div>
                 </div>
             </div>

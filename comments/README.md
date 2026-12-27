@@ -1,22 +1,27 @@
 # Review comments
 
-Anyone who opens the site can double-click a part of a page and leave a comment.
-This is for reviewing the draft. Take it off before the real launch.
+A tool for reviewing the draft: double-click a part of a page and leave a comment.
 
-**Turn it off:** in `js/layout.js`, delete the line that imports
-`../comments/comments.js`. Visitors see nothing, and the comments stay saved.
+**It is off now.** The comments people left are still saved on Cloudflare, but
+nobody can read them or post new ones.
 
-Then delete the comments item in `privacy-policy.html` and the comments row in
-`cookie-policy.html`; both are marked.
+**Turn it on:** anyone who opens the site can then read and post.
+
+1. In `worker.js`, set `OPEN` to `true`.
+2. In `js/layout.js`, put back the line that imports `../comments/comments.js`.
+3. Say in `privacy-policy.html` that comments are public, and list
+   `comments-name` and `comments-seen` in `cookie-policy.html`.
 
 **Remove it and every saved comment for good:**
 
-1. Delete the line above and the `comments/` folder.
-2. In `wrangler.jsonc`, delete `main`, `binding`, `run_worker_first` and
-   `durable_objects`, and add this to the end of `migrations`:
+1. In `signup/worker.js`, delete both `Comments` lines at the top, and end with
+   `return env.ASSETS.fetch(request);` in place of `comments.fetch`.
+2. Delete the import line in `js/layout.js` and the `comments/` folder.
+3. In `wrangler.jsonc`, delete `durable_objects` and the two `/api/comments`
+   paths, and add this to the end of `migrations`:
    `{ "tag": "comments-2", "deleted_classes": ["Comments"] }`
 
-**Read every comment at once:** open `/api/comments` on the site.
+**Read every comment at once:** with it on, open `/api/comments` on the site.
 
 | File | What it does |
 |---|---|

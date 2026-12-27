@@ -2,6 +2,7 @@
 // need it. Browser side: comments/comments.js
 import { DurableObject } from "cloudflare:workers";
 
+const OPEN = false; // false: nobody can read or post, and saved comments stay stored
 const MOST = 2000;                 // comments kept in all
 const LIMIT = 30, WINDOW = 600000; // writes per visitor in 10 minutes
 
@@ -75,7 +76,7 @@ export default {
     async fetch(request, env) {
         const url = new URL(request.url);
         const [, id] = url.pathname.match(/^\/api\/comments(?:\/([\w-]{1,40}))?$/) ?? [];
-        if (!/^\/api\/comments(\/|$)/.test(url.pathname)) return env.ASSETS.fetch(request);
+        if (!OPEN || !/^\/api\/comments(\/|$)/.test(url.pathname)) return env.ASSETS.fetch(request);
 
         const store = env.COMMENTS.get(env.COMMENTS.idFromName("site"));
         if (request.method === "GET" && !id) return reply(await store.list());

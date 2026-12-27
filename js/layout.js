@@ -1,3 +1,25 @@
+// Every page, for the side menu (the Menu button on phones, the "All pages" tab
+// on larger screens). Add a new page here: [link, name, [pages under it]]
+const MENU = [
+    ["/products", "Our Meats", [["/ring-bologna", "Ring Bologna"], ["/franks", "Franks"], ["/meat-sticks", "Meat Sticks"]]],
+    ["/where-to-buy", "Where to Buy", [["/factory-sale", "Factory Sale"]]],
+    ["/how-we-make-it", "How We Make It"],
+    ["/our-story", "Our Story", [["/reviews", "Reviews"]]],
+    ["/wholesale", "For Retailers"],
+    ["/faqs", "FAQs"],
+    ["/contact", "Contact"],
+    ["/service-area", "Areas We Serve", [
+        ["/service-area/denver", "Denver"], ["/service-area/ronks", "Ronks"], ["/service-area/lancaster-county", "Lancaster County"],
+        ["/service-area/ephrata", "Ephrata"], ["/service-area/cocalico", "Cocalico"], ["/service-area/stevens", "Stevens"],
+    ]],
+];
+
+const menuLink = ([href, name], look) => `<a href="${href}.html" class="${look}">${name}</a>`;
+const menuList = () => MENU.map(([href, name, under]) => `
+    <li>${menuLink([href, name], "curtain-link")}${under ? `
+        <ul class="curtain-under">${under.map(page => `<li>${menuLink(page, "curtain-small")}</li>`).join("")}</ul>` : ""}
+    </li>`).join("");
+
 class MainLayout extends HTMLElement {
     connectedCallback() {
         const pageContent = this.innerHTML;
@@ -46,8 +68,8 @@ class MainLayout extends HTMLElement {
                     </div>
                 </div>
 
-                <!-- Phone menu: drops down like a curtain -->
-                <dialog id="menu" class="curtain" aria-label="Main menu">
+                <!-- Every page. Phones: drops down like a curtain. Larger screens: slides in from the side -->
+                <dialog id="menu" class="curtain" aria-label="All pages">
                     <div class="min-h-full flex flex-col px-6 pb-8">
                         <div class="sticky top-0 z-10 -mx-6 px-6 py-3 bg-navy
                                     flex items-center justify-between gap-4">
@@ -68,25 +90,14 @@ class MainLayout extends HTMLElement {
                                 </svg>
                             </button>
                         </div>
-                        <nav aria-label="Main" class="curtain-nav">
-                        <a href="/products.html" class="curtain-link">Our Meats</a>
-                        <a href="/how-we-make-it.html" class="curtain-link">How We Make It</a>
-                        <a href="/our-story.html" class="curtain-link">Our Story</a>
-                        <a href="/reviews.html" class="curtain-link">Reviews</a>
-                        <a href="/wholesale.html" class="curtain-link">For Retailers</a>
+                        <nav aria-label="All pages">
+                            <ul class="curtain-nav">${menuList()}</ul>
                         </nav>
-                        <div class="curtain-foot">
-                            <a href="/where-to-buy.html" class="btn btn-secondary">
-                                <span>Where to Buy</span>
-                            </a>
-                            <div class="flex flex-wrap justify-between gap-x-6 text-body">
-                                <a href="tel:+17173366577" class="footer-link py-2.5">Call 717-336-6577</a>
-                                <a href="/contact.html" class="footer-link py-2.5">Contact</a>
-                            </div>
-                        </div>
+                        <a href="tel:+17173366577" class="footer-link self-start mt-auto py-2.5 text-body">Call 717-336-6577</a>
                     </div>
                 </dialog>
             </header>
+            <button type="button" id="menu-tab" class="menu-tab" aria-haspopup="dialog" aria-controls="menu">All pages</button>
             <main id="main" tabindex="-1" class="flex-1 outline-none">
             ${pageContent}
             </main>
@@ -117,8 +128,10 @@ class MainLayout extends HTMLElement {
                                 <li><a href="/where-to-buy.html" class="footer-link">Where to Buy</a></li>
                                 <li><a href="/factory-sale.html" class="footer-link">Factory Sale</a></li>
                                 <li><a href="/faqs.html" class="footer-link">FAQs</a></li>
+                                <li><a href="/service-area.html" class="footer-link">Areas We Serve</a></li>
                                 <li><a href="/reviews.html" class="footer-link">Reviews</a></li>
                                 <li><a href="/wholesale.html" class="footer-link">For Retailers</a></li>
+                                <li><a href="/contact.html" class="footer-link">Contact</a></li>
                             </ul>
                         </nav>
                         <!-- Contact information -->
@@ -133,29 +146,44 @@ class MainLayout extends HTMLElement {
                             </address>
                         </div>
                     </div>
+                    <div class="mt-8 pt-6 border-t border-parchment/25 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-4">
+                        <h2 class="font-heading text-cream text-subhead text-balance">Fully licensed &amp; registered</h2>
+                        <ul class="licenses">
+                            <li><img src="/assets/licenses/usda.webp" alt="USDA" width="400" height="274" loading="lazy"></li>
+                            <li><img src="/assets/licenses/aamp.webp" alt="American Association of Meat Processors" width="281" height="144" loading="lazy"></li>
+                            <li><img src="/assets/licenses/pamp.webp" alt="Pennsylvania’s Meat Processors (PAMP)" width="265" height="158" loading="lazy"></li>
+                        </ul>
+                    </div>
 ${hasOwnForm ? "" : `
-                    <!-- Newsletter. TODO: needs an action; submitting currently sends nothing -->
-                    <form class="mt-8 pt-6 border-t border-parchment/25 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
-                        <label for="newsletter-email" class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</label>
-                        <span class="flex flex-col xs:flex-row gap-3 xs:gap-0 md:w-[27rem]">
-                            <input
-                                id="newsletter-email"
-                                type="email"
-                                name="email"
-                                autocomplete="email"
-                                spellcheck="false"
-                                placeholder="name@example.com"
-                                required
-                                class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
-                                    text-navy font-body text-body placeholder:text-charcoal/75"
-                            >
-                            <button type="submit" class="btn btn-accent hover:border-cream shrink-0">
-                                <span>Notify me</span>
-                            </button>
-                        </span>
-                    </form>`}
+                    <!-- Sign-up: js/signup.js shows the form once the Google Sheet is connected (signup/README.md) -->
+                    <div class="mt-8 pt-6 border-t border-parchment/25">
+                        <div data-signup-off class="flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
+                            <p class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</p>
+                            <a href="https://www.facebook.com/HippeysMeats" class="btn btn-accent hover:border-cream shrink-0"><span>Follow us on Facebook</span></a>
+                        </div>
+                        <div data-signup-on hidden>
+                            <form data-signup class="flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
+                                <label for="newsletter-email" class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</label>
+                                <span class="flex flex-col xs:flex-row gap-3 xs:gap-0 md:w-[27rem]">
+                                    <input
+                                        id="newsletter-email"
+                                        type="email"
+                                        name="email"
+                                        autocomplete="email"
+                                        spellcheck="false"
+                                        placeholder="name@example.com"
+                                        required
+                                        class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
+                                            text-navy font-body text-body placeholder:text-charcoal/75"
+                                    >
+                                    <button type="submit" class="btn btn-accent hover:border-cream shrink-0">
+                                        <span>Notify me</span>
+                                    </button>
+                                </span>
+                            </form>
+                        </div>
+                    </div>`}
 
-                    <!-- Areas we serve: link each one once its page exists -->
                     <!-- TODO: add an Instagram link once its URL exists -->
                     <div class="mt-6 pt-4 border-t border-parchment/25 flex flex-col lg:flex-row justify-between lg:items-center gap-x-8 gap-y-2 text-small">
                         <p>Serving Denver, Pittsburgh, Philadelphia, Baltimore, Washington, D.C. and New York</p>
@@ -176,34 +204,30 @@ ${hasOwnForm ? "" : `
             </footer>
         `;
 
-        // Mark the current page in both navigations
+        // Mark the current page in the header and the side menu
         // Cloudflare serves pages without ".html", so compare names without it
-        const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+        const plain = path => path.replace(/\.html$/, "").replace(/\/$/, "") || "/index";
+        const page = plain(location.pathname);
 
         this.querySelectorAll("header a").forEach(link => {
-            if (link.getAttribute("href") === `/${page}.html`) {
-                link.setAttribute("aria-current", "page");
-            }
+            if (plain(link.getAttribute("href")) === page) link.setAttribute("aria-current", "page");
         });
 
-        // Phone menu. showModal() handles Escape, the focus trap and focus return
+        // showModal() handles Escape, the focus trap and focus return
         const menu = this.querySelector("#menu");
 
-        this.querySelector("#menu-open").addEventListener("click", () => {
-            menu.showModal();
+        this.querySelectorAll("#menu-open, #menu-tab").forEach(button => {
+            button.addEventListener("click", () => menu.showModal());
         });
 
+        // A click on the menu itself is a click beside the panel
         menu.addEventListener("click", event => {
-            if (event.target.closest("#menu-close, a")) menu.close();
-        });
-
-        // The menu button is gone from this width up, so the menu goes too
-        window.matchMedia("(min-width: 64rem)").addEventListener("change", event => {
-            if (event.matches) menu.close();
+            if (event.target === menu || event.target.closest("#menu-close, a")) menu.close();
         });
     }
 }
 
 customElements.define('main-layout', MainLayout);
 import("./blog.js");
-import("../comments/comments.js"); // review comments: delete this line to turn them off
+import("./signup.js");
+// import("../comments/comments.js"); // review comments: off. See comments/README.md
