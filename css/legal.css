@@ -1,0 +1,14 @@
+/* Privacy Policy, Cookie Policy and Terms of Use: plain pages of text */
+@layer components {
+    .legal { @apply max-w-3xl mx-auto px-6 py-10 md:py-16; }
+    .legal h1 { @apply font-heading text-title text-navy; }
+    .legal h2 { @apply font-heading text-subhead text-navy mt-10 mb-3; }
+    .legal :is(p, ul) + p, .legal ul { @apply mt-3; }
+    .legal ul { @apply list-disc ps-6; }
+    .legal li + li { @apply mt-2; }
+    .legal a { @apply text-navy underline underline-offset-4 decoration-rust hover:decoration-2; }
+    .legal-table { @apply mt-4 overflow-x-auto; }
+    .legal table { @apply w-full border-collapse text-left; }
+    .legal :is(th, td) { @apply border-b border-navy/25 py-3 pe-3 md:pe-4 align-top; }
+    .legal th { @apply font-secondary font-bold text-navy; }
+}

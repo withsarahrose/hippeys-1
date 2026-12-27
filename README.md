@@ -8,6 +8,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Google reviews box (Home, Reviews) | `js/google-reviews.js`, `css/google-reviews.css` |
 | Facebook phone (Home) | `js/facebook-phone.js`, `css/facebook-phone.css` |
 | Blog posts above the footer (every page) | `js/blog.js`, `css/blog.css` |
+| Privacy Policy, Cookie Policy, Terms of Use | `privacy-policy.html`, `cookie-policy.html`, `terms-of-use.html`, `css/legal.css` |
 | Everything else about the look | `style.css` |
 | Products, stores, reviews | `data/` |
 | Review comments on the draft (easy to turn off) | `comments/README.md` |

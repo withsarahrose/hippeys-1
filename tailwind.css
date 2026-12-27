@@ -2073,6 +2073,80 @@
   .post:hover .post-title {
     text-decoration-line: underline;
   }
+  .legal {
+    margin-inline: auto;
+    max-width: var(--container-3xl);
+    padding-inline: calc(var(--spacing) * 6);
+    padding-block: calc(var(--spacing) * 10);
+    @media (width >= 48rem) {
+      padding-block: calc(var(--spacing) * 16);
+    }
+  }
+  .legal h1 {
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    line-height: var(--tw-leading, var(--text-title--line-height));
+    letter-spacing: var(--tw-tracking, var(--text-title--letter-spacing));
+    color: var(--color-navy);
+  }
+  .legal h2 {
+    margin-top: calc(var(--spacing) * 10);
+    margin-bottom: calc(var(--spacing) * 3);
+    font-family: var(--font-heading);
+    font-size: var(--text-subhead);
+    line-height: var(--tw-leading, var(--text-subhead--line-height));
+    color: var(--color-navy);
+  }
+  .legal :is(p, ul) + p, .legal ul {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .legal ul {
+    list-style-type: disc;
+    padding-inline-start: calc(var(--spacing) * 6);
+  }
+  .legal li + li {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .legal a {
+    color: var(--color-navy);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-rust);
+    text-underline-offset: 4px;
+    &:hover {
+      @media (hover: hover) {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+  .legal-table {
+    margin-top: calc(var(--spacing) * 4);
+    overflow-x: auto;
+  }
+  .legal table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .legal :is(th, td) {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+    border-color: color-mix(in srgb, #0F2240 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-navy) 25%, transparent);
+    }
+    padding-block: calc(var(--spacing) * 3);
+    padding-inline-end: calc(var(--spacing) * 3);
+    vertical-align: top;
+    @media (width >= 48rem) {
+      padding-inline-end: calc(var(--spacing) * 4);
+    }
+  }
+  .legal th {
+    font-family: var(--font-secondary);
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-navy);
+  }
 }
 @font-face {
   font-family: "Alfa Slab One";

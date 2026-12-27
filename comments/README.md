@@ -6,6 +6,9 @@ This is for reviewing the draft. Take it off before the real launch.
 **Turn it off:** in `js/layout.js`, delete the line that imports
 `../comments/comments.js`. Visitors see nothing, and the comments stay saved.
 
+Then delete the comments item in `privacy-policy.html` and the comments row in
+`cookie-policy.html`; both are marked.
+
 **Remove it and every saved comment for good:**
 
 1. Delete the line above and the `comments/` folder.
