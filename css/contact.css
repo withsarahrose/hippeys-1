@@ -1,0 +1,14 @@
+/* Contact page: details with icons on the left, form on the right */
+@layer components {
+    .contact-row { @apply grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 text-body; }
+    .contact-row svg { @apply size-9 fill-rust; }
+    .contact-row h2 { @apply font-heading text-subhead text-navy; }
+    .contact-row a { @apply inline-flex items-center min-h-11 text-navy underline decoration-rust underline-offset-4 hover:decoration-2; }
+
+    .contact-form { @apply grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 gap-5 mt-6 text-body text-navy; }
+    .contact-form[hidden] { @apply hidden; }
+    .contact-form :is(input, select, textarea) {
+        @apply block mt-1 w-full min-w-0 min-h-12 px-4 py-2 bg-white border border-navy/60
+            text-navy font-body text-body focus:border-rust transition-colors;
+    }
+}

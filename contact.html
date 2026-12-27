@@ -11,7 +11,7 @@
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
-    <script src="js/contact.js" defer></script>
+    <script src="js/contact.js" type="module"></script>
     <title>Contact Hippey's Meats | Denver, PA</title>
     <meta name="description" content="Call, email or visit Denver Meat Co. at 350 Railroad St, Denver, PA 17517. Questions, wholesale and factory sale info.">
     <meta property="og:type" content="website">
@@ -29,54 +29,91 @@
             <h1 class="text-title text-navy font-heading">Get in touch</h1>
             <p class="mt-4 text-body">We're a small family plant. You'll talk to a real person.</p>
         </section>
-        <section class="bg-cream px-6 py-12 md:py-16">
-            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-                <div class="flex flex-col gap-5 text-body text-navy">
-                    <h2 class="font-heading text-headline">Denver Meat Co.</h2>
-                    <address class="not-italic flex flex-col gap-3 items-start">
-                        <a class="underline decoration-rust underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=350+Railroad+St%2C+Denver%2C+PA+17517">350 Railroad St, Denver, PA 17517</a>
-                        <a class="underline decoration-rust underline-offset-4" href="tel:+17173366577">717-336-6577</a>
-                        <a class="underline decoration-rust underline-offset-4 wrap-anywhere" href="mailto:mattf@hippeysmeats.com">mattf@hippeysmeats.com</a>
-                    </address>
-                    <p>Office hours: <strong>[CONFIRM]</strong></p>
+        <section class="bg-cream px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-6xl mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-[2fr_3fr] gap-12 lg:gap-16">
+                <ul class="flex flex-col gap-8">
+                    <li class="contact-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z"/></svg>
+                        <div>
+                            <h2>Our location</h2>
+                            <p>350 Railroad St.<br>Denver, PA 17517</p>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Denver+Meat+Company%2C+350+Railroad+St%2C+Denver%2C+PA+17517">Get directions</a>
+                        </div>
+                    </li>
+                    <li class="contact-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5 9.4 3l1.4 4.6-2.2 1.9a13 13 0 0 0 5.9 5.9l1.9-2.2 4.6 1.4.5 2.8c.2 1.6-1 3.1-2.6 3.1C10.7 20.5 3.5 13.3 3.5 5.1c0-1.6 1.5-2.8 3.1-2.6Z"/></svg>
+                        <div>
+                            <h2>Give us a call</h2>
+                            <a href="tel:+17173366577">717-336-6577</a>
+                        </div>
+                    </li>
+                    <li class="contact-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5 12 13l10-6.5V18a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18V6.5Z"/><path d="M3 4.5h18L12 10.5 3 4.5Z"/></svg>
+                        <div>
+                            <h2>Email us</h2>
+                            <a href="mailto:mattf@hippeysmeats.com" class="wrap-anywhere">mattf@hippeysmeats.com</a>
+                        </div>
+                    </li>
+                    <li class="contact-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1.2 10.6 3.6 2.4-1.3 2-4.7-3.1V6h2.4v6.6Z"/></svg>
+                        <div>
+                            <h2>Business hours</h2>
+                            <p><strong>Mon to Thu</strong> 6am to 2pm<br><strong>Fri</strong> 6am to 12pm</p>
+                            <p>Call to schedule an appointment.</p>
+                        </div>
+                    </li>
+                    <li class="contact-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l2 6a3 3 0 0 1-5 2.2 3.3 3.3 0 0 1-5 0 3.3 3.3 0 0 1-5 0A3 3 0 0 1 2 9l2-6Zm0 10.5c1.1.2 2.2-.1 3-.6V17h10v-4.1c.8.5 1.9.8 3 .6V21H4v-7.5Z"/></svg>
+                        <div>
+                            <h2>Order online</h2>
+                            <a href="https://pageneralstore.com/collections/hippeys-meats">Shop at PA General Store</a>
+                        </div>
+                    </li>
+                </ul>
+                <div>
+                    <h2 class="font-heading text-headline text-navy">Send us a message</h2>
+                    <!-- js/contact.js sends this. Until the Google Sheet is connected (signup/README.md), it opens the visitor's email app -->
+                    <form id="contact-form" class="contact-form" action="mailto:mattf@hippeysmeats.com" method="post" enctype="text/plain">
+                        <label class="sm:col-span-2">Name
+                            <input name="name" autocomplete="name" maxlength="80" required>
+                        </label>
+                        <label>Email
+                            <input type="email" name="email" autocomplete="email" maxlength="254" required>
+                        </label>
+                        <label>Phone (optional)
+                            <input type="tel" name="phone" autocomplete="tel" maxlength="40">
+                        </label>
+                        <label>Reason
+                            <select name="reason" required>
+                                <option>Question</option>
+                                <option>Wholesale</option>
+                                <option>Factory sale</option>
+                                <option>Other</option>
+                            </select>
+                        </label>
+                        <label>Which product? (optional)
+                            <select name="product">
+                                <option value="">No particular one</option>
+                                <option>Ring Bologna</option>
+                                <option>Franks</option>
+                                <option>Meat Sticks</option>
+                            </select>
+                        </label>
+                        <label class="sm:col-span-2">Message
+                            <textarea name="message" rows="5" maxlength="3000" required></textarea>
+                        </label>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="btn btn-accent max-sm:w-full"><span>Send message</span></button>
+                            <p id="contact-how" class="mt-3">Your email app will open so you can review and send your message.</p>
+                        </div>
+                    </form>
+                    <p id="contact-note" role="status" class="text-body mt-3 empty:hidden"></p>
                 </div>
-                <iframe title="Map of Denver Meat Co. at 350 Railroad St, Denver, PA" loading="lazy"
-                    class="w-full min-h-[18rem] border border-navy/20"
-                    src="https://www.google.com/maps?q=350+Railroad+St%2C+Denver%2C+PA+17517&amp;output=embed"></iframe>
             </div>
         </section>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-navy">
-            <h2 class="font-heading text-headline text-center">Send us a message</h2>
-            <form id="contact-form" class="max-w-3xl mx-auto mt-8 flex flex-col gap-5 text-body"
-                action="mailto:mattf@hippeysmeats.com" method="post" enctype="text/plain">
-                <div class="grid md:grid-cols-2 gap-5">
-                    <label>Name
-                        <input class="block mt-2 w-full min-w-0 px-4 py-3 bg-cream border border-navy/20 text-navy font-body text-body" name="name" autocomplete="name" required>
-                    </label>
-                    <label>Email
-                        <input class="block mt-2 w-full min-w-0 px-4 py-3 bg-cream border border-navy/20 text-navy font-body text-body" type="email" name="email" autocomplete="email" required>
-                    </label>
-                    <label>Phone (optional)
-                        <input class="block mt-2 w-full min-w-0 px-4 py-3 bg-cream border border-navy/20 text-navy font-body text-body" type="tel" name="phone" autocomplete="tel">
-                    </label>
-                    <label>Reason
-                        <select class="block mt-2 w-full min-w-0 px-4 py-3 bg-cream border border-navy/20 text-navy font-body text-body" name="reason" required>
-                            <option>Question</option>
-                            <option>Wholesale</option>
-                            <option>Factory sale</option>
-                            <option>Other</option>
-                        </select>
-                    </label>
-                </div>
-                <label>Message
-                    <textarea class="block mt-2 w-full min-w-0 px-4 py-3 bg-cream border border-navy/20 text-navy font-body text-body" name="message" rows="5" required></textarea>
-                </label>
-                <div class="text-center">
-                    <button type="submit" class="btn btn-nav"><span>Send</span></button>
-                    <p class="mt-2">Your email app will open so you can review and send your message.</p>
-                </div>
-            </form>
-        </section>
+        <iframe title="Map of Denver Meat Co. at 350 Railroad St, Denver, PA" loading="lazy"
+            class="block w-full h-80 md:h-96 border-y border-navy/20"
+            src="https://www.google.com/maps?q=350+Railroad+St%2C+Denver%2C+PA+17517&amp;output=embed"></iframe>
         <section aria-label="Quick links" class="bg-cream px-6 py-12 md:py-16">
             <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 text-center text-navy">
                 <div>

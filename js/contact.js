@@ -1,18 +1,49 @@
-// The contact form opens an email with the details filled in
-// The shared layout rebuilds the page content before DOMContentLoaded.
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("contact-form");
-    form.addEventListener("submit", event => {
-        event.preventDefault();
-        const data = new FormData(form);
-        const body = [
-            "Name: " + data.get("name"),
-            "Email: " + data.get("email"),
-            "Phone: " + (data.get("phone") || "Not provided"),
-            "",
-            data.get("message")
-        ].join("\r\n");
-        location.href = form.action + "?subject=" + encodeURIComponent(data.get("reason"))
-            + "&body=" + encodeURIComponent(body);
-    });
+// The contact form. Once the Google Sheet is connected (signup/README.md), a
+// message is saved there and emailed to us. Until then it opens the visitor's
+// email app with the details filled in.
+const form = document.getElementById("contact-form");
+const how = document.getElementById("contact-how");
+const note = document.getElementById("contact-note");
+const button = form.querySelector("[type=submit]");
+
+const connected = fetch("/api/signup")
+    .then(response => response.ok ? response.json() : {})
+    .then(({ open }) => { if (open) how.hidden = true; return Boolean(open); })
+    .catch(() => false);
+
+// People never see this field; bots fill it in
+const trap = document.createElement("input");
+Object.assign(trap, { name: "website", hidden: true, tabIndex: -1, autocomplete: "off" });
+form.append(trap);
+
+function openEmail(data) {
+    const body = [
+        `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone || "Not provided"}`,
+        `Product: ${data.product || "No particular one"}`, "", data.message,
+    ].join("\r\n");
+    location.href = `${form.action}?subject=${encodeURIComponent(data.reason)}&body=${encodeURIComponent(body)}`;
+}
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    button.disabled = true;
+    try {
+        if (!await connected) return openEmail(data);
+        note.textContent = "Sending…";
+        const response = await fetch("/api/contact", {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+        });
+        if (!response.ok) throw Object.assign(new Error(`Contact answered ${response.status}.`), { status: response.status });
+        form.hidden = true;
+        note.textContent = "Thanks, we got your message. We’ll get back to you.";
+    } catch (error) {
+        console.error("Contact:", error);
+        note.textContent = error.status === 400 ? "Please check your name, email address and message."
+            : error.status === 429 ? "Too many tries. Wait a minute, then try again."
+            : "That didn’t go through. Your words are still here. Try again, or call us at 717-336-6577.";
+    } finally {
+        button.disabled = false;
+    }
 });
