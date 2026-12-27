@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Made by tools/recipes/build.mjs. Change tools/recipes/recipes.mjs, then npm run build:recipes -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="preload" as="image" href="/assets/photos/mascot.webp">
+    <script src="/js/dogs.js" defer blocking="render"></script>
+    <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/recipes.js" type="module"></script>
+    <title>Recipes | Hippey’s</title>
+    <meta name="description" content="40 easy ways to use Hippey’s franks, ring bologna and snack sticks, from loaded hot dogs to skillet suppers and party boards.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hippey’s">
+    <meta property="og:title" content="Recipes | Hippey’s">
+    <meta property="og:description" content="40 easy ways to use Hippey’s franks, ring bologna and snack sticks, from loaded hot dogs to skillet suppers and party boards.">
+    <meta property="og:url" content="https://denvermeats.com/recipes">
+    <meta property="og:image" content="https://denvermeats.com/assets/photos/slow-cooker-franks.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://denvermeats.com/recipes">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
+</head>
+<body>
+    <main-layout>
+        <section class="recipes-top torn">
+            <img src="/assets/products/ring-regular-whole.webp" alt="" width="520" height="860" class="recipes-cut recipes-cut-1">
+            <img src="/assets/products/franks-original.webp" alt="" width="800" height="582" class="recipes-cut recipes-cut-2">
+            <h1 class="font-heading text-display text-navy text-balance">What’s for supper?</h1>
+            <p class="text-subhead text-rust font-secondary font-bold text-balance">Easy ways to use Hippey’s, from weeknights to game day</p>
+            <div id="recipe-tools" class="w-full" hidden>
+                <label for="recipe-search" class="sr-only">Search recipes or ingredients</label>
+                <input id="recipe-search" type="search" placeholder="Try onions, cheddar or pierogi" autocomplete="off" enterkeyhint="search" class="recipe-search">
+                <div id="recipe-filters" role="group" aria-label="Kinds of recipe" class="recipe-filters">
+                    <button type="button" data-show="" aria-pressed="true">All</button>
+                    <button type="button" data-show="dogs" aria-pressed="false">Hot dogs</button>
+                    <button type="button" data-show="ring" aria-pressed="false">Ring bologna</button>
+                    <button type="button" data-show="skillet" aria-pressed="false">Hot suppers</button>
+                    <button type="button" data-show="party" aria-pressed="false">Party food</button>
+                    <button type="button" data-show="boards" aria-pressed="false">Boards and sandwiches</button>
+                    <button type="button" data-show="breakfast" aria-pressed="false">Breakfast</button>
+                    <button type="button" data-show="quick" aria-pressed="false">20 minutes or less</button>
+                </div>
+            </div>
+            <div class="recipes-dog" data-sign="LET’S EAT" aria-hidden="true"></div>
+        </section>
+        <div class="bg-cream px-6 lg:px-12 pt-10 md:pt-14 pb-12 md:pb-16">
+            <p id="recipe-count" role="status" class="max-w-296 mx-auto text-body text-center"></p>
+            <section class="max-w-296 mx-auto" data-group>
+                <h2 class="font-heading text-headline text-navy mb-6">Start with these</h2>
+                <div class="star-recipes">
+                    <a href="/recipes/slow-cooker-party-franks.html" class="star-recipe star-wide group" data-recipe data-cats="party dogs" data-words="slow cooker cranberry bbq franks 1 pack hippey’s all beef franks 1 cup bbq sauce 1 cup whole-berry cranberry sauce">
+                        <img src="/assets/photos/slow-cooker-franks.webp" alt="Franks in a slow cooker beside a pack of Hippey’s" width="1200" height="800" fetchpriority="high" class="star-photo">
+                        <span class="star-text">
+                            <strong class="block font-heading font-normal text-headline text-navy text-balance">Slow Cooker Cranberry BBQ Franks</strong>
+                            <span>The easiest game-day food there is, and it’s gone before halftime.</span>
+                            <span class="recipe-facts">2 to 4 hours in the slow cooker &middot; 3 ingredients</span>
+                            <span class="pt-2 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See the recipe</span>
+                        </span>
+                    </a>
+                    <a href="/recipes/hot-dog-kabobs.html" class="star-recipe group" data-recipe data-cats="dogs party" data-words="hot dog kabobs hippey’s franks red bell pepper, cut into squares yellow onion, cut into chunks zucchini, cut into rounds olive oil salt, black pepper and garlic powder">
+                        <img src="/assets/areas/skewers.webp" alt="Skewers of Hippey’s meat with peppers, onion and tomato on a black tray" width="1000" height="750" loading="lazy" class="star-photo">
+                        <span class="star-text">
+                            <strong class="block font-heading font-normal text-subhead text-navy text-balance">Hot Dog Kabobs</strong>
+                            <span>Nobody said the frank had to stay in the bun. Char on every side.</span>
+                            <span class="recipe-facts">6 ingredients</span>
+                            <span class="mt-auto pt-2 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See the recipe</span>
+                        </span>
+                    </a>
+                    <a href="/recipes/game-day-board.html" class="star-recipe group" data-recipe data-cats="boards ring party" data-words="the game day board hippey’s ring bologna, sliced thick hippey’s snack sticks sharp cheddar and pepper jack, cubed dill pickles butter crackers and pretzels whole-grain mustard">
+                        <img src="/assets/areas/ring-and-cheese.webp" alt="Slices of Hippey’s ring bologna with cubed cheese and grainy mustard on a wooden board" width="1000" height="750" loading="lazy" class="star-photo">
+                        <span class="star-text">
+                            <strong class="block font-heading font-normal text-subhead text-navy text-balance">The Game Day Board</strong>
+                            <span>Set it out at kickoff. Watch it disappear before halftime.</span>
+                            <span class="recipe-facts">6 ingredients</span>
+                            <span class="mt-auto pt-2 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See the recipe</span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+            <section class="max-w-296 mx-auto mt-12 md:mt-16" data-group>
+                <h2 class="font-heading text-headline text-navy mb-2">More to make</h2>
+                <p class="text-body mb-6">Tap a recipe to open it.</p>
+                <div class="recipe-cards">
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="the chicago dog hippey’s franks poppy-seed buns yellow mustard dill pickle spears cucumber spears 2 thick tomato slices for each dog bright green sweet relish 3 whole sport peppers for each dog white onion, finely diced celery salt">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Chicago Dog</h3>
+                            <span class="recipe-intro">The most argued-about hot dog in America, made with Hippey’s. The exact build, and no ketchup.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">10 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Poppy-seed buns</li>
+                                <li>Yellow mustard</li>
+                                <li>Dill pickle spears</li>
+                                <li>Cucumber spears</li>
+                                <li>2 thick tomato slices for each dog</li>
+                                <li>Bright green sweet relish</li>
+                                <li>3 whole sport peppers for each dog</li>
+                                <li>White onion, finely diced</li>
+                                <li>Celery salt</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Boil the franks. Don’t grill them.</li>
+                                <li>Put each frank in a poppy-seed bun and run a stripe of yellow mustard down the center.</li>
+                                <li>Tuck a pickle spear on one side and a cucumber spear on the other.</li>
+                                <li>Add the tomato slices, relish, sport peppers and diced onion.</li>
+                                <li>Shake celery salt over everything.</li>
+                            </ol>
+                            <p class="mt-3 italic">No ketchup. We cannot stress this enough.</p>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="the blt dog hippey’s franks hot dog buns thick bacon strips mayonnaise shredded lettuce diced tomatoes">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The BLT Dog</h3>
+                            <span class="recipe-intro">Franks fried in bacon drippings, then everything you like about a BLT on top.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Thick bacon strips</li>
+                                <li>Mayonnaise</li>
+                                <li>Shredded lettuce</li>
+                                <li>Diced tomatoes</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Fry the bacon until crisp. Take it out and leave the drippings in the pan.</li>
+                                <li>Fry the franks in the bacon drippings.</li>
+                                <li>Toast the buns.</li>
+                                <li>Put the franks in the buns and top with mayonnaise, lettuce, tomatoes and the crisp bacon.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="pizza dogs hippey’s franks hot dog buns marinara sauce grated mozzarella parmesan dried oregano">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Pizza Dogs</h3>
+                            <span class="recipe-intro">Franks simmered in marinara, piled with cheese and broiled until it bubbles.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Marinara sauce</li>
+                                <li>Grated mozzarella</li>
+                                <li>Parmesan</li>
+                                <li>Dried oregano</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Simmer the franks in the marinara until heated through.</li>
+                                <li>Toast the buns. Spoon sauce onto each one and add a frank.</li>
+                                <li>Pile on the mozzarella and Parmesan, then the oregano.</li>
+                                <li>Broil until the cheese is golden and bubbling.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="the german dog hippey’s franks hot dog buns homemade sauerkraut sautéed onions spicy mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The German Dog</h3>
+                            <span class="recipe-intro">Sauerkraut, soft onions and a mustard with some bite.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Homemade sauerkraut</li>
+                                <li>Sautéed onions</li>
+                                <li>Spicy mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill or fry the franks.</li>
+                                <li>Put them in buns and top with sauerkraut and sautéed onions.</li>
+                                <li>Finish with spicy mustard.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="the korean dog hippey’s franks hot dog buns hoisin sauce or asian mustard kimchi red onion, thinly sliced">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Korean Dog</h3>
+                            <span class="recipe-intro">Kimchi and red onion on a smoky frank. Tangy, crunchy, a little hot.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Hoisin sauce or Asian mustard</li>
+                                <li>Kimchi</li>
+                                <li>Red onion, thinly sliced</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill or fry the franks.</li>
+                                <li>Put them in buns and drizzle with hoisin sauce or Asian mustard.</li>
+                                <li>Top with a good pile of kimchi and the red onion.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="the california dog hippey’s franks whole-wheat buns avocado, diced cucumber, diced sprouts shredded carrot green goddess dressing">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The California Dog</h3>
+                            <span class="recipe-intro">The light one: avocado, cucumber, sprouts and Green Goddess dressing.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Whole-wheat buns</li>
+                                <li>Avocado, diced</li>
+                                <li>Cucumber, diced</li>
+                                <li>Sprouts</li>
+                                <li>Shredded carrot</li>
+                                <li>Green Goddess dressing</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Boil the franks.</li>
+                                <li>Put them in whole-wheat buns.</li>
+                                <li>Pile on the avocado, cucumber, sprouts and carrot.</li>
+                                <li>Drizzle with Green Goddess dressing.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs quick" data-words="philly dogs hippey’s franks hoagie rolls bell pepper strips onion, sliced butter cheese sauce hot sauce">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Philly Dogs</h3>
+                            <span class="recipe-intro">South Philly called. They said to use a hoagie roll.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">12 minutes &middot; 7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hoagie rolls</li>
+                                <li>Bell pepper strips</li>
+                                <li>Onion, sliced</li>
+                                <li>Butter</li>
+                                <li>Cheese sauce</li>
+                                <li>Hot sauce</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks until you have grill marks you’re proud of.</li>
+                                <li>Sauté the peppers and onion in butter until soft and caramelized.</li>
+                                <li>Toast the hoagie rolls.</li>
+                                <li>Put the franks in the rolls and pour on the cheese sauce. Don’t be gentle about it.</li>
+                                <li>Pile on the peppers and onions, and add a dash of hot sauce.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs quick" data-words="italian dogs hippey’s franks hoagie rolls olive oil bell peppers, sliced onions, sliced garlic, chopped a pinch of cayenne a pinch of fennel seeds">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Italian Dogs</h3>
+                            <span class="recipe-intro">Peppers, onions, garlic and fennel seeds, all in one pan. The fennel seeds are not optional.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">15 minutes &middot; 8 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hoagie rolls</li>
+                                <li>Olive oil</li>
+                                <li>Bell peppers, sliced</li>
+                                <li>Onions, sliced</li>
+                                <li>Garlic, chopped</li>
+                                <li>A pinch of cayenne</li>
+                                <li>A pinch of fennel seeds</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Halve the franks lengthwise.</li>
+                                <li>Sauté them cut-side down in olive oil until deeply caramelized.</li>
+                                <li>Add the peppers and onions to the same pan.</li>
+                                <li>Add the garlic, cayenne, fennel seeds and a splash of water. Cook until everything is soft and glossy.</li>
+                                <li>Load it all onto toasted hoagie rolls.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="taco dogs hippey’s franks hot dog buns thick beef chili con queso cheese sauce tortilla strips white onion, diced pickled jalapeños fresh lime">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Taco Dogs</h3>
+                            <span class="recipe-intro">Chili, queso, crunchy tortilla strips and lime. Eat them right away.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">8 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Thick beef chili</li>
+                                <li>Con queso cheese sauce</li>
+                                <li>Tortilla strips</li>
+                                <li>White onion, diced</li>
+                                <li>Pickled jalapeños</li>
+                                <li>Fresh lime</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks until you have grill marks, and toast the buns.</li>
+                                <li>Spoon chili over each frank, end to end.</li>
+                                <li>Drizzle queso over the top and scatter on the tortilla strips.</li>
+                                <li>Add the onion and pickled jalapeños.</li>
+                                <li>Squeeze lime over everything and serve immediately, while the strips still crunch.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="po’ boy dogs hippey’s franks hot dog buns remoulade sauce or creole mustard shredded romaine pickled okra, sliced into rounds creole seasoning">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Po’ Boy Dogs</h3>
+                            <span class="recipe-intro">Denver, PA meets the French Quarter. The pickled okra is not optional.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Remoulade sauce or Creole mustard</li>
+                                <li>Shredded romaine</li>
+                                <li>Pickled okra, sliced into rounds</li>
+                                <li>Creole seasoning</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks until they have real grill marks.</li>
+                                <li>Grill the buns cut-side down until they char.</li>
+                                <li>Spread remoulade or Creole mustard on both sides of the buns.</li>
+                                <li>Add the franks and pile the romaine high.</li>
+                                <li>Lay 3 rounds of pickled okra along each dog and dust heavily with Creole seasoning.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="surf dogs hippey’s franks hot dog buns teriyaki sauce ½ cup chopped pineapple 1 tablespoon lime juice red onion, diced red bell pepper, diced scallion, sliced cayenne, salt and black pepper">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Surf Dogs</h3>
+                            <span class="recipe-intro">Teriyaki-brushed franks under a pile of pineapple salsa. It works.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">9 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Teriyaki sauce</li>
+                                <li>½ cup chopped pineapple</li>
+                                <li>1 tablespoon lime juice</li>
+                                <li>Red onion, diced</li>
+                                <li>Red bell pepper, diced</li>
+                                <li>Scallion, sliced</li>
+                                <li>Cayenne, salt and black pepper</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Toss the pineapple, lime juice, onion, bell pepper and scallion together. Season with cayenne, salt and black pepper, and let it sit while you grill.</li>
+                                <li>Grill the franks, brushing them with teriyaki sauce. Keep brushing until it caramelizes.</li>
+                                <li>Grill the buns right on the grate.</li>
+                                <li>Put the franks in the buns and pile the salsa as high as it will go.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="hot diggity dogs hippey’s jalapeño &amp; cheese franks hot dog buns jalapeño jack cheese, shredded pickled jalapeños, sliced">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Hot Diggity Dogs</h3>
+                            <span class="recipe-intro">Our Jalapeño &amp; Cheese Franks, with more jalapeño and more cheese.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">4 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Jalapeño &amp; Cheese Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Jalapeño Jack cheese, shredded</li>
+                                <li>Pickled jalapeños, sliced</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks until the skin splits slightly and you have good grill marks.</li>
+                                <li>Grill the buns cut-side down.</li>
+                                <li>Put the franks in the buns and top with the shredded cheese. It melts on contact.</li>
+                                <li>Layer on the pickled jalapeños.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="mac and cheese dogs hippey’s franks hot dog buns butter hot macaroni and cheese, homemade or boxed sharp cheddar, shredded black pepper">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Mac and Cheese Dogs</h3>
+                            <span class="recipe-intro">Is it too much? Yes. Is that a problem? No.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Butter</li>
+                                <li>Hot macaroni and cheese, homemade or boxed</li>
+                                <li>Sharp cheddar, shredded</li>
+                                <li>Black pepper</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks first and get real char on them.</li>
+                                <li>Butter the buns and toast them face down in a pan for 30 seconds.</li>
+                                <li>Put the franks in the buns and load them up with hot macaroni and cheese.</li>
+                                <li>Add the cheddar while everything is still hot enough to melt it, then a crack of black pepper.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="southern bbq dogs hippey’s franks hot dog buns coleslaw crispy fried onions barbecue sauce">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Southern BBQ Dogs</h3>
+                            <span class="recipe-intro">Coleslaw, crispy onions and plenty of barbecue sauce.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Coleslaw</li>
+                                <li>Crispy fried onions</li>
+                                <li>Barbecue sauce</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks and put them in buns.</li>
+                                <li>Top with coleslaw and crispy fried onions.</li>
+                                <li>Finish with a generous drizzle of barbecue sauce.</li>
+                            </ol>
+                            <p class="mt-3 italic">A tangy, vinegar-based slaw balances the richness of the sauce.</p>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="sriracha dogs hippey’s franks hot dog buns mayonnaise sriracha pickled jalapeños shredded carrots">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Sriracha Dogs</h3>
+                            <span class="recipe-intro">For the heat seekers: sriracha mayo, pickled jalapeños and cool carrot.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Mayonnaise</li>
+                                <li>Sriracha</li>
+                                <li>Pickled jalapeños</li>
+                                <li>Shredded carrots</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Mix the mayonnaise with sriracha until it’s as hot as you like it.</li>
+                                <li>Grill the franks and put them in buns.</li>
+                                <li>Top with the sriracha mayo, pickled jalapeños and shredded carrots.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs" data-words="mediterranean dogs hippey’s franks hot dog buns cucumber, diced feta cheese, crumbled kalamata olives, chopped tzatziki sauce fresh dill or mint">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Mediterranean Dogs</h3>
+                            <span class="recipe-intro">Cucumber, feta, olives and tzatziki. Light and fresh.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Hot dog buns</li>
+                                <li>Cucumber, diced</li>
+                                <li>Feta cheese, crumbled</li>
+                                <li>Kalamata olives, chopped</li>
+                                <li>Tzatziki sauce</li>
+                                <li>Fresh dill or mint</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks and put them in buns.</li>
+                                <li>Top with the cucumber, feta and olives.</li>
+                                <li>Drizzle with tzatziki and add fresh dill or mint.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs skillet quick" data-words="open-face cheese franks on rye hippey’s cheese franks rye bread sharp cheddar, shredded onion, diced brown mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Open-Face Cheese Franks on Rye</h3>
+                            <span class="recipe-intro">Smoke, then the cheese inside the frank, then the cheddar on top.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">10 minutes &middot; 5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Cheese Franks</li>
+                                <li>Rye bread</li>
+                                <li>Sharp cheddar, shredded</li>
+                                <li>Onion, diced</li>
+                                <li>Brown mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Split the franks lengthwise. Lay them cut-side down in a dry skillet and leave them until the flat side goes properly dark.</li>
+                                <li>Toast the rye in the same pan.</li>
+                                <li>Put the franks on the bread, cut-side up, and cover with the cheddar.</li>
+                                <li>Lid on for 2 minutes, until the cheese has melted.</li>
+                                <li>Top with diced onion. Brown mustard goes on the side.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="dogs party" data-words="hot dog sliders hippey’s franks slider buns caramelized onions pickles spicy mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Hot Dog Sliders</h3>
+                            <span class="recipe-intro">Grilled franks cut in half, on slider buns. Small enough to try them all.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>Slider buns</li>
+                                <li>Caramelized onions</li>
+                                <li>Pickles</li>
+                                <li>Spicy mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Grill the franks and cut them in half.</li>
+                                <li>Put the halves on slider buns.</li>
+                                <li>Top with caramelized onions, pickles and spicy mustard.</li>
+                            </ol>
+                            <p class="mt-3 italic">Try a different build on each: relish with sharp cheddar, sauerkraut with green apple, or pico de gallo with pickled jalapeño.</p>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="party dogs quick" data-words="pigs in a blanket 8 hippey’s franks crescent dough poppy seeds, if you have them brown mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Pigs in a Blanket</h3>
+                            <span class="recipe-intro">Somebody is going to ask you to bring something. This is the thing you bring.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">20 minutes &middot; 4 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>8 Hippey’s Franks</li>
+                                <li>Crescent dough</li>
+                                <li>Poppy seeds, if you have them</li>
+                                <li>Brown mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Heat the oven to 375°F. Cut the franks into thirds.</li>
+                                <li>Wrap each piece in a triangle of crescent dough. Sprinkle with poppy seeds.</li>
+                                <li>Bake for 13 minutes, until the dough is properly golden, not pale.</li>
+                                <li>Serve around a bowl of brown mustard.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="party dogs quick" data-words="mummy dogs hippey’s franks 1 tube crescent dough american cheese, cut into strips, if you like mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Mummy Dogs</h3>
+                            <span class="recipe-intro">A Halloween supper the kids will actually eat before they go out.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">20 minutes &middot; 4 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks</li>
+                                <li>1 tube crescent dough</li>
+                                <li>American cheese, cut into strips, if you like</li>
+                                <li>Mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Heat the oven to 375°F. Unroll the dough and cut it into thin strips.</li>
+                                <li>Wrap each frank like a bandage, crisscrossing, with a small gap near one end for the face. Tuck a strip of cheese under the wrap if you like.</li>
+                                <li>Bake for 13 to 17 minutes, until the dough is golden.</li>
+                                <li>Add two dots of mustard for eyes.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="party ring" data-words="ring bologna pinwheels hippey’s ring bologna, thinly sliced flour tortillas cream cheese, softened chives black pepper">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna Pinwheels</h3>
+                            <span class="recipe-intro">You’ll need something you can make the night before. This is it.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">Make ahead 1 hour in the fridge &middot; 5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna, thinly sliced</li>
+                                <li>Flour tortillas</li>
+                                <li>Cream cheese, softened</li>
+                                <li>Chives</li>
+                                <li>Black pepper</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Spread softened cream cheese edge to edge on each tortilla. Soften it first or you’ll tear the tortilla.</li>
+                                <li>Layer the bologna over the whole thing, overlapping, with no gaps.</li>
+                                <li>Add chives and a crack of black pepper. Roll it as tight as you can.</li>
+                                <li>Chill for an hour. Cold is what makes it slice clean.</li>
+                                <li>Cut into rounds.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="party ring" data-words="ring bologna cheese ball ½ hippey’s ring bologna 2 blocks cream cheese, softened 1 cup shredded sharp cheddar a little grated onion black pepper chopped parsley toasted pecans, chopped crackers">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna Cheese Ball</h3>
+                            <span class="recipe-intro">The cheese ball is a Pennsylvania institution. Here’s how to fix the boring ones.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">Make ahead chill overnight &middot; 8 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>½ Hippey’s Ring Bologna</li>
+                                <li>2 blocks cream cheese, softened</li>
+                                <li>1 cup shredded sharp cheddar</li>
+                                <li>A little grated onion</li>
+                                <li>Black pepper</li>
+                                <li>Chopped parsley</li>
+                                <li>Toasted pecans, chopped</li>
+                                <li>Crackers</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Dice the bologna as fine as you can get it.</li>
+                                <li>Mix it hard with the cream cheese, cheddar, onion and pepper until it’s one thing.</li>
+                                <li>Shape it into a ball, wrap it tight and chill overnight. Skip this and it slumps.</li>
+                                <li>Before you serve, roll it in the parsley and pecans. Set crackers around the base.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet ring breakfast" data-words="ring bologna and potato skillet hippey’s ring bologna butter yukon gold potatoes, diced onion, diced black pepper smoked paprika a splash of hot sauce">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna and Potato Skillet</h3>
+                            <span class="recipe-intro">The most Lancaster County meal you can make in one pan.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna</li>
+                                <li>Butter</li>
+                                <li>Yukon Gold potatoes, diced</li>
+                                <li>Onion, diced</li>
+                                <li>Black pepper</li>
+                                <li>Smoked paprika</li>
+                                <li>A splash of hot sauce</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Slice the bologna into thick rounds. Fry them in butter until the edges go dark and curl up, then take them out.</li>
+                                <li>In the same pan, fry the potatoes until golden and crispy. Don’t wipe the pan first.</li>
+                                <li>Add the onion and cook until soft.</li>
+                                <li>Put the bologna back in. Season with pepper, paprika and hot sauce.</li>
+                                <li>Serve it straight from the skillet.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet ring" data-words="haluski with ring bologna 1 hippey’s ring bologna butter 1 head cabbage, thinly sliced 2 onions, sliced 12 ounces wide egg noodles black pepper a little dill, if you like it">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Haluski with Ring Bologna</h3>
+                            <span class="recipe-intro">Cabbage and noodles. One pan, cheap, and better the next day.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>1 Hippey’s Ring Bologna</li>
+                                <li>Butter</li>
+                                <li>1 head cabbage, thinly sliced</li>
+                                <li>2 onions, sliced</li>
+                                <li>12 ounces wide egg noodles</li>
+                                <li>Black pepper</li>
+                                <li>A little dill, if you like it</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Slice the bologna into half-moons and brown them in butter until the edges curl. Take them out.</li>
+                                <li>In the same pan, cook the cabbage and onions in a few more tablespoons of butter, low and slow, for about 30 minutes. Stir now and then until soft, golden and a little sticky.</li>
+                                <li>Boil the noodles, drain them and toss them in.</li>
+                                <li>Put the bologna back in with lots of black pepper, and dill if you like.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet ring" data-words="ring bologna and sauerkraut 1 hippey’s ring bologna, sliced 1 onion, sliced 2 cups sauerkraut, drained a good pinch of caraway boiled potatoes mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna and Sauerkraut</h3>
+                            <span class="recipe-intro">Supper in Lancaster County for generations, and it hasn’t needed updating once.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>1 Hippey’s Ring Bologna, sliced</li>
+                                <li>1 onion, sliced</li>
+                                <li>2 cups sauerkraut, drained</li>
+                                <li>A good pinch of caraway</li>
+                                <li>Boiled potatoes</li>
+                                <li>Mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Brown the bologna in a skillet. Take it out and leave the fat. That fat is the entire recipe.</li>
+                                <li>Soften the onion in it. Add the sauerkraut and caraway, and cook for 10 minutes.</li>
+                                <li>Put the bologna back in. Cover it and cook on low for 15 minutes.</li>
+                                <li>Serve with boiled potatoes and mustard.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet ring" data-words="smoky corn chowder ½ hippey’s ring bologna, cubed 1 onion, diced 2 potatoes, diced 1 bag frozen corn 4 cups chicken stock ½ cup cream black pepper chives, if you have them">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Smoky Corn Chowder</h3>
+                            <span class="recipe-intro">Half a ring in the fridge and a cold week ahead. The smoke carries all the way through.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">8 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>½ Hippey’s Ring Bologna, cubed</li>
+                                <li>1 onion, diced</li>
+                                <li>2 potatoes, diced</li>
+                                <li>1 bag frozen corn</li>
+                                <li>4 cups chicken stock</li>
+                                <li>½ cup cream</li>
+                                <li>Black pepper</li>
+                                <li>Chives, if you have them</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Brown the bologna hard in the bottom of a pot. Take it out and leave the fat behind.</li>
+                                <li>Cook the onion and potatoes in the fat for 5 minutes.</li>
+                                <li>Add the corn and stock. Simmer for 20 minutes, until the potato gives.</li>
+                                <li>Take it off the heat. Stir in the cream and put the bologna back in.</li>
+                                <li>Finish with lots of black pepper, and chives if you have them. Serve with bread for dipping.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet quick" data-words="franks and pierogi skillet 4 hippey’s franks pierogi butter 1 onion, sliced chives black pepper sour cream or mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Franks and Pierogi Skillet</h3>
+                            <span class="recipe-intro">Two things Pennsylvania does better than anywhere else, in the same pan.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">20 minutes &middot; 7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>4 Hippey’s Franks</li>
+                                <li>Pierogi</li>
+                                <li>Butter</li>
+                                <li>1 onion, sliced</li>
+                                <li>Chives</li>
+                                <li>Black pepper</li>
+                                <li>Sour cream or mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Brown the pierogi in butter on both sides until the edges crisp. Take them out.</li>
+                                <li>Soften the onion in what’s left.</li>
+                                <li>Cut the franks into thick coins and brown them hard. You want dark edges.</li>
+                                <li>Put everything back in the pan together for 2 minutes. Add chives and black pepper.</li>
+                                <li>Serve with sour cream, or mustard if your family is like ours.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet" data-words="baked beans and franks 8 hippey’s franks 1 onion 2 cans beans a good pour of molasses a spoonful of brown mustard a handful of brown sugar bread and butter">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Baked Beans and Franks</h3>
+                            <span class="recipe-intro">The grown-up version, and it takes the same amount of effort.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">45 minutes in the oven &middot; 7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>8 Hippey’s Franks</li>
+                                <li>1 onion</li>
+                                <li>2 cans beans</li>
+                                <li>A good pour of molasses</li>
+                                <li>A spoonful of brown mustard</li>
+                                <li>A handful of brown sugar</li>
+                                <li>Bread and butter</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Heat the oven to 350°F. Cut the franks into thick coins and brown them hard in a Dutch oven. Take them out and leave every bit of the fat.</li>
+                                <li>Cook the onion in that fat for 5 minutes, until soft.</li>
+                                <li>Stir in the beans, molasses, mustard and brown sugar until it’s one thing.</li>
+                                <li>Put the franks back in. Bake uncovered for 45 minutes, until the top darkens and goes a little crusty at the edges.</li>
+                                <li>Serve with bread and butter.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="skillet ring party" data-words="ring bologna stuffing 1 hippey’s ring bologna, diced your family’s stuffing: bread, celery, onion and sage">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna Stuffing</h3>
+                            <span class="recipe-intro">The same stuffing your family expects, with something underneath it they can’t name.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">2 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>1 Hippey’s Ring Bologna, diced</li>
+                                <li>Your family’s stuffing: bread, celery, onion and sage</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Brown the bologna hard in a skillet. You want dark edges and rendered fat.</li>
+                                <li>Fold it into your bread, celery, onion and sage. The fat goes in too.</li>
+                                <li>Bake it the way you always do.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="boards ring" data-words="ring bologna grilled cheese hippey’s ring bologna, sliced into rounds bread sliced cheese butter brown mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna Grilled Cheese</h3>
+                            <span class="recipe-intro">A grilled cheese with nothing in it is a snack. This one is lunch.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna, sliced into rounds</li>
+                                <li>Bread</li>
+                                <li>Sliced cheese</li>
+                                <li>Butter</li>
+                                <li>Brown mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Fry the bologna in a dry pan until the edges curl. Set it aside and keep the pan.</li>
+                                <li>Build the sandwich: cheese, bologna, cheese. It needs cheese on both sides to hold together.</li>
+                                <li>Butter the outside of the bread, not the pan. Cook on low heat.</li>
+                                <li>Press it, flip it once, and cut it diagonally.</li>
+                                <li>Serve with brown mustard for dipping.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="breakfast ring" data-words="ring bologna egg cups hippey’s ring bologna eggs black pepper chives, if you have them buttered toast">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna Egg Cups</h3>
+                            <span class="recipe-intro">As it fries, the ring curls into a little cup. Somebody figured out to put an egg in it.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">5 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna</li>
+                                <li>Eggs</li>
+                                <li>Black pepper</li>
+                                <li>Chives, if you have them</li>
+                                <li>Buttered toast</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Cut the ring thick, a good half inch. Lay the slices in a dry skillet on medium.</li>
+                                <li>Fry until the edges pull up and each slice makes a little cup.</li>
+                                <li>Crack an egg into each cup and let it set. Give it 2 minutes if you want the yolk running.</li>
+                                <li>Add black pepper and chives. Serve with buttered toast to chase the yolk.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="breakfast ring skillet" data-words="ring bologna breakfast hash hippey’s ring bologna, diced butter potatoes, diced onions, diced peppers, diced 2 eggs">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Ring Bologna Breakfast Hash</h3>
+                            <span class="recipe-intro">The kind of breakfast that makes you want to call someone and tell them about it.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">6 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna, diced</li>
+                                <li>Butter</li>
+                                <li>Potatoes, diced</li>
+                                <li>Onions, diced</li>
+                                <li>Peppers, diced</li>
+                                <li>2 eggs</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Fry the potatoes in butter in a cast-iron pan until golden.</li>
+                                <li>Add the onions, peppers and bologna. Cook until the vegetables are soft and the bologna is browned.</li>
+                                <li>Top with two fried eggs.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="breakfast dogs" data-words="scrambled eggs and franks hippey’s franks, sliced eggs bacon toast">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">Scrambled Eggs and Franks</h3>
+                            <span class="recipe-intro">The party’s over, but breakfast doesn’t care. The best use for leftover franks.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">4 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Franks, sliced</li>
+                                <li>Eggs</li>
+                                <li>Bacon</li>
+                                <li>Toast</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Fry the bacon and take it out of the skillet.</li>
+                                <li>Brown the franks in the same skillet.</li>
+                                <li>Pour in the beaten eggs and stir gently until they’re set.</li>
+                                <li>Serve with the bacon and toast.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="boards ring party quick" data-words="the rosette board hippey’s ring bologna, thinly sliced hippey’s snack sticks sharp cheddar, cubed red apple, sliced walnuts dried apricots, if you have them crackers grainy brown mustard a sprig of rosemary">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Rosette Board</h3>
+                            <span class="recipe-intro">Most boards start with the cheese, and that’s backwards. Start with the ring.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">12 minutes &middot; 9 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna, thinly sliced</li>
+                                <li>Hippey’s Snack Sticks</li>
+                                <li>Sharp cheddar, cubed</li>
+                                <li>Red apple, sliced</li>
+                                <li>Walnuts</li>
+                                <li>Dried apricots, if you have them</li>
+                                <li>Crackers</li>
+                                <li>Grainy brown mustard</li>
+                                <li>A sprig of rosemary</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Roll the bologna slices into loose rosettes and put them down first.</li>
+                                <li>Arrange the cheddar around them and fan out the snack sticks.</li>
+                                <li>Fill in with the apple, walnuts and apricots. Put the crackers around the edge.</li>
+                                <li>Set a small bowl of mustard dead center and lay the rosemary on top.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="boards ring party" data-words="the holiday plate hippey’s ring bologna, sliced thick hippey’s snack sticks sharp cheddar grapes walnuts crackers brown mustard">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Holiday Plate</h3>
+                            <span class="recipe-intro">For the night everybody’s in town and nobody is cooking anything serious.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">7 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Ring Bologna, sliced thick</li>
+                                <li>Hippey’s Snack Sticks</li>
+                                <li>Sharp cheddar</li>
+                                <li>Grapes</li>
+                                <li>Walnuts</li>
+                                <li>Crackers</li>
+                                <li>Brown mustard</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Lay out the bologna and snack sticks.</li>
+                                <li>Add the cheddar, grapes, walnuts and crackers.</li>
+                                <li>Put a bowl of brown mustard in the middle, set it down and step back.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="boards ring" data-words="the honey ring board hippey’s honey ring bologna, thinly sliced sharp white cheddar butter crackers honey">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Honey Ring Board</h3>
+                            <span class="recipe-intro">Honey Ring Bologna with sharp white cheddar. The sweet plays against the salt.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">4 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Honey Ring Bologna, thinly sliced</li>
+                                <li>Sharp white cheddar</li>
+                                <li>Butter crackers</li>
+                                <li>Honey</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Slice the bologna thin and lay it out with the cheddar and crackers.</li>
+                                <li>Drizzle a little extra honey over the top.</li>
+                            </ol>
+                        </div>
+                    </details>
+                    <details class="recipe-card" data-recipe data-cats="boards" data-words="the road trip sandwich hippey’s sweet bologna, thinly sliced sharp cheddar mustard soft white bread">
+                        <summary>
+                            <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Road Trip Sandwich</h3>
+                            <span class="recipe-intro">Sweet bologna and sharp cheddar on soft white bread. It doesn’t go soggy.</span>
+                            <span class="recipe-facts block mt-1 sm:mt-2">4 ingredients</span>
+                        </summary>
+                        <div class="recipe-inside">
+                            <h4>What you need</h4>
+                            <ul class="recipe-need">
+                                <li>Hippey’s Sweet Bologna, thinly sliced</li>
+                                <li>Sharp cheddar</li>
+                                <li>Mustard</li>
+                                <li>Soft white bread</li>
+                            </ul>
+                            <h4>How to make it</h4>
+                            <ol class="recipe-steps">
+                                <li>Spread mustard on one side only. The sweet does enough on its own.</li>
+                                <li>Add the bologna and cheddar and close the sandwich.</li>
+                                <li>Wrap it tight in parchment and twist the ends.</li>
+                            </ol>
+                            <p class="mt-3 italic">Eat it somewhere around hour two.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+        </div>
+        <section class="bg-parchment flex flex-col items-center text-center gap-5 px-6 py-12 md:py-16">
+            <h2 class="font-heading text-headline text-navy text-balance">Made something good with Hippey’s?</h2>
+            <p class="text-body">Tag us with <strong class="font-secondary text-rust">#ILoveHippeys</strong></p>
+            <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+        </section>
+    </main-layout>
+</body>
+</html>

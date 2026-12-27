@@ -7,6 +7,7 @@ const MENU = [
         ["/franks", "Franks", ["franks-original-thumb", 176, 128]],
         ["/meat-sticks", "Meat Sticks", ["sticks-smoked-thumb", 113, 176]],
     ]],
+    ["/recipes", "Recipes"],
     ["/where-to-buy", "Where to Buy", [["/factory-sale", "Factory Sale"]]],
     ["/how-we-make-it", "How We Make It"],
     ["/our-story", "Our Story", [["/reviews", "Reviews"]]],
@@ -52,9 +53,10 @@ class MainLayout extends HTMLElement {
                         class="hidden lg:flex items-center gap-x-4 xl:gap-x-8 ms-auto
                                 font-secondary text-body text-navy">
                         <a href="/products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
+                        <a href="/recipes.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Recipes</a>
                         <a href="/how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
                         <a href="/our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
-                        <a href="/reviews.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Reviews</a>
+                        <a href="/reviews.html" class="nav-link inline-flex lg:max-xl:hidden items-center min-h-11 whitespace-nowrap">Reviews</a>
                         <a href="/wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
                         <a href="/contact.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
                     </nav>
@@ -145,6 +147,7 @@ class MainLayout extends HTMLElement {
                             <!-- TODO: add a Blog link once that page exists -->
                             <ul class="text-body">
                                 <li><a href="/where-to-buy.html" class="footer-link">Where to Buy</a></li>
+                                <li><a href="/recipes.html" class="footer-link">Recipes</a></li>
                                 <li><a href="/factory-sale.html" class="footer-link">Factory Sale</a></li>
                                 <li><a href="/faqs.html" class="footer-link">FAQs</a></li>
                                 <li><a href="/service-area.html" class="footer-link">Areas We Serve</a></li>
