@@ -6,3 +6,13 @@
 /products/franks /franks 302
 /products/ring-bologna /ring-bologna 302
 /products/meat-sticks /meat-sticks 302
+
+# Old denvermeats.com pages whose address changed
+/about-us /our-story 301
+/about-us/ /our-story 301
+/testimonials /reviews 301
+/testimonials/ /reviews 301
+/locations /where-to-buy 301
+/locations/ /where-to-buy 301
+/free-recipes /products 301
+/free-recipes/ /products 301
