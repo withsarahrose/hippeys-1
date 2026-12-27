@@ -4,6 +4,7 @@
 @import "./css/blog.css";
 @import "./css/legal.css";
 @import "./css/contact.css";
+@import "./css/areas.css";
 @source not "./comments";
 
 @font-face {
@@ -423,9 +424,13 @@ body {
         }
     }
 
-    /* License and association logos, on white because they are drawn for it */
-    .licenses { @apply grid grid-cols-3 gap-3 w-full md:w-[27rem]; }
-    .licenses li { @apply flex items-center justify-center bg-white p-2 h-20; }
+    /* License and membership logos: one band across the top of the footer */
+    .licenses { @apply bg-cream text-navy text-center px-4 sm:px-6 py-7 md:py-9 border-b-4 border-rust; }
+    .licenses h2 { @apply flex items-center justify-center gap-4 max-w-3xl mx-auto font-secondary font-bold text-body text-rust uppercase tracking-wider text-balance; }
+    .licenses h2::before, .licenses h2::after { content: ""; @apply h-px min-w-4 flex-1 bg-rust/40; }
+    .licenses ul { @apply grid grid-cols-3 items-center max-w-3xl mx-auto mt-5; }
+    .licenses li { @apply flex items-center justify-center px-3 sm:px-8 h-16 sm:h-24; }
+    .licenses li + li { @apply border-l border-navy/20; }
     .licenses img { @apply max-w-full max-h-full w-auto h-auto object-contain; }
 
     .footer-link {

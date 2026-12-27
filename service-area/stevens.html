@@ -11,6 +11,8 @@
     <link rel="preload" as="image" href="/assets/photos/mascot.webp">
     <script src="/js/dogs.js" defer blocking="render"></script>
     <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/areas.js" type="module"></script>
     <title>Meat Stick Products in Stevens PA | Denver Meat, Co.</title>
     <meta name="description" content="At Denver Meat, Co., we deliver bold flavor and trusted quality meat stick products in Stevens PA and throughout the surrounding area. Call us today.">
     <meta property="og:type" content="website">
@@ -24,29 +26,61 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">Meat Sticks made just down the road from Stevens, PA</h1>
-            <p class="max-w-3xl mx-auto text-body mt-6">Hippey’s has been making meat sticks on Railroad Street in Denver, PA since 1969, a short drive from Stevens. Our meat sticks are smoked over real hickory and on the shelf at stores where Stevens families already shop.</p>
-        </section>
-        <section aria-label="Local favorites" class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid md:grid-cols-2 items-center gap-8">
-                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
-                    <!-- CONFIRM featured product availability with the listed stores. -->
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weis Markets in nearby Ephrata</span></li>
-                </ul>
-                <a href="../meat-sticks.html" class="group block bg-white border border-charcoal/20">
-                    <img src="/assets/photos/meat-sticks-tailgate.webp" alt="Hippey’s meat sticks at a tailgate" class="w-full aspect-video object-cover">
-                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore Meat Sticks <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
-                </a>
+        <section class="area-top torn">
+            <div class="area-grid">
+                <div class="flex flex-col items-start gap-5">
+                    <h1 class="text-title text-navy font-heading text-balance">Meat Sticks made just down the road from Stevens, PA</h1>
+                    <p class="text-body">Hippey’s has been making meat sticks on Railroad Street in Denver, PA since 1969, a short drive from Stevens. Our meat sticks are smoked over real hickory and on the shelf at stores where Stevens families already shop.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../where-to-buy.html?q=Ephrata#stores" class="btn btn-accent"><span>Find a store</span></a>
+                        <a href="../meat-sticks.html" class="btn btn-secondary"><span>See the meat sticks</span></a>
+                    </div>
+                </div>
+                <!-- The real outline of Stevens: US Census Bureau, public domain. The hot dog: js/areas.js -->
+                <figure class="area-shape">
+                    <div class="relative">
+                        <svg class="town-shape" viewBox="2 85 596 430" role="img" aria-label="Hippey’s meat sticks standing in a glass jar, in the shape of Stevens"><clipPath id="shape-stevens"><path id="shape-stevens-line" clip-rule="evenodd" d="M16.0 303.9L80.0 254.3L126.4 146.3L150.1 106.4L155.1 99.2L174.9 128.5L223.7 136.6L288.1 183.1L297.8 160.7L369.3 115.0L412.5 145.0L474.6 100.3L498.9 120.6L495.0 126.3L518.4 146.1L500.0 289.0L516.5 305.8L502.1 324.4L584.0 416.5L490.7 440.2L366.4 500.8L283.4 373.5L227.4 336.9L67.7 386.5Z"/></clipPath><use href="#shape-stevens-line" class="shape-edge"/><image href="/assets/areas/sticks-in-jar.webp" x="2" y="85" width="596" height="430" preserveAspectRatio="xMidYMid slice" clip-path="url(#shape-stevens)"/><use href="#shape-stevens-line" class="shape-line"/></svg>
+                        <div class="area-dog" data-sign="STEVENS" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>The shape of Stevens, on the map</figcaption>
+                </figure>
             </div>
         </section>
-        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
-            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
-            <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
-        </nav>
+        <section aria-label="Photos" class="bg-cream pt-12 md:pt-16 pb-4 md:pb-8">
+            <div class="prints max-w-7xl mx-auto" tabindex="0" role="group" aria-label="Photos of Hippey’s meats">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="/assets/areas/cucumber-board.webp" alt="Sliced sausage with cheese, cucumber and mustard" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>With something green</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="/assets/areas/summer-table.webp" alt="A summer table with corn, watermelon, skewers and Hippey’s meats" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Summer, more or less</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="/assets/areas/pasta-and-corn.webp" alt="A bowl of pasta salad with sliced meats, next to corn" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Bring it to the picnic</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-5 text-navy">
+                    <h2 class="font-heading text-headline text-balance">About 2 miles as the hot dog flies</h2>
+                    <p class="text-body text-charcoal">From our smokehouse in Denver to Stevens. He barely needs the cape.</p>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <ul class="flex flex-col gap-3 font-heading text-subhead leading-tight">
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weis Markets in nearby Ephrata</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../service-area.html" class="btn btn-nav"><span>All areas</span></a>
+                        <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
+                    </div>
+                </div>
+                <area-map town="stevens"></area-map>
+            </div>
+        </section>
     </main-layout>
 </body>
 </html>

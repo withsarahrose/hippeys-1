@@ -11,6 +11,8 @@
     <link rel="preload" as="image" href="/assets/photos/mascot.webp">
     <script src="/js/dogs.js" defer blocking="render"></script>
     <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/areas.js" type="module"></script>
     <title>Meat Packing Products in Ephrata PA | Denver Meat, Co.</title>
     <meta name="description" content="Searching for quality meat packing products in Ephrata PA? At Denver Meat, Co., we offer the highest quality meat products through generations...">
     <meta property="og:type" content="website">
@@ -24,29 +26,61 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">All meats made just down the road from Ephrata, PA</h1>
-            <p class="max-w-3xl mx-auto text-body mt-6">Hippey’s has been making all our meats on Railroad Street in Denver, PA since 1969, a short drive from Ephrata. Our meats are smoked over real hickory and on the shelf at stores where Ephrata families already shop.</p>
-        </section>
-        <section aria-label="Local favorites" class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid md:grid-cols-2 items-center gap-8">
-                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
-                    <!-- CONFIRM featured product availability with the listed stores. -->
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weis Markets and Redner’s Warehouse Market</span></li>
-                </ul>
-                <a href="../products.html" class="group block bg-white border border-charcoal/20">
-                    <img src="/assets/photos/table-spread.webp" alt="A picnic spread with Hippey’s hot dogs" class="w-full aspect-video object-cover">
-                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore all our meats <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
-                </a>
+        <section class="area-top torn">
+            <div class="area-grid">
+                <div class="flex flex-col items-start gap-5">
+                    <h1 class="text-title text-navy font-heading text-balance">All meats made just down the road from Ephrata, PA</h1>
+                    <p class="text-body">Hippey’s has been making all our meats on Railroad Street in Denver, PA since 1969, a short drive from Ephrata. Our meats are smoked over real hickory and on the shelf at stores where Ephrata families already shop.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../where-to-buy.html?q=Ephrata#stores" class="btn btn-accent"><span>Find a store</span></a>
+                        <a href="../products.html" class="btn btn-secondary"><span>See all our meats</span></a>
+                    </div>
+                </div>
+                <!-- The real outline of Ephrata borough: US Census Bureau, public domain. The hot dog: js/areas.js -->
+                <figure class="area-shape">
+                    <div class="relative">
+                        <svg class="town-shape" viewBox="2 48 596 504" role="img" aria-label="Skewers of Hippey’s meats, peppers and onions, in the shape of Ephrata borough"><clipPath id="shape-ephrata"><path id="shape-ephrata-line" clip-rule="evenodd" d="M16.0 93.6L40.9 72.9L40.1 72.3L46.2 61.9L69.1 90.9L96.2 87.2L119.9 92.5L109.3 132.5L124.6 132.7L162.8 167.7L209.5 148.8L212.0 123.9L218.1 170.8L256.0 193.3L248.9 167.9L275.8 208.5L265.6 215.6L312.3 208.9L306.8 182.8L353.0 141.9L388.4 127.5L397.0 139.4L372.8 147.7L370.2 182.9L382.3 222.7L373.4 238.1L395.6 248.5L430.6 228.5L459.0 253.9L476.2 291.6L550.2 274.0L572.9 278.6L584.0 327.8L545.3 341.1L548.4 350.1L490.0 385.8L481.6 387.8L465.2 333.1L438.3 340.0L420.3 355.9L384.3 395.0L374.8 422.4L401.1 423.3L411.2 436.1L395.0 456.0L429.0 463.1L417.8 474.1L387.5 500.3L367.6 496.5L350.1 459.2L338.0 467.5L308.6 422.1L272.8 428.3L279.9 440.7L271.7 451.7L304.2 436.6L310.1 448.9L297.0 454.3L302.7 472.6L275.2 469.5L265.5 448.6L251.2 455.5L246.2 445.6L222.8 443.0L199.9 459.0L179.6 447.3L191.6 436.0L190.1 414.3L151.3 432.0L144.3 457.8L165.0 460.9L133.0 491.2L105.4 502.4L108.6 511.4L117.2 508.8L129.5 533.2L96.3 538.1L88.0 520.2L99.3 513.2L88.3 509.4L111.9 457.0L106.9 450.6L74.5 452.1L77.8 421.0L97.0 375.5L119.5 373.9L118.1 345.4L143.9 341.3L152.2 320.6L138.2 316.0L150.4 292.8L108.0 296.4L112.8 275.9L92.0 276.0L93.0 227.2L80.8 223.7L87.3 195.7L40.8 156.2L59.7 133.4L49.7 115.6L61.7 107.5L36.2 79.6Z"/></clipPath><use href="#shape-ephrata-line" class="shape-edge"/><image href="/assets/areas/skewers.webp" x="2" y="48" width="596" height="504" preserveAspectRatio="xMidYMid slice" clip-path="url(#shape-ephrata)"/><use href="#shape-ephrata-line" class="shape-line"/></svg>
+                        <div class="area-dog" data-sign="EPHRATA" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>The shape of Ephrata borough, on the map</figcaption>
+                </figure>
             </div>
         </section>
-        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
-            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
-            <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
-        </nav>
+        <section aria-label="Photos" class="bg-cream pt-12 md:pt-16 pb-4 md:pb-8">
+            <div class="prints max-w-7xl mx-auto" tabindex="0" role="group" aria-label="Photos of Hippey’s meats">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="/assets/areas/skewers-table.webp" alt="A platter of meat and vegetable skewers held over a table" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>On a stick</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="/assets/areas/pasta-bowl.webp" alt="Pasta salad with sliced Hippey’s meats and tomatoes" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>In a bowl</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="/assets/areas/mustard-dogs.webp" alt="Two hot dogs with mustard and onion" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>In a bun</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-5 text-navy">
+                    <h2 class="font-heading text-headline text-balance">About 4 miles as the hot dog flies</h2>
+                    <p class="text-body text-charcoal">From our smokehouse in Denver to the middle of Ephrata.</p>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <ul class="flex flex-col gap-3 font-heading text-subhead leading-tight">
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weis Markets and Redner’s Warehouse Market</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../service-area.html" class="btn btn-nav"><span>All areas</span></a>
+                        <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
+                    </div>
+                </div>
+                <area-map town="ephrata"></area-map>
+            </div>
+        </section>
     </main-layout>
 </body>
 </html>

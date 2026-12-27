@@ -11,6 +11,8 @@
     <link rel="preload" as="image" href="/assets/photos/mascot.webp">
     <script src="/js/dogs.js" defer blocking="render"></script>
     <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/areas.js" type="module"></script>
     <title>Hot Dog Manufacturing in Denver, PA | Denver Meat Co.</title>
     <meta name="description" content="Discover hot dog manufacturing in Denver, PA with Denver Meat Co. Since 1969, we’ve crafted hardwood-smoked franks using high-quality beef &amp; pork.">
     <meta property="og:type" content="website">
@@ -24,29 +26,60 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">Franks made right here in Denver, PA</h1>
-            <p class="max-w-3xl mx-auto text-body mt-6">Denver, PA has been our hometown since 1969. We’ve been making Hippey’s franks on Railroad Street ever since. Our franks are smoked over real hickory and on the shelf at stores where Denver families already shop.</p>
-        </section>
-        <section aria-label="Local favorites" class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid md:grid-cols-2 items-center gap-8">
-                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
-                    <!-- CONFIRM featured product availability with the listed stores. -->
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weaver’s Market on North Reading Road</span></li>
-                </ul>
-                <a href="../franks.html" class="group block bg-white border border-charcoal/20">
-                    <img src="/assets/photos/franks-on-the-grill.webp" alt="Hippey’s franks on the grill" class="w-full aspect-video object-cover">
-                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore Franks <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
-                </a>
+        <section class="area-top torn">
+            <div class="area-grid">
+                <div class="flex flex-col items-start gap-5">
+                    <h1 class="text-title text-navy font-heading text-balance">Franks made right here in Denver, PA</h1>
+                    <p class="text-body">Denver, PA has been our hometown since 1969. We’ve been making Hippey’s franks on Railroad Street ever since. Our franks are smoked over real hickory and on the shelf at stores where Denver families already shop.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../where-to-buy.html?q=Denver#stores" class="btn btn-accent"><span>Find a store</span></a>
+                        <a href="../franks.html" class="btn btn-secondary"><span>See the franks</span></a>
+                    </div>
+                </div>
+                <!-- The real outline of Denver borough: US Census Bureau, public domain. The hot dog: js/areas.js -->
+                <figure class="area-shape">
+                    <div class="relative">
+                        <svg class="town-shape" viewBox="3 2 594 596" role="img" aria-label="Hippey’s franks with relish, onion and ketchup, in the shape of Denver borough"><clipPath id="shape-denver"><path id="shape-denver-line" clip-rule="evenodd" d="M29.4 459.3L170.7 405.6L242.5 321.1L227.5 302.5L276.6 224.1L271.7 215.2L276.9 153.4L362.2 157.1L395.0 150.2L424.2 110.2L398.2 100.2L388.4 118.0L354.6 106.7L368.2 63.3L349.9 58.2L362.5 16.0L493.5 114.2L533.5 78.9L564.1 117.9L504.4 184.3L462.5 258.4L481.4 263.3L503.1 227.6L549.8 237.0L572.9 261.5L579.9 331.5L567.9 352.6L560.2 359.6L582.9 420.3L498.2 469.6L474.1 436.6L450.1 413.7L367.4 469.4L336.7 430.1L250.4 536.1L188.6 556.2L160.9 533.1L90.2 584.0L41.0 549.8L17.1 495.1Z"/></clipPath><use href="#shape-denver-line" class="shape-edge"/><image href="/assets/areas/relish-dogs.webp" x="3" y="2" width="594" height="596" preserveAspectRatio="xMidYMid slice" clip-path="url(#shape-denver)"/><use href="#shape-denver-line" class="shape-line"/></svg>
+                        <div class="area-dog" data-sign="DENVER" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>The shape of Denver borough, on the map</figcaption>
+                </figure>
             </div>
         </section>
-        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
-            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
-            <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
-        </nav>
+        <section aria-label="Photos" class="bg-cream pt-12 md:pt-16 pb-4 md:pb-8">
+            <div class="prints max-w-7xl mx-auto" tabindex="0" role="group" aria-label="Photos of Hippey’s meats">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="/assets/areas/plant-sign.webp" alt="A Hippey’s Hot Dogs sign: naturally wood smoked, est. 1969, Denver, PA 17517" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>The sign at our plant</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="/assets/areas/franks-on-racks.webp" alt="Franks hanging in rows on racks" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Franks on the racks</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="/assets/areas/dogs-on-plates.webp" alt="Hot dogs with mustard, relish and onion on a paper plate" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Where they end up</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-5 text-navy">
+                    <h2 class="font-heading text-headline text-balance">Right where it’s made</h2>
+                    <p class="text-body text-charcoal">Our smokehouse is on Railroad Street, right in the borough.</p>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <ul class="flex flex-col gap-3 font-heading text-subhead leading-tight">
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weaver’s Market on North Reading Road</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../service-area.html" class="btn btn-nav"><span>All areas</span></a>
+                        <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
+                    </div>
+                </div>
+                <area-map town="denver"></area-map>
+            </div>
+        </section>
     </main-layout>
 </body>
 </html>

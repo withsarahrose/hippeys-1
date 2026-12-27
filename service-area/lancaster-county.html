@@ -11,6 +11,8 @@
     <link rel="preload" as="image" href="/assets/photos/mascot.webp">
     <script src="/js/dogs.js" defer blocking="render"></script>
     <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/areas.js" type="module"></script>
     <title>Meat Stick Products in Lancaster County | Denver Meat Co.</title>
     <meta name="description" content="Explore meat stick products in Lancaster County, PA with Denver Meat Co. Our handcrafted snack sticks are seasoned to perfection, and hardwood smoked.">
     <meta property="og:type" content="website">
@@ -24,29 +26,61 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">Meat Sticks made just down the road from Lancaster County, PA</h1>
-            <p class="max-w-3xl mx-auto text-body mt-6">Hippey’s has been making meat sticks on Railroad Street in Denver, PA since 1969, right here in Lancaster County. Our meat sticks are smoked over real hickory and on the shelf at stores where Lancaster County families already shop.</p>
-        </section>
-        <section aria-label="Local favorites" class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid md:grid-cols-2 items-center gap-8">
-                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
-                    <!-- CONFIRM featured product availability with the listed stores. -->
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weaver’s Market in Denver and Weis Markets in Ephrata</span></li>
-                </ul>
-                <a href="../meat-sticks.html" class="group block bg-white border border-charcoal/20">
-                    <img src="/assets/photos/meat-sticks-tailgate.webp" alt="Hippey’s meat sticks at a tailgate" class="w-full aspect-video object-cover">
-                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore Meat Sticks <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
-                </a>
+        <section class="area-top torn">
+            <div class="area-grid">
+                <div class="flex flex-col items-start gap-5">
+                    <h1 class="text-title text-navy font-heading text-balance">Meat Sticks made just down the road from Lancaster County, PA</h1>
+                    <p class="text-body">Hippey’s has been making meat sticks on Railroad Street in Denver, PA since 1969, right here in Lancaster County. Our meat sticks are smoked over real hickory and on the shelf at stores where Lancaster County families already shop.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../where-to-buy.html?q=Lancaster#stores" class="btn btn-accent"><span>Find a store</span></a>
+                        <a href="../meat-sticks.html" class="btn btn-secondary"><span>See the meat sticks</span></a>
+                    </div>
+                </div>
+                <!-- The real outline of Lancaster County: US Census Bureau, public domain. The hot dog: js/areas.js -->
+                <figure class="area-shape">
+                    <div class="relative">
+                        <svg class="town-shape" viewBox="2 26 596 548" role="img" aria-label="Sliced Hippey’s meats with cheese and vegetables, in the shape of Lancaster County"><clipPath id="shape-lancaster-county"><path id="shape-lancaster-county-line" clip-rule="evenodd" d="M16.0 211.3L19.8 201.3L24.3 198.6L26.2 198.0L23.7 196.4L26.7 191.3L27.9 190.0L30.6 189.4L31.2 186.5L33.0 185.0L33.4 181.6L32.0 179.6L35.6 178.7L36.6 179.7L36.1 181.7L37.2 183.2L36.8 186.6L39.3 185.6L41.8 183.6L43.3 184.3L43.5 186.0L45.7 186.1L46.3 182.5L47.7 181.3L50.2 181.2L48.7 178.6L52.7 175.3L53.0 173.8L55.9 173.4L56.6 171.9L60.8 172.9L61.9 171.1L67.9 172.1L70.2 170.0L71.7 170.5L73.0 169.1L73.3 167.6L74.7 166.9L74.8 167.6L75.9 167.1L79.9 160.4L80.4 160.7L83.3 159.1L84.4 159.5L86.8 158.4L87.6 156.8L89.3 155.5L88.7 154.2L93.1 150.2L97.5 151.7L105.5 149.7L106.5 150.6L109.0 149.3L110.4 146.1L113.9 146.5L115.8 145.9L116.7 146.3L119.5 145.3L120.0 144.4L207.6 108.0L293.1 93.3L398.0 40.0L584.0 196.4L572.6 203.0L537.4 220.8L542.0 247.6L541.9 259.1L543.2 274.7L542.2 283.5L508.1 344.9L508.6 347.3L502.8 357.9L505.2 362.2L504.3 363.5L505.8 364.2L507.2 369.1L511.2 372.6L512.0 374.5L511.7 377.7L509.5 375.6L507.7 377.7L504.9 378.4L505.1 379.9L504.2 380.5L501.2 378.6L501.0 380.1L502.0 382.2L501.1 384.4L502.6 389.2L501.8 391.0L502.2 393.8L500.9 395.1L501.9 400.4L502.9 401.5L502.5 404.7L503.0 405.3L503.7 404.6L507.4 408.3L508.0 410.6L506.3 411.9L505.1 414.6L504.9 416.6L505.5 417.2L504.3 419.3L507.0 422.8L508.1 425.8L507.6 427.8L505.6 429.1L505.0 431.1L500.3 428.2L500.9 426.8L498.1 425.9L496.4 427.4L496.2 431.0L495.3 432.9L494.1 441.0L494.7 444.0L494.1 445.4L493.5 445.7L491.5 444.7L489.6 445.0L488.6 444.2L486.6 443.9L483.9 447.6L484.1 448.7L485.2 447.9L485.3 451.8L486.6 455.7L485.9 456.4L487.3 457.8L488.2 463.6L487.6 464.4L483.9 464.2L483.3 467.4L481.1 470.1L479.0 470.2L477.0 468.4L474.0 467.6L473.8 468.5L474.9 470.8L478.4 475.8L478.4 478.3L479.4 479.8L478.6 480.5L476.1 480.2L475.6 480.8L475.7 484.0L473.0 490.2L468.6 487.9L466.9 487.7L465.9 489.0L468.6 490.3L470.1 493.0L471.6 493.8L469.0 497.3L470.0 498.8L466.7 500.6L465.9 505.3L462.1 508.4L460.1 508.8L458.7 513.0L456.0 516.4L455.7 517.2L457.3 522.2L454.6 526.2L452.7 526.3L448.0 524.6L444.4 525.0L441.8 529.7L443.9 532.2L442.8 534.5L442.7 536.3L440.3 539.3L436.9 541.2L434.3 540.9L433.2 538.8L432.0 538.6L430.9 543.7L432.6 545.4L434.8 546.0L437.2 548.7L434.4 553.2L432.3 554.6L431.0 557.4L428.8 557.6L426.9 556.4L424.8 553.7L426.5 548.1L423.1 546.1L418.9 546.8L418.4 547.9L419.0 550.7L418.7 552.5L420.0 556.4L419.4 558.1L417.3 558.1L415.7 555.3L413.8 554.5L409.2 554.9L407.7 556.5L408.4 559.8L338.6 560.0L339.3 555.9L337.0 549.9L334.8 546.1L332.1 543.6L327.4 534.9L324.7 533.1L320.1 526.7L312.8 510.0L311.8 509.0L308.9 508.1L304.9 504.3L291.3 488.5L288.8 484.8L290.0 485.9L289.4 484.2L287.8 482.4L279.3 478.2L272.7 471.9L270.9 467.7L264.5 458.2L264.0 454.2L264.3 450.0L263.4 448.3L257.0 441.3L251.7 438.4L246.1 432.5L245.1 427.4L244.3 426.8L243.6 422.0L244.7 419.6L244.9 414.3L242.2 409.3L241.1 398.8L237.8 393.5L234.6 391.5L228.0 390.3L216.5 381.1L198.6 373.7L195.3 370.4L191.4 367.7L186.1 366.1L179.2 358.6L179.3 360.2L179.0 358.6L179.2 357.4L172.8 349.4L167.5 337.2L165.8 321.1L164.0 315.8L158.0 308.1L155.4 302.8L150.8 298.8L146.4 293.4L145.3 289.8L144.5 289.2L142.9 282.9L143.3 275.9L141.7 271.9L141.3 271.4L136.6 271.7L127.0 275.7L116.7 276.4L113.2 275.7L100.2 271.3L88.5 268.7L83.6 268.4L69.9 264.3L68.0 264.2L67.6 265.5L62.1 264.2L54.7 261.0L49.7 255.9L46.9 251.9L46.5 249.9L43.6 243.6L35.1 229.9L23.2 216.8Z"/></clipPath><use href="#shape-lancaster-county-line" class="shape-edge"/><image href="/assets/areas/veggie-board.webp" x="2" y="26" width="596" height="548" preserveAspectRatio="xMidYMid slice" clip-path="url(#shape-lancaster-county)"/><use href="#shape-lancaster-county-line" class="shape-line"/></svg>
+                        <div class="area-dog" data-sign="LANCASTER" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>The shape of Lancaster County, on the map</figcaption>
+                </figure>
             </div>
         </section>
-        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
-            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
-            <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
-        </nav>
+        <section aria-label="Photos" class="bg-cream pt-12 md:pt-16 pb-4 md:pb-8">
+            <div class="prints max-w-7xl mx-auto" tabindex="0" role="group" aria-label="Photos of Hippey’s meats">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="/assets/areas/sticks-close.webp" alt="Hippey’s meat sticks standing in a glass jar" width="900" height="1200" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>A jar of sticks</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="/assets/areas/big-board.webp" alt="A board of sliced meats, cheese and vegetables" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>One big board</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="/assets/areas/table-sharing.webp" alt="Hands passing plates across a full table" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Pass it down</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-5 text-navy">
+                    <h2 class="font-heading text-headline text-balance">Made right here in the county</h2>
+                    <p class="text-body text-charcoal">Denver is up near the top. Our stores are all over the map.</p>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <ul class="flex flex-col gap-3 font-heading text-subhead leading-tight">
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weaver’s Market in Denver and Weis Markets in Ephrata</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../service-area.html" class="btn btn-nav"><span>All areas</span></a>
+                        <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
+                    </div>
+                </div>
+                <area-map town="lancaster-county"></area-map>
+            </div>
+        </section>
     </main-layout>
 </body>
 </html>

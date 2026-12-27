@@ -52,6 +52,13 @@ const PAGES = {
     "wholesale": ["crates"],
     "factory-sale": ["sale"],
     "reviews": ["love"],
+    "service-area": ["here"],
+    "denver": ["pan"],
+    "ronks": ["hula"],
+    "lancaster-county": ["sticks"],
+    "ephrata": ["juggle"],
+    "cocalico": ["juggle"],
+    "stevens": ["sticks"],
 };
 
 const PARTS = `<svg class="absolute size-0" aria-hidden="true"><defs>
@@ -67,7 +74,8 @@ const PARTS = `<svg class="absolute size-0" aria-hidden="true"><defs>
 </defs></svg>`;
 
 const drawDog = (act, i) => {
-    const [behind, front] = ACTS[act];
+    // An act can also be [words, size] for a sign of its own
+    const [behind, front] = Array.isArray(act) ? ["", sign(...act)] : ACTS[act];
     const box = act === "dance" ? "60 -10 450 494" : "-170 -60 690 544";
     return `<svg class="hd" style="--i:${i}" viewBox="${box}">${act === "slip" ? MUSTARD : ""}<g class="hd-walk"><g class="hd-dog ${act === "slip" ? "hd-clumsy" : ""}">
         <use href="#hd-cape" class="hd-cape"/>${behind}<use href="#hd-a" class="hd-leg-a"/><use href="#hd-b" class="hd-leg-b"/><use href="#hd-body"/>${front}
