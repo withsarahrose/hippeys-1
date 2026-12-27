@@ -1,5 +1,5 @@
 // Review comments: double-click any part of a page to leave one.
-// To turn this off, delete the line in js/layout.js that imports this file.
+// To turn this off, see comments/README.md.
 // Everything here sits in its own shadow root, so it cannot change the site.
 const API = "/api/comments";
 const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
@@ -7,7 +7,20 @@ const PAGES = {
     "index": "Home", "products": "Our Meats", "ring-bologna": "Ring Bologna", "franks": "Franks",
     "meat-sticks": "Meat Sticks", "how-we-make-it": "How We Make It", "our-story": "Our Story",
     "reviews": "Reviews", "wholesale": "For Retailers", "where-to-buy": "Where to Buy", "factory-sale": "Factory Sale",
+    "recipes": "Recipes", "slow-cooker-party-franks": "Slow Cooker Cranberry BBQ Franks", "hot-dog-kabobs": "Hot Dog Kabobs",
+    "game-day-board": "The Game Day Board", "faqs": "FAQs", "contact": "Contact", "service-area": "Areas We Serve",
+    "denver": "Denver", "ronks": "Ronks", "lancaster-county": "Lancaster County", "ephrata": "Ephrata",
+    "cocalico": "Cocalico", "stevens": "Stevens",
     "privacy-policy": "Privacy Policy", "cookie-policy": "Cookie Policy", "terms-of-use": "Terms of Use",
+};
+// Pages inside a folder
+const FOLDERS = {
+    "recipes": ["slow-cooker-party-franks", "hot-dog-kabobs", "game-day-board"],
+    "service-area": ["denver", "ronks", "lancaster-county", "ephrata", "cocalico", "stevens"],
+};
+const addressOf = key => {
+    const folder = Object.keys(FOLDERS).find(name => FOLDERS[name].includes(key));
+    return `/${folder ? `${folder}/` : ""}${key === "index" ? "" : key}`;
 };
 // A double-click here already means something else
 const BUSY = "a, button, input, select, textarea, label, summary, iframe, dialog, .leaflet-container";
@@ -301,12 +314,12 @@ function openPanel() {
             openPanel();
         } }), "Show comments marked as done"),
         ...list(`On this page (${here().length})`, here()),
-        ...Object.keys(PAGES).flatMap(key => list(PAGES[key], others.filter(comment => comment.page === key)))));
+        ...[...new Set([...Object.keys(PAGES), ...others.map(comment => comment.page)])].flatMap(key => list(PAGES[key] ?? key, others.filter(comment => comment.page === key)))));
 }
 
 function goTo(comment) {
     if (comment.page !== page) {
-        location.href = `./${comment.page === "index" ? "" : comment.page}?comment=${comment.id}`;
+        location.href = `${addressOf(comment.page)}?comment=${comment.id}`;
         return;
     }
     const pin = [...pins.children].find(other => other.comment.id === comment.id);

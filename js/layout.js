@@ -249,4 +249,4 @@ ${hasOwnForm ? "" : `
 customElements.define('main-layout', MainLayout);
 import("./blog.js");
 import("./signup.js");
-// import("../comments/comments.js"); // review comments: off. See comments/README.md
+import("../comments/comments.js"); // review comments. To turn them off: comments/README.md

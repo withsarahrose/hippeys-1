@@ -16,7 +16,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Contact page details and form | `contact.html`, `css/contact.css` |
 | Everything else about the look | `style.css` |
 | Products, stores, reviews | `data/` |
-| Review comments on the draft (turned off) | `comments/README.md` |
+| Review comments on the draft (on; turn off before launch) | `comments/README.md` |
 | How Cloudflare publishes the site | `wrangler.jsonc`, `.assetsignore` |
 
 The blog section is reserved for WordPress and stays hidden until `WORDPRESS` is
