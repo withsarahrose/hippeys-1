@@ -4,7 +4,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 
 | To change | Edit |
 |---|---|
-| Menu, footer, and what every page shares | `js/layout.js` |
+| Menu (`MENU` lists every page), footer, and what every page shares | `js/layout.js` |
 | Google reviews box (Home, Reviews) | `js/google-reviews.js`, `css/google-reviews.css` |
 | Facebook phone (Home) | `js/facebook-phone.js`, `css/facebook-phone.css` |
 | Blog posts above the footer (every page) | `js/blog.js`, `css/blog.css` |
