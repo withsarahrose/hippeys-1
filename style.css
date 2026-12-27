@@ -423,6 +423,11 @@ body {
         }
     }
 
+    /* License and association logos, on white because they are drawn for it */
+    .licenses { @apply grid grid-cols-3 gap-3 w-full md:w-[27rem]; }
+    .licenses li { @apply flex items-center justify-center bg-white p-2 h-20; }
+    .licenses img { @apply max-w-full max-h-full w-auto h-auto object-contain; }
+
     .footer-link {
         @apply underline-offset-4 hover:text-rust-light hover:underline
             pointer-coarse:flex pointer-coarse:items-center pointer-coarse:w-fit pointer-coarse:min-h-11;
@@ -807,6 +812,7 @@ body {
         @apply relative isolate overflow-clip bg-cream grid items-center gap-x-6 pt-10
             lg:grid-cols-[1fr_1.3fr] lg:pt-0;
         padding-inline: max(0px, (100vw - 80rem) / 2);
+        @media (min-width: 64rem) { padding-inline-end: max(3.5rem, (100vw - 80rem) / 2); } /* clear of the "All pages" tab */
     }
     .spin-text { @apply flex flex-col items-start gap-3 px-6 lg:pl-12 lg:pr-0 lg:py-12; }
     .spin-now { @apply flex flex-col items-start gap-4 mt-2 lg:mt-6 min-h-38 lg:min-h-46; }
@@ -1068,7 +1074,7 @@ body {
     .tag::after { content: ""; @apply absolute left-1/2 top-3 size-3.5 -translate-x-1/2 rounded-full border-3 border-rust bg-cream; margin-left: 1px; }
     .arch { @apply relative block w-full aspect-[4/5] rounded-t-full bg-cream; }
     .arch img { @apply absolute inset-x-[14%] top-[16%] w-[72%] h-[74%] object-contain; }
-    .arches .pop { @apply p-0 bg-transparent shadow-none border-0; }
+    .arches .pop { @apply mt-0 md:mt-0 lg:mt-0 p-0 md:p-0 bg-transparent shadow-none border-0; }
     .road { @apply relative h-24 md:h-32 border-b-4 border-dashed border-rust; }
     .road img { @apply absolute -bottom-2 right-0 w-36 md:w-52 h-auto; }
 

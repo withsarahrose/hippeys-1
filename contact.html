@@ -25,51 +25,60 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="text-title text-navy font-heading">Get in touch</h1>
-            <p class="mt-4 text-body">We're a small family plant. You'll talk to a real person.</p>
+        <section class="contact-top">
+            <h1 class="contact-title"><span>Get in</span> <span>touch</span></h1>
+            <p class="mt-6 px-6 text-body">We're a small family plant. You'll talk to a real person.</p>
+            <!-- The packs drop in, then the hot dog jumps up and waves: js/contact.js, css/contact.css -->
+            <div class="line-up" aria-hidden="true">
+                <div class="line-side justify-end">
+                    <img class="line-pack" style="--n:3" src="./assets/products/sticks-smoked.webp" alt="" width="554" height="860">
+                    <img class="line-pack" style="--n:2" src="./assets/products/ring-regular-whole.webp" alt="" width="520" height="860">
+                    <img class="line-pack" style="--n:1" src="./assets/products/franks-original.webp" alt="" width="800" height="582">
+                </div>
+                <div class="line-dog"></div>
+                <div class="line-side">
+                    <img class="line-pack" style="--n:1" src="./assets/products/franks-chili-cheese.webp" alt="" width="800" height="707">
+                    <img class="line-pack" style="--n:2" src="./assets/products/ring-fine-ground.webp" alt="" width="560" height="860">
+                    <img class="line-pack" style="--n:3" src="./assets/products/sweet-bologna.webp" alt="" width="752" height="860">
+                </div>
+            </div>
         </section>
         <section class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-6xl mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-[2fr_3fr] gap-12 lg:gap-16">
-                <ul class="flex flex-col gap-8">
-                    <li class="contact-row">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z"/></svg>
-                        <div>
-                            <h2>Our location</h2>
-                            <p>350 Railroad St.<br>Denver, PA 17517</p>
-                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Denver+Meat+Company%2C+350+Railroad+St%2C+Denver%2C+PA+17517">Get directions</a>
-                        </div>
-                    </li>
-                    <li class="contact-row">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5 9.4 3l1.4 4.6-2.2 1.9a13 13 0 0 0 5.9 5.9l1.9-2.2 4.6 1.4.5 2.8c.2 1.6-1 3.1-2.6 3.1C10.7 20.5 3.5 13.3 3.5 5.1c0-1.6 1.5-2.8 3.1-2.6Z"/></svg>
-                        <div>
-                            <h2>Give us a call</h2>
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-12 lg:gap-16">
+                <div class="max-lg:order-last flex flex-col gap-4">
+                    <ul class="grid xs:grid-cols-2 gap-4">
+                        <li class="contact-card">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5 9.4 3l1.4 4.6-2.2 1.9a13 13 0 0 0 5.9 5.9l1.9-2.2 4.6 1.4.5 2.8c.2 1.6-1 3.1-2.6 3.1C10.7 20.5 3.5 13.3 3.5 5.1c0-1.6 1.5-2.8 3.1-2.6Z"/></svg>
+                            <h2>Call us</h2>
                             <a href="tel:+17173366577">717-336-6577</a>
-                        </div>
-                    </li>
-                    <li class="contact-row">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5 12 13l10-6.5V18a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18V6.5Z"/><path d="M3 4.5h18L12 10.5 3 4.5Z"/></svg>
-                        <div>
+                        </li>
+                        <li class="contact-card">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5 12 13l10-6.5V18a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18V6.5Z"/><path d="M3 4.5h18L12 10.5 3 4.5Z"/></svg>
                             <h2>Email us</h2>
-                            <a href="mailto:mattf@hippeysmeats.com" class="wrap-anywhere">mattf@hippeysmeats.com</a>
-                        </div>
-                    </li>
-                    <li class="contact-row">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1.2 10.6 3.6 2.4-1.3 2-4.7-3.1V6h2.4v6.6Z"/></svg>
-                        <div>
+                            <a href="mailto:mattf@hippeysmeats.com">mattf@<wbr>hippeysmeats.com</a>
+                        </li>
+                        <li class="contact-card">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1.2 10.6 3.6 2.4-1.3 2-4.7-3.1V6h2.4v6.6Z"/></svg>
                             <h2>Business hours</h2>
                             <p><strong>Mon to Thu</strong> 6am to 2pm<br><strong>Fri</strong> 6am to 12pm</p>
                             <p>Call to schedule an appointment.</p>
-                        </div>
-                    </li>
-                    <li class="contact-row">
+                        </li>
+                        <li class="contact-card">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z"/></svg>
+                            <h2>Our location</h2>
+                            <p>350 Railroad St.<br>Denver, PA 17517</p>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Denver+Meat+Company%2C+350+Railroad+St%2C+Denver%2C+PA+17517">Get directions</a>
+                        </li>
+                    </ul>
+                    <iframe title="Map of Denver Meat Co. at 350 Railroad St, Denver, PA" loading="lazy"
+                        class="block w-full grow min-h-72 border border-charcoal/20"
+                        src="https://www.google.com/maps?q=350+Railroad+St%2C+Denver%2C+PA+17517&amp;output=embed"></iframe>
+                    <a href="https://pageneralstore.com/collections/hippeys-meats" class="contact-shop">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l2 6a3 3 0 0 1-5 2.2 3.3 3.3 0 0 1-5 0 3.3 3.3 0 0 1-5 0A3 3 0 0 1 2 9l2-6Zm0 10.5c1.1.2 2.2-.1 3-.6V17h10v-4.1c.8.5 1.9.8 3 .6V21H4v-7.5Z"/></svg>
-                        <div>
-                            <h2>Order online</h2>
-                            <a href="https://pageneralstore.com/collections/hippeys-meats">Shop at PA General Store</a>
-                        </div>
-                    </li>
-                </ul>
+                        <span><strong>Order online</strong> Shop at PA General Store</span>
+                        <span aria-hidden="true" class="text-rust ms-auto">&rarr;</span>
+                    </a>
+                </div>
                 <div>
                     <h2 class="font-heading text-headline text-navy">Send us a message</h2>
                     <!-- js/contact.js sends this. Until the Google Sheet is connected (signup/README.md), it opens the visitor's email app -->
@@ -111,10 +120,7 @@
                 </div>
             </div>
         </section>
-        <iframe title="Map of Denver Meat Co. at 350 Railroad St, Denver, PA" loading="lazy"
-            class="block w-full h-80 md:h-96 border-y border-navy/20"
-            src="https://www.google.com/maps?q=350+Railroad+St%2C+Denver%2C+PA+17517&amp;output=embed"></iframe>
-        <section aria-label="Quick links" class="bg-cream px-6 py-12 md:py-16">
+        <section aria-label="Quick links" class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
             <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 text-center text-navy">
                 <div>
                     <h2 class="font-heading text-subhead">Looking for a store?</h2>

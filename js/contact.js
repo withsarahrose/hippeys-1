@@ -47,3 +47,29 @@ form.addEventListener("submit", async event => {
         button.disabled = false;
     }
 });
+
+// The packs drop in and the hot dog (js/dogs.js) jumps up and waves, then again
+// on hover or tap. With reduced motion on they just stand there.
+const lineUp = document.querySelector(".line-up");
+const dog = lineUp.querySelector(".line-dog");
+dog.innerHTML = window.drawHotDog?.("dance", 0) ?? "";
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const perform = () => {
+        if (lineUp.getAnimations({ subtree: true }).some(a => a.playState === "running")) return;
+        lineUp.classList.remove("line-wait", "line-go");
+        dog.classList.remove("hd-go");
+        lineUp.getBoundingClientRect(); // restarts the animations
+        lineUp.classList.add("line-go");
+        dog.classList.add("hd-go");
+    };
+    lineUp.classList.add("line-wait");
+    // Wait for the loading curtain to lift
+    const root = document.documentElement;
+    const start = () => {
+        if (root.classList.contains("hd-wait")) return setTimeout(start, 100);
+        perform();
+        for (const type of ["mouseenter", "click"]) lineUp.addEventListener(type, perform);
+    };
+    start();
+}
