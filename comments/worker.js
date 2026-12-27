@@ -2,7 +2,7 @@
 // need it. Browser side: comments/comments.js
 import { DurableObject } from "cloudflare:workers";
 
-const OPEN = false; // false: nobody can read or post, and saved comments stay stored
+const OPEN = true;  // false: nobody can read or post, and saved comments stay stored
 const MOST = 2000;                 // comments kept in all
 const LIMIT = 30, WINDOW = 600000; // writes per visitor in 10 minutes
 
