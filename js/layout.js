@@ -134,26 +134,34 @@ class MainLayout extends HTMLElement {
                         </div>
                     </div>
 ${hasOwnForm ? "" : `
-                    <!-- Newsletter. TODO: needs an action; submitting currently sends nothing -->
-                    <form class="mt-8 pt-6 border-t border-parchment/25 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
-                        <label for="newsletter-email" class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</label>
-                        <span class="flex flex-col xs:flex-row gap-3 xs:gap-0 md:w-[27rem]">
-                            <input
-                                id="newsletter-email"
-                                type="email"
-                                name="email"
-                                autocomplete="email"
-                                spellcheck="false"
-                                placeholder="name@example.com"
-                                required
-                                class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
-                                    text-navy font-body text-body placeholder:text-charcoal/75"
-                            >
-                            <button type="submit" class="btn btn-accent hover:border-cream shrink-0">
-                                <span>Notify me</span>
-                            </button>
-                        </span>
-                    </form>`}
+                    <!-- Sign-up: js/signup.js shows the form once the Google Sheet is connected (signup/README.md) -->
+                    <div class="mt-8 pt-6 border-t border-parchment/25">
+                        <div data-signup-off class="flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
+                            <p class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</p>
+                            <a href="https://www.facebook.com/HippeysMeats" class="btn btn-accent hover:border-cream shrink-0"><span>Follow us on Facebook</span></a>
+                        </div>
+                        <div data-signup-on hidden>
+                            <form data-signup class="flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-3">
+                                <label for="newsletter-email" class="font-heading text-cream text-subhead text-balance">Hear about our next factory sale</label>
+                                <span class="flex flex-col xs:flex-row gap-3 xs:gap-0 md:w-[27rem]">
+                                    <input
+                                        id="newsletter-email"
+                                        type="email"
+                                        name="email"
+                                        autocomplete="email"
+                                        spellcheck="false"
+                                        placeholder="name@example.com"
+                                        required
+                                        class="w-full min-w-0 px-4 py-3 bg-cream border border-cream
+                                            text-navy font-body text-body placeholder:text-charcoal/75"
+                                    >
+                                    <button type="submit" class="btn btn-accent hover:border-cream shrink-0">
+                                        <span>Notify me</span>
+                                    </button>
+                                </span>
+                            </form>
+                        </div>
+                    </div>`}
 
                     <!-- Areas we serve: link each one once its page exists -->
                     <!-- TODO: add an Instagram link once its URL exists -->
@@ -206,4 +214,5 @@ ${hasOwnForm ? "" : `
 
 customElements.define('main-layout', MainLayout);
 import("./blog.js");
-import("../comments/comments.js"); // review comments: delete this line to turn them off
+import("./signup.js");
+// import("../comments/comments.js"); // review comments: off. See comments/README.md

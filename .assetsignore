@@ -10,3 +10,6 @@ package-lock.json
 README.md
 comments/README.md
 comments/worker.js
+signup
+.env*
+.dev.vars*

@@ -489,6 +489,7 @@ body {
     .lift-card { @apply bg-white; box-shadow: 0 2px 4px rgb(74 44 16 / 0.12), 0 18px 36px -6px rgb(74 44 16 / 0.32); }
     .card-form { @apply grid min-[22rem]:max-md:grid-cols-[minmax(0,1fr)_auto] gap-2 mt-2; }
     .card-form label { @apply col-span-full; }
+    .signup-note { @apply text-body mt-2 empty:hidden; }
 
     .story { @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] md:flex md:flex-col bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150; }
     .story-photo { @apply size-full object-cover md:h-40 lg:h-44; }

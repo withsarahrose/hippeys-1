@@ -11,6 +11,7 @@
     <link rel="preload" as="image" href="./assets/photos/mascot.webp">
     <script src="js/dogs.js" defer blocking="render"></script>
     <script src="js/layout.js" defer blocking="render"></script>
+    <script src="js/contact.js" defer></script>
     <title>Contact Hippey's Meats | Denver, PA</title>
     <meta name="description" content="Call, email or visit Denver Meat Co. at 350 Railroad St, Denver, PA 17517. Questions, wholesale and factory sale info.">
     <meta property="og:type" content="website">
@@ -89,24 +90,5 @@
             </div>
         </section>
     </main-layout>
-    <script>
-        // The shared layout rebuilds the page content before DOMContentLoaded.
-        document.addEventListener("DOMContentLoaded", () => {
-            const form = document.getElementById("contact-form");
-            form.addEventListener("submit", event => {
-                event.preventDefault();
-                const data = new FormData(form);
-                const body = [
-                    "Name: " + data.get("name"),
-                    "Email: " + data.get("email"),
-                    "Phone: " + (data.get("phone") || "Not provided"),
-                    "",
-                    data.get("message")
-                ].join("\r\n");
-                location.href = form.action + "?subject=" + encodeURIComponent(data.get("reason"))
-                    + "&body=" + encodeURIComponent(body);
-            });
-        });
-    </script>
 </body>
 </html>

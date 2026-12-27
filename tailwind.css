@@ -539,6 +539,9 @@
   .w-auto {
     width: auto;
   }
+  .w-fit {
+    width: fit-content;
+  }
   .w-full {
     width: 100%;
   }
@@ -3268,6 +3271,14 @@ body {
   }
   .card-form label {
     grid-column: 1 / -1;
+  }
+  .signup-note {
+    margin-top: calc(var(--spacing) * 2);
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
+    &:empty {
+      display: none;
+    }
   }
   .story {
     display: grid;
