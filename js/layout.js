@@ -1,7 +1,12 @@
 // Every page, for the side menu (the Menu button on phones, the "All pages" tab
-// on larger screens). Add a new page here: [link, name, [pages under it]]
+// on larger screens). Add a new page here: [link, name, [pages under it]].
+// A page under another can have a photo from assets/products, with its size
 const MENU = [
-    ["/products", "Our Meats", [["/ring-bologna", "Ring Bologna"], ["/franks", "Franks"], ["/meat-sticks", "Meat Sticks"]]],
+    ["/products", "Our Meats", [
+        ["/ring-bologna", "Ring Bologna", ["ring-regular-whole-thumb", 106, 176]],
+        ["/franks", "Franks", ["franks-original-thumb", 176, 128]],
+        ["/meat-sticks", "Meat Sticks", ["sticks-smoked-thumb", 113, 176]],
+    ]],
     ["/where-to-buy", "Where to Buy", [["/factory-sale", "Factory Sale"]]],
     ["/how-we-make-it", "How We Make It"],
     ["/our-story", "Our Story", [["/reviews", "Reviews"]]],
@@ -14,11 +19,15 @@ const MENU = [
     ]],
 ];
 
-const menuLink = ([href, name], look) => `<a href="${href}.html" class="${look}">${name}</a>`;
-const menuList = () => MENU.map(([href, name, under]) => `
-    <li>${menuLink([href, name], "curtain-link")}${under ? `
-        <ul class="curtain-under">${under.map(page => `<li>${menuLink(page, "curtain-small")}</li>`).join("")}</ul>` : ""}
-    </li>`).join("");
+const menuLink = ([href, name, photo], look) => `<a href="${href}.html" class="${look}">${photo
+    ? `<img src="/assets/products/${photo[0]}.webp" alt="" width="${photo[1]}" height="${photo[2]}">` : ""}<span>${name}</span></a>`;
+// Under a page: packs if they have photos, map labels if there are many, else a plain link beside it
+const menuUnder = pages => {
+    const look = pages[0][2] ? "pack" : pages.length > 3 ? "label" : "side";
+    return `<ul class="menu-${look}s">${pages.map(page => `<li>${menuLink(page, `menu-${look}`)}</li>`).join("")}</ul>`;
+};
+const menuList = () => MENU.map(([href, name, under]) =>
+    `<li>${menuLink([href, name], "menu-link")}${under ? menuUnder(under) : ""}</li>`).join("");
 
 class MainLayout extends HTMLElement {
     connectedCallback() {
@@ -70,30 +79,31 @@ class MainLayout extends HTMLElement {
 
                 <!-- Every page. Phones: drops down like a curtain. Larger screens: slides in from the side -->
                 <dialog id="menu" class="curtain" aria-label="All pages">
-                    <div class="min-h-full flex flex-col px-6 pb-8">
-                        <div class="sticky top-0 z-10 -mx-6 px-6 py-3 bg-navy
-                                    flex items-center justify-between gap-4">
-                            <a href="/index.html" class="w-[min(8rem,36vw)] shrink-0">
+                    <div class="min-h-full flex flex-col">
+                        <div class="menu-top torn">
+                            <a href="/index.html" class="w-[min(8.5rem,38vw)] shrink-0">
                                 <img src="/assets/photos/logo.webp"
                                     alt="Denver Meat Co. — Hippey's"
                                     width="1842" height="854"
                                     class="w-full h-auto">
                             </a>
-                            <button type="button" id="menu-close" autofocus
-                                class="inline-flex items-center gap-2 min-h-12 ps-3
-                                    font-secondary text-small uppercase tracking-wider cursor-pointer">
-                                Close
-                                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24"
+                            <button type="button" id="menu-close" autofocus class="btn btn-nav gap-2">
+                                <span>Close</span>
+                                <svg class="size-5 shrink-0" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor"
-                                    stroke-width="2" aria-hidden="true">
+                                    stroke-width="3" aria-hidden="true">
                                     <path d="M5 5L19 19M19 5L5 19"/>
                                 </svg>
                             </button>
                         </div>
-                        <nav aria-label="All pages">
-                            <ul class="curtain-nav">${menuList()}</ul>
+                        <nav aria-label="All pages" class="px-6 pb-6">
+                            <ul class="menu-list">${menuList()}</ul>
+                            <a href="tel:+17173366577" class="btn btn-accent w-full mt-6"><span>Call 717-336-6577</span></a>
                         </nav>
-                        <a href="tel:+17173366577" class="footer-link self-start mt-auto py-2.5 text-body">Call 717-336-6577</a>
+                        <div class="menu-scene" aria-hidden="true">
+                            ${window.drawHotDog?.("dance", 0) ?? ""}
+                            <img src="/assets/scenes/truck.webp" alt="" width="458" height="290" loading="lazy">
+                        </div>
                     </div>
                 </dialog>
             </header>
@@ -220,6 +230,11 @@ ${hasOwnForm ? "" : `
         this.querySelectorAll("#menu-open, #menu-tab").forEach(button => {
             button.addEventListener("click", () => menu.showModal());
         });
+
+        // The hot dog waves each time he comes into view
+        new IntersectionObserver(([entry]) => {
+            entry.target.classList.toggle("hd-go", entry.isIntersecting);
+        }, { root: menu, threshold: 0.4 }).observe(menu.querySelector(".menu-scene"));
 
         // A click on the menu itself is a click beside the panel
         menu.addEventListener("click", event => {
