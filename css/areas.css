@@ -1,0 +1,50 @@
+/* Service area pages: town shapes, the county map (js/areas.js) and area cards */
+@layer components {
+    .area-top { @apply bg-parchment px-6 lg:px-12 pt-10 md:pt-14 pb-16 md:pb-20 overflow-x-clip; }
+    .area-grid { @apply max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16; }
+
+    /* A photo cut to a town's outline, like a sticker */
+    .town-shape { @apply block w-full h-auto overflow-visible; filter: drop-shadow(0 10px 14px rgb(42 38 34 / 0.28)); }
+    .shape-line { fill: none; stroke: var(--color-navy); stroke-width: 4; stroke-linejoin: round; }
+    .shape-edge { stroke: white; stroke-width: 22; stroke-linejoin: round; fill: none; }
+    .area-shape .town-shape { @apply max-h-[26rem] lg:max-h-[32rem]; }
+    .area-shape figcaption { @apply mt-6 text-center text-body italic; }
+    .area-dog { @apply absolute left-0 lg:-left-6 -bottom-3 h-36 sm:h-44 lg:h-52; }
+
+    /* The county map. Names sit on top as links */
+    area-map { @apply relative block text-navy; container-type: inline-size; }
+    area-map svg:not(.hd) { @apply block w-full h-auto overflow-visible; }
+    .area { fill: var(--color-rust-light); fill-opacity: 0.55; stroke: white; stroke-width: 1.5; stroke-linejoin: round; @apply cursor-pointer transition-[fill-opacity,fill]; }
+    .area[data-area="lancaster-county"] { fill: #F8F1E2; fill-opacity: 1; stroke: var(--color-navy); stroke-width: 3; }
+    .area.area-on, .area.area-here { fill: var(--color-rust); fill-opacity: 0.9; }
+    .area[data-area="lancaster-county"]:is(.area-on, .area-here) { fill: #EDBF93; fill-opacity: 1; }
+    .area[data-area="cocalico"]:not(.area-on, .area-here) { fill-opacity: 0.3; }
+    .area-stores { fill: white; stroke: var(--color-navy); stroke-width: 2; pointer-events: none; }
+    .area-lead { stroke: var(--color-navy); stroke-width: 2; stroke-dasharray: 5 4; pointer-events: none; }
+    .area-plant { fill: var(--color-navy); stroke: white; stroke-width: 3; pointer-events: none; }
+    area-map nav a {
+        @apply absolute z-10 -translate-1/2 inline-flex items-center min-h-11 px-3 sm:px-4 bg-white border-2 border-navy
+            font-secondary font-bold text-small sm:text-body whitespace-nowrap transition-colors
+            hover:bg-navy hover:text-cream aria-[current=page]:bg-rust aria-[current=page]:border-rust aria-[current=page]:text-cream;
+    }
+    .area-hero { @apply absolute top-0 left-0 size-0 pointer-events-none; }
+    .area-hop { transform-origin: 0 0; }
+    .area-hop .hd { width: clamp(3.75rem, 16cqw, 6rem); translate: -38% -99%; }
+    .area-key { @apply mt-3 text-center text-body; }
+
+    .area-card { @apply grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-5 p-5 bg-white border border-charcoal/20 hover:border-rust transition-colors; }
+    .area-card .town-shape { @apply max-h-40; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .area-wait .hd { opacity: 0; }
+        .area-shape .town-shape { animation: shape-in 800ms 100ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+        :root.hd-wait .area-shape .town-shape { animation-play-state: paused; }
+        .area-dog.hd-go .hd { animation: area-jump 620ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+        .area-dog.hd-go .hd-walk { animation: none; }
+        .area-card .town-shape { transition: rotate 250ms, scale 250ms; }
+        .area-card:hover .town-shape { rotate: -4deg; scale: 1.06; }
+    }
+}
+
+@keyframes shape-in { from { transform: scale(0.7) rotate(-9deg); opacity: 0; } }
+@keyframes area-jump { from { transform: translateY(60%) scale(0.5); opacity: 0; } }

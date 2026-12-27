@@ -105,6 +105,15 @@ class MainLayout extends HTMLElement {
             <latest-posts></latest-posts>
             ${window.hotDogStage?.() ?? ""}
             <footer class="bg-navy text-parchment font-body">
+                <!-- Licenses and memberships -->
+                <div class="licenses">
+                    <h2>Fully licensed &amp; registered</h2>
+                    <ul>
+                        <li><img src="/assets/licenses/usda.webp" alt="USDA" width="291" height="200"></li>
+                        <li><img src="/assets/licenses/aamp.webp" alt="American Association of Meat Processors" width="451" height="200"></li>
+                        <li><img src="/assets/licenses/pamp.webp" alt="Pennsylvania’s Meat Processors (PAMP)" width="367" height="240"></li>
+                    </ul>
+                </div>
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 pt-8 md:pt-10 pb-6">
 
                     <!-- Main footer -->
@@ -145,14 +154,6 @@ class MainLayout extends HTMLElement {
                                 </p>
                             </address>
                         </div>
-                    </div>
-                    <div class="mt-8 pt-6 border-t border-parchment/25 flex flex-col md:flex-row md:items-center justify-between gap-x-10 gap-y-4">
-                        <h2 class="font-heading text-cream text-subhead text-balance">Fully licensed &amp; registered</h2>
-                        <ul class="licenses">
-                            <li><img src="/assets/licenses/usda.webp" alt="USDA" width="400" height="274" loading="lazy"></li>
-                            <li><img src="/assets/licenses/aamp.webp" alt="American Association of Meat Processors" width="281" height="144" loading="lazy"></li>
-                            <li><img src="/assets/licenses/pamp.webp" alt="Pennsylvania’s Meat Processors (PAMP)" width="265" height="158" loading="lazy"></li>
-                        </ul>
                     </div>
 ${hasOwnForm ? "" : `
                     <!-- Sign-up: js/signup.js shows the form once the Google Sheet is connected (signup/README.md) -->

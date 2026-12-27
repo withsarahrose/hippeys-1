@@ -11,6 +11,8 @@
     <link rel="preload" as="image" href="/assets/photos/mascot.webp">
     <script src="/js/dogs.js" defer blocking="render"></script>
     <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/areas.js" type="module"></script>
     <title>Bologna Manufacturing in Ronks, PA | Denver Meat Co.</title>
     <meta name="description" content="Discover bologna manufacturing near Ronks, PA with Denver Meat Co. Our signature Ring Bologna is crafted from high-quality meat.">
     <meta property="og:type" content="website">
@@ -24,29 +26,61 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">Ring Bologna made just down the road from Ronks, PA</h1>
-            <p class="max-w-3xl mx-auto text-body mt-6">Hippey’s has been making ring bologna on Railroad Street in Denver, PA since 1969, a short drive from Ronks. Our ring bologna are smoked over real hickory and on the shelf at stores where Ronks families already shop.</p>
-        </section>
-        <section aria-label="Local favorites" class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid md:grid-cols-2 items-center gap-8">
-                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
-                    <!-- CONFIRM featured product availability with the listed stores. -->
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Fairview Groceries on Paradise Lane</span></li>
-                </ul>
-                <a href="../ring-bologna.html" class="group block bg-white border border-charcoal/20">
-                    <img src="/assets/photos/ring-bologna-board.webp" alt="Hippey’s ring bologna on a serving board" class="w-full aspect-video object-cover">
-                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore Ring Bologna <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
-                </a>
+        <section class="area-top torn">
+            <div class="area-grid">
+                <div class="flex flex-col items-start gap-5">
+                    <h1 class="text-title text-navy font-heading text-balance">Ring Bologna made just down the road from Ronks, PA</h1>
+                    <p class="text-body">Hippey’s has been making ring bologna on Railroad Street in Denver, PA since 1969, a short drive from Ronks. Our ring bologna is smoked over real hickory and on the shelf at stores where Ronks families already shop.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../where-to-buy.html?q=Ronks#stores" class="btn btn-accent"><span>Find a store</span></a>
+                        <a href="../ring-bologna.html" class="btn btn-secondary"><span>See the ring bologna</span></a>
+                    </div>
+                </div>
+                <!-- The real outline of Ronks: US Census Bureau, public domain. The hot dog: js/areas.js -->
+                <figure class="area-shape">
+                    <div class="relative">
+                        <svg class="town-shape" viewBox="2 16 596 569" role="img" aria-label="Hippey’s ring bologna on the racks, in the shape of Ronks"><clipPath id="shape-ronks"><path id="shape-ronks-line" clip-rule="evenodd" d="M16.0 83.3L266.0 38.6L279.0 29.6L474.4 213.1L583.6 306.2L584.0 322.5L383.4 385.0L438.3 570.4L223.9 515.0L308.2 446.0L222.0 385.9L173.6 332.3L97.0 235.0L26.4 115.2Z"/></clipPath><use href="#shape-ronks-line" class="shape-edge"/><image href="/assets/areas/rings-hanging.webp" x="2" y="16" width="596" height="569" preserveAspectRatio="xMidYMid slice" clip-path="url(#shape-ronks)"/><use href="#shape-ronks-line" class="shape-line"/></svg>
+                        <div class="area-dog" data-sign="RONKS" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>The shape of Ronks, on the map</figcaption>
+                </figure>
             </div>
         </section>
-        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
-            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
-            <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
-        </nav>
+        <section aria-label="Photos" class="bg-cream pt-12 md:pt-16 pb-4 md:pb-8">
+            <div class="prints max-w-7xl mx-auto" tabindex="0" role="group" aria-label="Photos of Hippey’s meats">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="/assets/areas/rings-carried.webp" alt="A worker carrying a rod of ring bologna" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Out of the smokehouse</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="/assets/areas/ring-sliced.webp" alt="A Hippey’s ring bologna beside five slices" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>One ring, five slices in</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="/assets/areas/ring-and-cheese.webp" alt="Sliced ring bologna with cheese and mustard on a board" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>With cheese and mustard</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-5 text-navy">
+                    <h2 class="font-heading text-headline text-balance">About 14 miles as the hot dog flies</h2>
+                    <p class="text-body text-charcoal">From our smokehouse in Denver, straight down the county to Ronks.</p>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <ul class="flex flex-col gap-3 font-heading text-subhead leading-tight">
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Fairview Groceries on Paradise Lane</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../service-area.html" class="btn btn-nav"><span>All areas</span></a>
+                        <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
+                    </div>
+                </div>
+                <area-map town="ronks"></area-map>
+            </div>
+        </section>
     </main-layout>
 </body>
 </html>

@@ -11,6 +11,8 @@
     <link rel="preload" as="image" href="/assets/photos/mascot.webp">
     <script src="/js/dogs.js" defer blocking="render"></script>
     <script src="/js/layout.js" defer blocking="render"></script>
+    <script src="/js/motion.js" type="module"></script>
+    <script src="/js/areas.js" type="module"></script>
     <title>Cured Meat Products in Cocalico PA | Denver Meat, Co.</title>
     <meta name="description" content="At Denver Meat, Co., we offer cured meat products in Cocalico PA and throughout the surrounding area. Contact us today to get started.">
     <meta property="og:type" content="website">
@@ -24,29 +26,61 @@
 </head>
 <body>
     <main-layout>
-        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
-            <h1 class="max-w-6xl mx-auto text-title text-navy font-heading text-balance">All meats made just down the road from Cocalico, PA</h1>
-            <p class="max-w-3xl mx-auto text-body mt-6">Hippey’s has been making all our meats on Railroad Street in Denver, PA since 1969, a short drive from Cocalico. Our meats are smoked over real hickory and on the shelf at stores where Cocalico families already shop.</p>
-        </section>
-        <section aria-label="Local favorites" class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid md:grid-cols-2 items-center gap-8">
-                <ul class="flex flex-col gap-5 font-heading text-subhead text-navy">
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
-                    <!-- CONFIRM featured product availability with the listed stores. -->
-                    <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weaver’s Market in Denver and Reinholds</span></li>
-                </ul>
-                <a href="../products.html" class="group block bg-white border border-charcoal/20">
-                    <img src="/assets/photos/table-spread.webp" alt="A picnic spread with Hippey’s hot dogs" class="w-full aspect-video object-cover">
-                    <h2 class="p-6 font-heading text-subhead text-navy group-hover:text-rust transition-colors">Explore all our meats <span aria-hidden="true" class="text-rust">&rarr;</span></h2>
-                </a>
+        <section class="area-top torn">
+            <div class="area-grid">
+                <div class="flex flex-col items-start gap-5">
+                    <h1 class="text-title text-navy font-heading text-balance">All meats made just down the road from Cocalico, PA</h1>
+                    <p class="text-body">Hippey’s has been making all our meats on Railroad Street in Denver, PA since 1969, a short drive from Cocalico. Our meats are smoked over real hickory and on the shelf at stores where Cocalico families already shop.</p>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../where-to-buy.html?q=Reinholds#stores" class="btn btn-accent"><span>Find a store</span></a>
+                        <a href="../products.html" class="btn btn-secondary"><span>See all our meats</span></a>
+                    </div>
+                </div>
+                <!-- The real outline of East and West Cocalico: US Census Bureau, public domain. The hot dog: js/areas.js -->
+                <figure class="area-shape">
+                    <div class="relative">
+                        <svg class="town-shape" viewBox="44 2 513 596" role="img" aria-label="A picnic table with Hippey’s hot dogs, skewers and sides, in the shape of East and West Cocalico"><clipPath id="shape-cocalico"><path id="shape-cocalico-line" clip-rule="evenodd" d="M509.0 236.1L542.3 264.0L525.8 277.0L469.5 277.3L464.6 279.5L465.7 297.9L462.7 298.2L464.1 315.7L467.3 314.8L468.0 321.5L474.6 331.1L479.2 319.0L487.4 322.3L489.9 318.6L505.7 324.9L497.1 344.5L496.8 342.5L492.3 348.6L489.8 367.3L491.8 372.1L484.0 385.7L480.0 397.6L475.3 399.8L476.6 405.5L471.9 421.6L468.9 422.0L460.4 435.4L456.9 435.7L454.0 441.0L447.3 441.3L440.0 437.4L429.8 444.1L422.4 444.9L385.5 476.6L386.6 479.4L394.5 491.9L400.2 498.4L397.1 499.2L400.6 505.8L399.0 523.6L396.4 531.9L406.6 533.3L424.6 531.1L432.7 535.9L433.7 543.1L413.3 584.0L380.9 561.7L377.8 571.6L372.6 564.1L368.9 555.3L364.5 550.5L354.3 544.8L345.8 542.5L335.6 532.0L329.9 529.4L326.8 521.1L315.5 511.1L299.9 502.5L293.3 490.8L273.4 488.8L263.8 476.2L260.2 473.8L248.4 472.3L245.8 470.6L213.6 420.0L202.7 412.9L153.6 428.1L152.0 414.5L146.6 414.1L148.2 411.2L144.1 401.2L148.4 380.5L145.4 376.4L134.1 377.4L128.8 366.2L125.5 364.5L120.7 347.9L114.0 349.0L105.8 343.7L102.8 338.7L103.8 331.3L101.1 326.6L99.5 318.8L105.1 312.8L98.8 301.5L93.1 296.9L89.3 299.0L78.9 300.2L75.5 297.1L71.6 289.1L66.1 286.2L65.9 281.9L64.0 275.3L57.7 272.1L59.2 265.0L62.4 261.9L59.3 253.1L59.7 240.1L73.6 228.7L79.2 221.7L73.5 104.3L246.8 17.0L247.5 16.0L251.7 20.7L276.4 41.6ZM266.1 367.3L280.9 349.2L286.1 356.0L300.2 346.4L304.3 350.3L308.4 356.0L322.9 347.6L319.0 337.2L322.4 332.4L321.2 320.4L317.3 316.2L309.3 314.6L305.6 320.7L302.3 319.9L309.5 307.2L319.7 295.9L314.5 289.2L307.6 295.2L285.3 278.5L283.1 285.7L286.2 286.5L283.9 294.0L289.7 295.9L291.4 292.8L295.8 294.6L290.8 301.4L285.2 302.6L270.6 301.9L269.7 312.5L270.6 314.0L262.2 327.4L264.7 330.6L252.5 345.0L228.3 354.2L226.2 360.3L230.3 369.7L238.7 375.5L250.8 366.8L255.5 370.8Z"/></clipPath><use href="#shape-cocalico-line" class="shape-edge"/><image href="/assets/areas/full-table.webp" x="44" y="2" width="513" height="596" preserveAspectRatio="xMidYMid slice" clip-path="url(#shape-cocalico)"/><use href="#shape-cocalico-line" class="shape-line"/></svg>
+                        <div class="area-dog" data-sign="COCALICO" aria-hidden="true"></div>
+                    </div>
+                    <figcaption>The shape of East and West Cocalico, on the map</figcaption>
+                </figure>
             </div>
         </section>
-        <nav aria-label="Next steps" class="bg-parchment px-6 py-12 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a href="../where-to-buy.html" class="btn btn-nav"><span>Where to buy</span></a>
-            <a href="../service-area.html" class="btn btn-secondary"><span>All areas</span></a>
-            <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
-        </nav>
+        <section aria-label="Photos" class="bg-cream pt-12 md:pt-16 pb-4 md:pb-8">
+            <div class="prints max-w-7xl mx-auto" tabindex="0" role="group" aria-label="Photos of Hippey’s meats">
+                <figure class="print" style="--n:0;--tilt:-2deg">
+                    <img src="/assets/areas/rings-on-racks.webp" alt="Ring bologna hanging from a rod" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Hanging in the smokehouse</figcaption>
+                </figure>
+                <figure class="print" style="--n:1;--tilt:1.5deg">
+                    <img src="/assets/areas/relish-dog.webp" alt="A hot dog piled with mustard and relish" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Extra relish</figcaption>
+                </figure>
+                <figure class="print" style="--n:2;--tilt:-1deg">
+                    <img src="/assets/areas/board-close.webp" alt="Cubed and sliced Hippey’s meats with vegetables on a board" width="1000" height="750" loading="lazy" class="aspect-[4/3]">
+                    <figcaption>Cubed or sliced</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="bg-parchment px-6 lg:px-12 py-12 md:py-16">
+            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-5 text-navy">
+                    <h2 class="font-heading text-headline text-balance">Right next door</h2>
+                    <p class="text-body text-charcoal">East and West Cocalico townships wrap around Denver, where we make everything.</p>
+                    <!-- CONFIRM featured product availability with the listed stores. -->
+                    <ul class="flex flex-col gap-3 font-heading text-subhead leading-tight">
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Made in Denver, PA</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Real hickory smoke</span></li>
+                        <li class="flex gap-3"><span aria-hidden="true" class="text-rust">&bull;</span><span>Sold at Weaver’s Market in Denver and Reinholds</span></li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <a href="../service-area.html" class="btn btn-nav"><span>All areas</span></a>
+                        <a href="../contact.html" class="btn btn-secondary"><span>Contact</span></a>
+                    </div>
+                </div>
+                <area-map town="cocalico"></area-map>
+            </div>
+        </section>
     </main-layout>
 </body>
 </html>
