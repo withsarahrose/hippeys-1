@@ -22,8 +22,62 @@
     <meta property="og:site_name" content="Hippey’s">
     <meta property="og:title" content="Hippey’s | Smoked meats made in Denver, PA">
     <meta property="og:description" content="Franks, meat sticks and ring bologna, smoked over real hickory in Denver, PA. Same recipe, same building since 1969.">
+    <meta property="og:url" content="https://denvermeats.com/">
+    <meta property="og:image" content="https://denvermeats.com/assets/share.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <!-- TODO: add canonical, og:url and og:image (assets/share.jpg) once the live address is set. They need the full https:// link -->
+    <link rel="canonical" href="https://denvermeats.com/">
+    <!-- Business details for Google. Keep the hours the same as contact.html -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://denvermeats.com/#business",
+  "name": "Denver Meat Co.",
+  "alternateName": "Hippey’s",
+  "url": "https://denvermeats.com/",
+  "description": "Franks, meat sticks and ring bologna, smoked over real hickory in Denver, PA.",
+  "image": "https://denvermeats.com/assets/share.jpg",
+  "logo": "https://denvermeats.com/assets/icon.png",
+  "telephone": "+1-717-336-6577",
+  "email": "mattf@hippeysmeats.com",
+  "foundingDate": "1969",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "350 Railroad St.",
+    "addressLocality": "Denver",
+    "addressRegion": "PA",
+    "postalCode": "17517",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.2321,
+    "longitude": -76.137
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "opens": "06:00",
+      "closes": "14:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "06:00",
+      "closes": "12:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/HippeysMeats"
+  ]
+}
+    </script>
     <link rel="icon" type="image/png" href="./assets/icon.png">
     <link rel="apple-touch-icon" href="./assets/icon.png">
 </head>
@@ -184,7 +238,16 @@
         <section id="stories" class="bg-parchment py-8 lg:py-10">
             <div class="max-w-7xl mx-auto px-6 lg:px-12">
                 <h2 class="text-headline leading-tight font-heading text-navy mb-5">From the smokehouse</h2>
-                <div class="grid md:grid-cols-2 *:min-w-0 gap-4 lg:gap-6">
+                <div class="grid md:grid-cols-3 *:min-w-0 gap-4 lg:gap-6">
+                    <a href="./recipes.html" class="story group">
+                        <img src="./assets/photos/slow-cooker-franks.webp" alt="Franks in a slow cooker beside a pack of Hippey’s" width="1200" height="800" loading="lazy" class="story-photo ">
+                        <span class="story-text">
+                            <span class="eyebrow">Recipes</span>
+                            <strong class="block text-subhead leading-tight font-heading font-normal text-navy">Slow Cooker Cranberry BBQ Franks</strong>
+                            <span>Three ingredients, one pot, gone before halftime.</span>
+                            <span class="mt-auto pt-1 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See all recipes</span>
+                        </span>
+                    </a>
                     <a href="./how-we-make-it.html" class="story group">
                         <img src="./assets/photos/smokehouse-racks.webp" alt="Ring bologna hanging on racks in the Hippey’s smokehouse" width="1707" height="2560" loading="lazy" class="story-photo ">
                         <span class="story-text">

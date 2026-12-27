@@ -11,5 +11,6 @@ README.md
 comments/README.md
 comments/worker.js
 signup
+tools
 .env*
 .dev.vars*

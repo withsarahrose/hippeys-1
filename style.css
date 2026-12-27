@@ -5,6 +5,7 @@
 @import "./css/legal.css";
 @import "./css/contact.css";
 @import "./css/areas.css";
+@import "./css/recipes.css";
 @source not "./comments";
 
 @font-face {
@@ -316,10 +317,10 @@ body {
             rgb(var(--navy)) 100%);
     }
 
-    /* Phone menu: a full-screen panel that drops from the top */
+    /* Side menu: a full-screen sheet of paper on phones, dropped from the top */
     .curtain {
         @apply w-full max-w-none h-dvh max-h-none
-            bg-navy text-cream
+            bg-cream text-navy
             overflow-y-auto overscroll-contain;
         opacity: 0;
         transition: opacity 150ms ease-out,
@@ -334,39 +335,57 @@ body {
         background: transparent;
     }
 
-    .curtain-nav { @apply flex flex-col gap-1 py-2; }
-    .curtain-under { @apply flex flex-wrap gap-x-5 mb-1; }
-
-    /* Phone on its side: two columns */
-    @media (max-height: 30rem) and (min-width: 30rem) {
-        .curtain-nav { @apply grid grid-cols-2 gap-x-10; }
+    .curtain .menu-top { @apply sticky top-0 z-30 flex items-center justify-between gap-4 bg-parchment px-6 pt-3 pb-7; }
+    .menu-list > li {
+        @apply flex flex-wrap items-center justify-between gap-x-5 py-1.5 border-b-2 border-dashed border-rust/40 last:border-b-0;
+    }
+    .menu-link {
+        @apply flex items-center w-fit min-h-12 pt-1 font-heading text-subhead leading-tight transition-colors
+            decoration-rust underline-offset-6 hover:text-rust
+            aria-[current=page]:text-rust aria-[current=page]:underline aria-[current=page]:decoration-3;
+    }
+    .menu-side {
+        @apply flex items-center min-h-12 font-secondary font-bold text-body
+            underline decoration-rust decoration-2 underline-offset-4 hover:text-rust
+            aria-[current=page]:text-rust aria-[current=page]:decoration-4;
     }
 
-    .curtain-link {
-        @apply flex items-center w-fit min-h-11 pt-1
-            font-heading text-subhead
-            decoration-rust-light underline-offset-6 hover:underline
-            aria-[current=page]:underline aria-[current=page]:decoration-3;
+    /* The real packs, one card each */
+    .menu-packs { @apply w-full grid grid-cols-3 gap-2 sm:gap-3 pb-3; }
+    .menu-pack {
+        @apply flex flex-col items-center justify-between gap-2 h-full px-1.5 pt-3 pb-2 bg-white border border-charcoal/20
+            text-center font-secondary font-bold text-body leading-tight transition-colors
+            hover:border-rust aria-[current=page]:border-rust aria-[current=page]:text-rust aria-[current=page]:underline;
+    }
+    .menu-pack img { @apply h-20 w-full object-contain; outline: none; }
+
+    /* Towns look like the labels on the area map */
+    .menu-labels { @apply w-full flex flex-wrap gap-2 pb-2; }
+    .menu-label {
+        @apply flex items-center min-h-11 px-3 bg-white border-2 border-navy font-secondary font-bold text-body transition-colors
+            hover:bg-navy hover:text-cream
+            aria-[current=page]:bg-rust aria-[current=page]:border-rust aria-[current=page]:text-cream;
     }
 
-    .curtain-small {
-        @apply flex items-center min-h-11 text-body
-            decoration-rust-light underline-offset-4 hover:underline
-            aria-[current=page]:underline aria-[current=page]:decoration-2;
+    .menu-scene {
+        @apply mt-auto flex items-end justify-between gap-4 px-6 pt-4 overflow-clip;
+        background: radial-gradient(75% 100% at 50% 100%, #DDBF86 99%, transparent) 50% 100% / 170% 3.5rem no-repeat;
     }
+    .menu-scene .hd { @apply h-32 w-auto; }
+    .menu-scene img { @apply w-44 h-auto mb-2; outline: none; }
 
-    /* Larger screens: the same menu is a panel on the right, opened from the
+    /* Larger screens: the same menu is a panel on the right. From 64rem up it opens from the
        tab on the edge of the screen. The tab fits in the page's side margin */
     .menu-tab {
         @apply hidden lg:flex items-center justify-center fixed right-0 top-1/2 -translate-y-1/2 z-40
-            w-11 px-5 rounded-l-md border border-r-0 border-cream/60 bg-navy text-cream
-            font-secondary font-bold text-body cursor-pointer
-            hover:bg-rust transition-colors duration-150;
+            w-11 px-5 border-2 border-r-0 border-cream bg-rust text-cream shadow-lg
+            font-heading text-body cursor-pointer
+            hover:bg-navy transition-colors duration-150;
         writing-mode: vertical-rl; /* so px is the space above and below the words */
     }
 
-    @media (min-width: 64rem) {
-        .curtain { @apply w-[26rem] ms-auto; }
+    @media (min-width: 48rem) {
+        .curtain { @apply w-[30rem] ms-auto border-l-8 border-rust; }
         .curtain::backdrop { background: rgb(15 34 64 / 0.55); }
     }
 
@@ -390,22 +409,22 @@ body {
             transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        @media (min-width: 64rem) {
+        @media (min-width: 48rem) {
             .curtain:not([open]) { translate: 100% 0; }
         }
 
-        .curtain[open] .curtain-nav > li {
+        .curtain[open] .menu-list > li {
             transition: opacity 300ms ease-out, translate 300ms ease-out;
             transition-delay: calc(80ms + 30ms * var(--n, 0));
         }
 
-        .curtain-nav > li:nth-child(2) { --n: 1; }
-        .curtain-nav > li:nth-child(3) { --n: 2; }
-        .curtain-nav > li:nth-child(4) { --n: 3; }
-        .curtain-nav > li:nth-child(5) { --n: 4; }
-        .curtain-nav > li:nth-child(6) { --n: 5; }
-        .curtain-nav > li:nth-child(7) { --n: 6; }
-        .curtain-nav > li:nth-child(8) { --n: 7; }
+        .menu-list > li:nth-child(2) { --n: 1; }
+        .menu-list > li:nth-child(3) { --n: 2; }
+        .menu-list > li:nth-child(4) { --n: 3; }
+        .menu-list > li:nth-child(5) { --n: 4; }
+        .menu-list > li:nth-child(6) { --n: 5; }
+        .menu-list > li:nth-child(7) { --n: 6; }
+        .menu-list > li:nth-child(8) { --n: 7; }
 
         @starting-style {
             .curtain[open] {
@@ -413,12 +432,12 @@ body {
                 translate: 0 -100%;
             }
 
-            .curtain[open] .curtain-nav > li {
+            .curtain[open] .menu-list > li {
                 opacity: 0;
                 translate: 0 -12px;
             }
 
-            @media (min-width: 64rem) {
+            @media (min-width: 48rem) {
                 .curtain[open] { translate: 100% 0; }
             }
         }
