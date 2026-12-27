@@ -10,6 +10,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Blog posts above the footer (every page) | `js/blog.js`, `css/blog.css` |
 | Privacy Policy, Cookie Policy, Terms of Use | `privacy-policy.html`, `cookie-policy.html`, `terms-of-use.html`, `css/legal.css` |
 | Factory sale sign-ups and contact messages (to a Google Sheet) | `signup/README.md`, `js/signup.js`, `js/contact.js` |
+| Search engines: page list, crawl rules, business details | `sitemap.xml` (add new pages here), `robots.txt`, `index.html` |
 | Service area pages: map, town shapes, photos | `service-area/`, `js/areas.js`, `css/areas.css`, `assets/areas/` |
 | Contact page details and form | `contact.html`, `css/contact.css` |
 | Everything else about the look | `style.css` |
