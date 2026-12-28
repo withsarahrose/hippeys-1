@@ -25,7 +25,7 @@
     area-map nav a {
         @apply absolute z-10 -translate-1/2 inline-flex items-center min-h-11 px-3 sm:px-4 bg-white border-2 border-navy
             font-secondary font-bold text-small sm:text-body whitespace-nowrap transition-colors
-            hover:bg-navy hover:text-cream aria-[current=page]:bg-rust aria-[current=page]:border-rust aria-[current=page]:text-cream;
+            hover:bg-navy hover:text-cream aria-[current=page]:bg-rust aria-[current=page]:border-rust aria-[current=page]:text-white;
     }
     .area-hero { @apply absolute top-0 left-0 size-0 pointer-events-none; }
     .area-hop { transform-origin: 0 0; }

@@ -366,7 +366,7 @@ body {
     .menu-label {
         @apply flex items-center min-h-11 px-3 bg-white border-2 border-navy font-secondary font-bold text-body transition-colors
             hover:bg-navy hover:text-cream
-            aria-[current=page]:bg-rust aria-[current=page]:border-rust aria-[current=page]:text-cream;
+            aria-[current=page]:bg-rust aria-[current=page]:border-rust aria-[current=page]:text-white;
     }
 
     .menu-scene {
@@ -380,7 +380,7 @@ body {
        tab on the edge of the screen. The tab fits in the page's side margin */
     .menu-tab {
         @apply hidden lg:flex items-center justify-center fixed right-0 top-1/2 -translate-y-1/2 z-40
-            w-11 px-5 border-2 border-r-0 border-cream bg-rust text-cream shadow-lg
+            w-11 px-5 border-2 border-r-0 border-cream bg-rust text-white shadow-lg
             font-heading text-body cursor-pointer
             hover:bg-navy transition-colors duration-150;
         writing-mode: vertical-rl; /* so px is the space above and below the words */
