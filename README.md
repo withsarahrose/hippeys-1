@@ -19,6 +19,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Recipes: every recipe is in one list, then `npm run build:recipes` | `tools/recipes/recipes.mjs`, `js/recipes.js`, `css/recipes.css` |
 | Keeping the draft out of Google (denvermeats.com is never hidden) | `_headers` |
 | Google Analytics (counts visits on denvermeats.com only) | `js/analytics.js`, `privacy-policy.html`, `cookie-policy.html` |
+| Page for addresses that do not exist | `404.html` |
 | Contact page details and form | `contact.html`, `css/contact.css` |
 | Everything else about the look | `style.css` |
 | Products, stores, reviews | `data/` |

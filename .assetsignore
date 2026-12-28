@@ -14,3 +14,7 @@ signup
 tools
 .env*
 .dev.vars*
+# Large originals: the site uses the small copies in assets/photos
+assets/Factory Building.png
+assets/daily meal.png
+assets/Map.png

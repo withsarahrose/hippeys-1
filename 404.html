@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Cloudflare shows this page for any address that does not exist (wrangler.jsonc).
+         That can be inside a folder, so every address here starts with "/" -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/alfa-slab-one.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rokkitt.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unna.woff2" crossorigin>
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="preload" as="image" href="/assets/photos/mascot.webp">
+    <script src="/js/dogs.js" defer blocking="render"></script>
+    <script src="/js/layout.js" defer blocking="render"></script>
+    <title>Page Not Found | Hippey’s</title>
+    <meta name="description" content="This page moved or no longer exists. Find Hippey’s meats, stores and recipes from here.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/assets/icon.png">
+    <link rel="apple-touch-icon" href="/assets/icon.png">
+</head>
+<body>
+    <main-layout>
+        <section class="bg-parchment px-6 py-12 md:py-16 text-center">
+            <h1 class="text-title text-navy font-heading">We can’t find that page</h1>
+            <p class="mt-4 max-w-xl mx-auto font-body text-body text-charcoal">
+                It may have moved, or the address may have a typo. Try one of these instead.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="/products.html" class="btn btn-nav px-4"><span>See our meats</span></a>
+                <a href="/where-to-buy.html" class="btn btn-secondary px-4"><span>Find a store</span></a>
+                <a href="/blog.html" class="btn btn-secondary px-4"><span>Read the blog</span></a>
+            </div>
+        </section>
+    </main-layout>
+</body>
+</html>
