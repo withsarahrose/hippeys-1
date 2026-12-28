@@ -17,3 +17,9 @@
 /free-recipes/ /recipes 301
 /uncategorized /blog 301
 /uncategorized/ /blog 301
+
+# Old addresses Google still shows (Search Console, December 2026)
+/what-is-ring-bologna /blog/what-is-ring-bologna 301
+/what-is-ring-bologna/ /blog/what-is-ring-bologna 301
+/wp-content/uploads/2023/09/Free-Recipes-Hippeys.pdf /recipes 301
+/blog/page/* /blog 301
