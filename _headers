@@ -1,11 +1,20 @@
 # Security, on every page. A new outside service (email sign-up, WordPress,
 # analytics) has to be added to Content-Security-Policy or browsers block it.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://*.ggpht.com https://tile.openstreetmap.org https://denvermeats.com; connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://denvermeats.com; frame-src https://www.facebook.com https://*.google.com; worker-src blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com https://*.ggpht.com https://tile.openstreetmap.org https://denvermeats.com https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://denvermeats.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.facebook.com https://*.google.com; worker-src blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+
+# The draft only: keep it out of Google and other search engines. These rules match
+# the draft's addresses, so denvermeats.com is never hidden.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
+https://withsarahrose.com/*
+  X-Robots-Tag: noindex
+https://:name.withsarahrose.com/*
+  X-Robots-Tag: noindex
 
 # Cloudflare: keep fonts and photos in the visitor's browser between pages
 /assets/fonts/*

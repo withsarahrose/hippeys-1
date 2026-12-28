@@ -1,0 +1,35 @@
+/* Side columns on blog posts, recipes and the recipe list (made by tools/blog and tools/recipes) */
+@layer components {
+    /* Phone: one column. Laptop: both sides stack on the right. Wide: one on each side of the page */
+    .sides { @apply max-w-7xl mx-auto px-6 lg:px-12 py-10 md:py-14 grid grid-cols-[minmax(0,1fr)] gap-y-10
+        lg:grid-cols-[minmax(0,1fr)_16rem] lg:grid-rows-[auto_1fr] lg:gap-x-10
+        xl:grid-cols-[12rem_minmax(0,1fr)_15rem] xl:grid-rows-1 xl:gap-x-8; }
+    .sides-main { @apply min-w-0 lg:row-span-2 xl:row-span-1 xl:col-start-2 xl:row-start-1 xl:px-8 xl:border-x xl:border-navy/20; }
+    .side { @apply min-w-0 max-lg:border-t max-lg:border-navy/20 max-lg:pt-8 text-body; }
+    .side-more { @apply lg:col-start-2 lg:row-start-1 xl:col-start-3; }
+    .side-about { @apply lg:col-start-2 lg:row-start-2 xl:col-start-1 xl:row-start-1; }
+    .side h2 { @apply font-heading text-subhead text-navy text-balance mb-4; }
+    .side h2:not(:first-child) { @apply mt-8 mb-2; }
+    .side-link { @apply inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline underline-offset-4 decoration-rust hover:decoration-2; }
+    .side-links { @apply flex flex-wrap gap-x-5; }
+
+    /* They stay in view while the page scrolls, where the window is tall enough to hold them */
+    @media (min-width: 80rem) and (min-height: 50rem) {
+        .side, #recipe-tools { @apply sticky self-start; top: calc(var(--header-height) + 1.5rem); }
+    }
+
+    /* A small photo beside a title. Also used in the front page phone */
+    .mini { @apply grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-3 text-navy wrap-break-word; }
+    .mini + .mini { @apply mt-4; }
+    .mini img { @apply size-20 object-cover; }
+    .mini strong { @apply block font-secondary leading-snug underline-offset-4 decoration-rust; }
+    .mini:hover strong { @apply underline; }
+    .mini small { @apply block text-small text-charcoal; }
+
+    .side-photo { @apply w-full max-w-sm aspect-[3/2] object-cover mb-4; }
+
+    /* The recipe list: search and kinds on the left */
+    .recipe-index { @apply max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12; }
+}
+
+@media print { .side { display: none !important; } }

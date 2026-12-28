@@ -8,12 +8,16 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Google reviews box (Home, Reviews) | `js/google-reviews.js`, `css/google-reviews.css` |
 | Facebook phone (Home) | `js/facebook-phone.js`, `css/facebook-phone.css` |
 | Blog: list each post, put its words in `tools/blog/posts/`, then `npm run build:blog`. | `tools/blog/posts.mjs`, `css/blog.css` |
-| Three newest posts above the footer (every page) | `js/blog.js` |
+| Three newest posts above the footer (every page but Home) | `js/blog.js` |
+| Phone with the blog and recipes (Home) | `js/blog-phone.js`, `css/blog-phone.css` |
+| Columns beside blog posts and recipes | `tools/blog/build.mjs`, `tools/recipes/build.mjs`, `css/sides.css` |
 | Privacy Policy, Cookie Policy, Terms of Use | `privacy-policy.html`, `cookie-policy.html`, `terms-of-use.html`, `css/legal.css` |
 | Factory sale sign-ups and contact messages (to a Google Sheet) | `signup/README.md`, `js/signup.js`, `js/contact.js` |
 | Search engines: page list, crawl rules, business details | `sitemap.xml` (add new pages here; blog posts are added for you), `robots.txt`, `index.html` |
 | Service area pages: map, town shapes, photos | `service-area/`, `js/areas.js`, `css/areas.css`, `assets/areas/` |
 | Recipes: every recipe is in one list, then `npm run build:recipes` | `tools/recipes/recipes.mjs`, `js/recipes.js`, `css/recipes.css` |
+| Keeping the draft out of Google (denvermeats.com is never hidden) | `_headers` |
+| Google Analytics (counts visits on denvermeats.com only) | `js/analytics.js`, `privacy-policy.html`, `cookie-policy.html` |
 | Contact page details and form | `contact.html`, `css/contact.css` |
 | Everything else about the look | `style.css` |
 | Products, stores, reviews | `data/` |

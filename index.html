@@ -16,15 +16,18 @@
     <script src="js/store-map.js" type="module"></script>
     <script src="js/google-reviews.js" type="module"></script>
     <script src="js/facebook-phone.js" type="module"></script>
-    <title>Hippey’s | Smoked meats made in Denver, PA</title>
+    <script src="js/blog-phone.js" type="module"></script>
+    <title>Hippey’s Smoked Meats | Denver Meat Co., Denver, PA</title>
     <meta name="description" content="Franks, meat sticks and ring bologna, smoked over real hickory in Denver, PA. Same recipe, same building since 1969.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hippey’s">
-    <meta property="og:title" content="Hippey’s | Smoked meats made in Denver, PA">
+    <meta property="og:title" content="Hippey’s Smoked Meats | Denver Meat Co., Denver, PA">
     <meta property="og:description" content="Franks, meat sticks and ring bologna, smoked over real hickory in Denver, PA. Same recipe, same building since 1969.">
     <meta property="og:url" content="https://denvermeats.com/">
     <meta property="og:image" content="https://denvermeats.com/assets/share.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Google Search Console: proves the site is ours. Copied from the old site -->
+    <meta name="google-site-verification" content="1KcBZfaQvYffDng3SPs02Y-7cwDcuQ5XZ0CCQfSZbaM">
     <link rel="canonical" href="https://denvermeats.com/">
     <!-- Business details for Google. Keep the hours the same as contact.html -->
     <script type="application/ld+json">
@@ -217,28 +220,11 @@
                 <li><strong class="font-secondary uppercase tracking-wide">Made locally.</strong> Beef from Dillsburg, pork from Souderton.</li>
             </ul>
         </section>
-        <section id="testimonials" class="bg-cream py-8 lg:py-10">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10 lg:gap-16">
-                <div class="flex flex-col items-start gap-3 min-w-0 md:w-5/12">
-                    <p class="eyebrow">What people say</p>
-                    <h2 class="font-heading text-headline leading-tight text-navy">Good meat. Good words.</h2>
-                    <blockquote class="hang-quote text-subhead leading-snug italic">
-                        “The best hot dogs I've ever tasted.”
-                        <footer class="mt-2 text-body not-italic">The Daily Meal, on our Chili Cheese Franks</footer>
-                    </blockquote>
-                    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2">
-                        <a href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3" class="btn btn-nav"><span>Leave a Google review</span></a>
-                        <a href="./reviews.html" class="inline-flex items-center min-h-11 text-body text-navy underline decoration-rust underline-offset-4">Read more reviews</a>
-                    </div>
-                </div>
-                <!-- Filled in by js/google-reviews.js -->
-                <div id="google-reviews" class="google-reviews google-reviews-home" role="region" aria-label="Google reviews" hidden></div>
-            </div>
-        </section>
-        <section id="stories" class="bg-parchment py-8 lg:py-10">
+        <section id="stories" class="bg-parchment py-8 lg:py-10 overflow-x-clip">
             <div class="max-w-7xl mx-auto px-6 lg:px-12">
                 <h2 class="text-headline leading-tight font-heading text-navy mb-5">From the smokehouse</h2>
-                <div class="grid md:grid-cols-3 *:min-w-0 gap-4 lg:gap-6">
+                <div class="with-phone">
+                <div class="grid *:min-w-0 gap-4 lg:gap-6">
                     <a href="./recipes.html" class="story group">
                         <img src="./assets/photos/slow-cooker-franks.webp" alt="Franks in a slow cooker beside a pack of Hippey’s" width="1200" height="800" loading="lazy" class="story-photo ">
                         <span class="story-text">
@@ -267,9 +253,32 @@
                         </span>
                     </a>
                 </div>
+                <!-- Filled in by js/blog-phone.js: the newest posts and the recipes -->
+                <blog-phone>
+                    <p class="side-links"><a href="./blog.html" class="side-link">Read the blog</a> <a href="./recipes.html" class="side-link">See the recipes</a></p>
+                </blog-phone>
+                </div>
             </div>
         </section>
-        <section id="facebook" class="bg-cream py-8 lg:py-10 overflow-x-clip">
+        <section id="testimonials" class="bg-cream py-8 lg:py-10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10 lg:gap-16">
+                <div class="flex flex-col items-start gap-3 min-w-0 md:w-5/12">
+                    <p class="eyebrow">What people say</p>
+                    <h2 class="font-heading text-headline leading-tight text-navy">Good meat. Good words.</h2>
+                    <blockquote class="hang-quote text-subhead leading-snug italic">
+                        “The best hot dogs I've ever tasted.”
+                        <footer class="mt-2 text-body not-italic">The Daily Meal, on our Chili Cheese Franks</footer>
+                    </blockquote>
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 mt-2">
+                        <a href="https://www.google.com/search?q=denver+meat+company#lrd=0x89c613a61ac28e4b:0x1c4df1a096ba1e7f,3" class="btn btn-nav"><span>Leave a Google review</span></a>
+                        <a href="./reviews.html" class="inline-flex items-center min-h-11 text-body text-navy underline decoration-rust underline-offset-4">Read more reviews</a>
+                    </div>
+                </div>
+                <!-- Filled in by js/google-reviews.js -->
+                <div id="google-reviews" class="google-reviews google-reviews-home" role="region" aria-label="Google reviews" hidden></div>
+            </div>
+        </section>
+        <section id="facebook" class="bg-parchment py-8 lg:py-10 overflow-x-clip">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 lg:gap-20">
                 <div class="flex flex-col items-start gap-3 min-w-0 md:max-w-md">
                     <p class="eyebrow">On Facebook</p>
@@ -281,7 +290,7 @@
                 <facebook-phone page="HippeysMeats"></facebook-phone>
             </div>
         </section>
-        <section id="retailers" class="bg-parchment py-6">
+        <section id="retailers" class="bg-cream py-6">
             <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                 <h2 class="text-subhead leading-tight font-heading text-navy">Want Hippey’s in your store or deli?</h2>
                 <a href="./wholesale.html" class="btn btn-primary"><span>Carry Hippey’s</span></a>

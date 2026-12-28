@@ -21,6 +21,11 @@ const card = (post, level) => `<a href="/blog/${post.slug}.html" class="post">
     </span>
 </a>`;
 
+const mini = post => `<a href="/blog/${post.slug}.html" class="mini">
+    ${photo([post.photo[0], "", ...post.photo.slice(2)])}
+    <span><strong>${esc(post.title)}</strong> <small>${month(post.date)}</small></span>
+</a>`;
+
 const years = [...new Set(POSTS.map(post => post.date.slice(0, 4)))];
 writeFileSync(new URL("blog.html", root), page({
     path: "blog", title: "Blog", image: POSTS[0].photo[0],
@@ -52,26 +57,45 @@ POSTS.forEach((post, i) => {
         publisher: { "@type": "Organization", name: "Denver Meat Co.", url: SITE },
     };
     const next = [...POSTS.slice(i + 1), ...POSTS.slice(0, i)].slice(0, 3);
+    const more = POSTS.filter(other => other !== post && !next.includes(other)).slice(0, 3);
     writeFileSync(new URL(`blog/${post.slug}.html`, root), page({
         path: `blog/${post.slug}`, title: post.title, search, about, image: post.photo[0],
         data: `\n    <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n    </script>`,
         body: `        <article>
-            <header class="area-top torn">
-                <div class="area-grid">
-                    <div class="flex flex-col items-start gap-4">
-                        <a href="/blog.html" class="inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline decoration-rust underline-offset-4">All posts</a>
-                        <h1 class="text-headline leading-tight text-navy font-heading text-balance">${esc(post.title)}</h1>
-                        <p class="font-secondary font-bold text-body text-rust"><time datetime="${post.date}">${month(post.date)}</time></p>
-                    </div>
-                    <figure class="print post-photo" style="--tilt:1.5deg">
-                        ${photo(post.photo, true)}
-                    </figure>
-                </div>
+            <header class="bg-parchment torn px-6 pt-8 md:pt-10 pb-14 md:pb-18 text-center">
+                <a href="/blog.html" class="side-link">All posts</a>
+                <h1 class="max-w-4xl mx-auto mt-2 text-headline leading-tight text-navy font-heading text-balance">${esc(post.title)}</h1>
+                <p class="mt-3 font-secondary font-bold text-body text-rust"><time datetime="${post.date}">${month(post.date)}</time></p>
             </header>
             <div class="bg-cream">
-                <div class="post-body">
-                    ${indent(readFileSync(new URL(`posts/${post.slug}.html`, import.meta.url), "utf8"), 20)}
-                    <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+                <div class="sides">
+                    <div class="sides-main">
+                        <div class="post-photo">
+                            ${photo(post.photo, true)}
+                        </div>
+                        <div class="post-body">
+                            ${indent(readFileSync(new URL(`posts/${post.slug}.html`, import.meta.url), "utf8"), 28)}
+                            <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+                        </div>
+                    </div>
+                    <aside class="side side-more" aria-labelledby="more-posts">
+                        <h2 id="more-posts">More posts</h2>
+                        ${more.map(other => indent(mini(other), 24)).join("\n                        ")}
+                        <h2>By year</h2>
+                        <p class="side-links">
+                            ${years.map(year => `<a href="/blog.html#y${year}" class="side-link">${year}</a>`).join("\n                            ")}
+                        </p>
+                    </aside>
+                    <aside class="side side-about" aria-labelledby="about-us">
+                        <h2 id="about-us">About Hippey’s</h2>
+                        <img src="/assets/photos/smokehouse-racks.webp" alt="" width="1707" height="2560" loading="lazy" class="side-photo">
+                        <p>Franks, meat sticks and ring bologna, smoked with real hickory in Denver, PA since 1969.</p>
+                        <p class="mt-2 side-links">
+                            <a href="/our-story.html" class="side-link">Our story</a>
+                            <a href="/recipes.html" class="side-link">Recipes</a>
+                            <a href="https://www.facebook.com/HippeysMeats" class="side-link">Facebook</a>
+                        </p>
+                    </aside>
                 </div>
             </div>
         </article>
@@ -86,8 +110,8 @@ POSTS.forEach((post, i) => {
     }));
 });
 
-// The three newest, for js/blog.js
-writeFileSync(new URL("data/posts.json", root), JSON.stringify(POSTS.slice(0, 3).map(({ slug, title, date, photo }) =>
+// The newest ones, for js/blog.js (three) and js/blog-phone.js (all of these)
+writeFileSync(new URL("data/posts.json", root), JSON.stringify(POSTS.slice(0, 8).map(({ slug, title, date, photo }) =>
     ({ slug, title, month: month(date), photo: photo[0] })), null, 4) + "\n");
 const map = new URL("sitemap.xml", root);
 const line = path => `  <url><loc>${SITE}/${path}</loc></url>\n`;

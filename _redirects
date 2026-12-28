@@ -1,7 +1,10 @@
-# Product links from service area pages
-/products/franks /franks 302
-/products/ring-bologna /ring-bologna 302
-/products/meat-sticks /meat-sticks 302
+# Old product pages. Permanent, so Google moves to the new addresses
+/products/franks /franks 301
+/products/franks/ /franks 301
+/products/ring-bologna /ring-bologna 301
+/products/ring-bologna/ /ring-bologna 301
+/products/meat-sticks /meat-sticks 301
+/products/meat-sticks/ /meat-sticks 301
 
 # Old denvermeats.com pages whose address changed
 /about-us /our-story 301
@@ -12,3 +15,5 @@
 /locations/ /where-to-buy 301
 /free-recipes /recipes 301
 /free-recipes/ /recipes 301
+/uncategorized /blog 301
+/uncategorized/ /blog 301
