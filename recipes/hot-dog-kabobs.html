@@ -74,24 +74,20 @@
 <body>
     <main-layout>
         <article>
-            <header class="area-top torn">
-                <div class="area-grid">
-                    <div class="flex flex-col items-start gap-4">
-                        <a href="/recipes.html" class="recipe-screen inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline decoration-rust underline-offset-4">All recipes</a>
-                        <h1 class="text-title text-navy font-heading text-balance">Hot Dog Kabobs</h1>
-                        <p class="text-body">Nobody said the frank had to stay in the bun. Char on every side.</p>
-                        <p class="recipe-facts">6 ingredients</p>
-                        <button type="button" id="recipe-print" class="btn btn-secondary mt-2" hidden><span>Print this recipe</span></button>
-                    </div>
-                    <figure class="print" style="--tilt:1.5deg">
-                        <img src="/assets/areas/skewers.webp" alt="Skewers of Hippey’s meat with peppers, onion and tomato on a black tray" width="1000" height="750" fetchpriority="high" class="aspect-[4/3]">
-                    </figure>
-                </div>
+            <header class="bg-parchment torn px-6 pt-8 md:pt-10 pb-14 md:pb-18 text-center">
+                <a href="/recipes.html" class="recipe-screen side-link">All recipes</a>
+                <h1 class="max-w-4xl mx-auto mt-2 text-title text-navy font-heading text-balance">Hot Dog Kabobs</h1>
+                <p class="mt-3 text-body text-balance">Nobody said the frank had to stay in the bun. Char on every side.</p>
+                <p class="mt-1 recipe-facts">6 ingredients</p>
             </header>
-            <div class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-                <div class="recipe-body">
-                    <section>
-                        <h2 class="font-heading text-headline text-navy mb-4">What you need</h2>
+            <div class="bg-cream">
+                <div class="sides">
+                    <div class="sides-main recipe-body">
+                        <div class="post-photo">
+                            <img src="/assets/areas/skewers.webp" alt="Skewers of Hippey’s meat with peppers, onion and tomato on a black tray" width="1000" height="750" fetchpriority="high" class="">
+                        </div>
+                        <button type="button" id="recipe-print" class="btn btn-secondary mt-6" hidden><span>Print this recipe</span></button>
+                        <h2>What you need</h2>
                         <ul class="recipe-need">
                             <li>Hippey’s Franks</li>
                             <li>Red bell pepper, cut into squares</li>
@@ -100,9 +96,7 @@
                             <li>Olive oil</li>
                             <li>Salt, black pepper and garlic powder</li>
                         </ul>
-                    </section>
-                    <section>
-                        <h2 class="font-heading text-headline text-navy mb-4">How to make it</h2>
+                        <h2>How to make it</h2>
                         <ol class="recipe-steps">
                             <li>Cut the franks into thick chunks, about 1½ inches each.</li>
                             <li>Thread them onto skewers with the pepper, onion and zucchini.</li>
@@ -110,47 +104,37 @@
                             <li>Grill on high heat, turning every 2 minutes, until the frank pieces are charred at the edges.</li>
                             <li>Serve straight off the skewer.</li>
                         </ol>
-                    </section>
+                    </div>
+                    <aside class="side side-more" aria-labelledby="more-recipes">
+                        <h2 id="more-recipes">More recipes</h2>
+                        <a href="/recipes/slow-cooker-party-franks.html" class="mini">
+                            <img src="/assets/photos/slow-cooker-franks.webp" alt="" width="1200" height="800" loading="lazy">
+                            <span><strong>Slow Cooker Cranberry BBQ Franks</strong> <small>2 to 4 hours in the slow cooker &middot; 3 ingredients</small></span>
+                        </a>
+                        <a href="/recipes/game-day-board.html" class="mini">
+                            <img src="/assets/areas/ring-and-cheese.webp" alt="" width="1000" height="750" loading="lazy">
+                            <span><strong>The Game Day Board</strong> <small>6 ingredients</small></span>
+                        </a>
+                        <h2>By kind</h2>
+                        <ul>
+                            <li><a href="/recipes.html?show=dogs" class="side-link">Hot dogs</a></li>
+                            <li><a href="/recipes.html?show=ring" class="side-link">Ring bologna</a></li>
+                            <li><a href="/recipes.html?show=skillet" class="side-link">Hot suppers</a></li>
+                            <li><a href="/recipes.html?show=party" class="side-link">Party food</a></li>
+                            <li><a href="/recipes.html?show=boards" class="side-link">Boards and sandwiches</a></li>
+                            <li><a href="/recipes.html?show=breakfast" class="side-link">Breakfast</a></li>
+                            <li><a href="/recipes.html?show=quick" class="side-link">20 minutes or less</a></li>
+                        </ul>
+                    </aside>
+                    <aside class="side side-about" aria-labelledby="pick-up">
+                        <h2 id="pick-up">Pick up the Hippey’s first</h2>
+                        <img src="/assets/products/franks-original.webp" alt="Hippey’s Franks" width="800" height="582" loading="lazy" class="max-h-48 w-auto max-w-full object-contain">
+                        <a href="/where-to-buy.html" class="btn btn-accent mt-4"><span>Where to buy</span></a>
+                        <p class="mt-2"><a href="/franks.html" class="side-link">See the franks</a></p>
+                    </aside>
                 </div>
             </div>
         </article>
-        <section class="recipe-screen bg-parchment px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-8 lg:gap-16">
-                <img src="/assets/products/franks-original.webp" alt="Hippey’s Franks" width="800" height="582" loading="lazy" class="mx-auto h-48 md:h-64 w-auto max-w-full object-contain">
-                <div class="flex flex-col items-start gap-4">
-                    <h2 class="font-heading text-headline text-navy text-balance">Pick up the Hippey’s first</h2>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
-                        <a href="/franks.html" class="btn btn-secondary"><span>See the franks</span></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="recipe-screen bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto">
-                <h2 class="font-heading text-headline text-navy mb-6">Make one of these next</h2>
-                <div class="star-recipes">
-                    <a href="/recipes/slow-cooker-party-franks.html" class="star-recipe group" data-recipe data-cats="party dogs" data-words="slow cooker cranberry bbq franks 1 pack hippey’s all beef franks 1 cup bbq sauce 1 cup whole-berry cranberry sauce">
-                        <img src="/assets/photos/slow-cooker-franks.webp" alt="Franks in a slow cooker beside a pack of Hippey’s" width="1200" height="800" loading="lazy" class="star-photo">
-                        <span class="star-text">
-                            <strong class="block font-heading font-normal text-subhead text-navy text-balance">Slow Cooker Cranberry BBQ Franks</strong>
-                            <span>The easiest game-day food there is, and it’s gone before halftime.</span>
-                            <span class="recipe-facts">2 to 4 hours in the slow cooker &middot; 3 ingredients</span>
-                            <span class="mt-auto pt-2 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See the recipe</span>
-                        </span>
-                    </a>
-                    <a href="/recipes/game-day-board.html" class="star-recipe group" data-recipe data-cats="boards ring party" data-words="the game day board hippey’s ring bologna, sliced thick hippey’s snack sticks sharp cheddar and pepper jack, cubed dill pickles butter crackers and pretzels whole-grain mustard">
-                        <img src="/assets/areas/ring-and-cheese.webp" alt="Slices of Hippey’s ring bologna with cubed cheese and grainy mustard on a wooden board" width="1000" height="750" loading="lazy" class="star-photo">
-                        <span class="star-text">
-                            <strong class="block font-heading font-normal text-subhead text-navy text-balance">The Game Day Board</strong>
-                            <span>Set it out at kickoff. Watch it disappear before halftime.</span>
-                            <span class="recipe-facts">6 ingredients</span>
-                            <span class="mt-auto pt-2 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See the recipe</span>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
     </main-layout>
 </body>
 </html>

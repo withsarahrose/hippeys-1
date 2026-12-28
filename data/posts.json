@@ -16,5 +16,35 @@
         "title": "Back-to-School Snacks Made Easy with Denver Meat Co. Meat Sticks",
         "month": "September 2026",
         "photo": "/assets/photos/sticks-jar.webp"
+    },
+    {
+        "slug": "pool-party",
+        "title": "Hosting a Pool Party? Easy Grill Recipes Everyone Will Love",
+        "month": "August 2026",
+        "photo": "/assets/photos/franks-on-the-fire.webp"
+    },
+    {
+        "slug": "road-trip",
+        "title": "Road Trip Ready: Why Meat Sticks Are the Perfect Summer Snack",
+        "month": "July 2026",
+        "photo": "/assets/photos/meat-sticks-tailgate.webp"
+    },
+    {
+        "slug": "snack",
+        "title": "Summer Snack Ideas: Making the Most of Meat Sticks and Frankfurters",
+        "month": "June 2026",
+        "photo": "/assets/areas/dogs-on-plates.webp"
+    },
+    {
+        "slug": "memorial-day-2",
+        "title": "Hosting a Memorial Day Cookout: Meat Tips for a Perfect Celebration",
+        "month": "May 2026",
+        "photo": "/assets/photos/franks-on-the-grill.webp"
+    },
+    {
+        "slug": "spring-bbq",
+        "title": "Spring BBQ Essentials: Choosing the Best Meats for Your Grill",
+        "month": "April 2026",
+        "photo": "/assets/blog/grilled-franks.webp"
     }
 ]

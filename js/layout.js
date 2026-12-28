@@ -250,4 +250,5 @@ ${hasOwnForm ? "" : `
 customElements.define('main-layout', MainLayout);
 import("./blog.js");
 import("./signup.js");
+import("./analytics.js"); // counts visits, on denvermeats.com only
 import("../comments/comments.js"); // review comments. To turn them off: comments/README.md

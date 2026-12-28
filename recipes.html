@@ -33,27 +33,29 @@
             <img src="/assets/products/franks-original.webp" alt="" width="800" height="582" class="recipes-cut recipes-cut-2">
             <h1 class="font-heading text-display text-navy text-balance">What’s for supper?</h1>
             <p class="text-subhead text-rust font-secondary font-bold text-balance">Easy ways to use Hippey’s, from weeknights to game day</p>
-            <div id="recipe-tools" class="w-full" hidden>
-                <label for="recipe-search" class="sr-only">Search recipes or ingredients</label>
-                <input id="recipe-search" type="search" placeholder="Try onions, cheddar or pierogi" autocomplete="off" enterkeyhint="search" class="recipe-search">
-                <div id="recipe-filters" role="group" aria-label="Kinds of recipe" class="recipe-filters">
-                    <button type="button" data-show="" aria-pressed="true">All</button>
-                    <button type="button" data-show="dogs" aria-pressed="false">Hot dogs</button>
-                    <button type="button" data-show="ring" aria-pressed="false">Ring bologna</button>
-                    <button type="button" data-show="skillet" aria-pressed="false">Hot suppers</button>
-                    <button type="button" data-show="party" aria-pressed="false">Party food</button>
-                    <button type="button" data-show="boards" aria-pressed="false">Boards and sandwiches</button>
-                    <button type="button" data-show="breakfast" aria-pressed="false">Breakfast</button>
-                    <button type="button" data-show="quick" aria-pressed="false">20 minutes or less</button>
-                </div>
-            </div>
             <div class="recipes-dog" data-sign="LET’S EAT" aria-hidden="true"></div>
         </section>
         <div class="bg-cream px-6 lg:px-12 pt-10 md:pt-14 pb-12 md:pb-16">
-            <p id="recipe-count" role="status" class="max-w-296 mx-auto text-body text-center"></p>
-            <section class="max-w-296 mx-auto" data-group>
-                <h2 class="font-heading text-headline text-navy mb-6">Start with these</h2>
-                <div class="star-recipes">
+            <div class="recipe-index">
+                <div id="recipe-tools" hidden>
+                    <label for="recipe-search" class="block font-heading text-subhead text-navy mb-2">Find a recipe</label>
+                    <input id="recipe-search" type="search" placeholder="Try cheddar" autocomplete="off" enterkeyhint="search" class="recipe-search">
+                    <div id="recipe-filters" role="group" aria-label="Kinds of recipe" class="recipe-filters">
+                        <button type="button" data-show="" aria-pressed="true">All <span>40</span></button>
+                        <button type="button" data-show="dogs" aria-pressed="false">Hot dogs <span>23</span></button>
+                        <button type="button" data-show="ring" aria-pressed="false">Ring bologna <span>14</span></button>
+                        <button type="button" data-show="skillet" aria-pressed="false">Hot suppers <span>9</span></button>
+                        <button type="button" data-show="party" aria-pressed="false">Party food <span>11</span></button>
+                        <button type="button" data-show="boards" aria-pressed="false">Boards and sandwiches <span>6</span></button>
+                        <button type="button" data-show="breakfast" aria-pressed="false">Breakfast <span>4</span></button>
+                        <button type="button" data-show="quick" aria-pressed="false">20 minutes or less <span>7</span></button>
+                    </div>
+                </div>
+                <div>
+                    <p id="recipe-count" role="status" class="text-body"></p>
+                    <section data-group>
+                        <h2 class="font-heading text-headline text-navy mb-6">Start with these</h2>
+                        <div class="star-recipes">
                     <a href="/recipes/slow-cooker-party-franks.html" class="star-recipe star-wide group" data-recipe data-cats="party dogs" data-words="slow cooker cranberry bbq franks 1 pack hippey’s all beef franks 1 cup bbq sauce 1 cup whole-berry cranberry sauce">
                         <img src="/assets/photos/slow-cooker-franks.webp" alt="Franks in a slow cooker beside a pack of Hippey’s" width="1200" height="800" fetchpriority="high" class="star-photo">
                         <span class="star-text">
@@ -81,12 +83,12 @@
                             <span class="mt-auto pt-2 font-secondary text-navy underline decoration-rust underline-offset-4 group-hover:decoration-2">See the recipe</span>
                         </span>
                     </a>
-                </div>
-            </section>
-            <section class="max-w-296 mx-auto mt-12 md:mt-16" data-group>
-                <h2 class="font-heading text-headline text-navy mb-2">More to make</h2>
-                <p class="text-body mb-6">Tap a recipe to open it.</p>
-                <div class="recipe-cards">
+                        </div>
+                    </section>
+                    <section class="mt-12 md:mt-16" data-group>
+                        <h2 class="font-heading text-headline text-navy mb-2">More to make</h2>
+                        <p class="text-body mb-6">Tap a recipe to open it.</p>
+                        <div class="recipe-cards">
                     <details class="recipe-card" data-recipe data-cats="dogs" data-words="the chicago dog hippey’s franks poppy-seed buns yellow mustard dill pickle spears cucumber spears 2 thick tomato slices for each dog bright green sweet relish 3 whole sport peppers for each dog white onion, finely diced celery salt">
                         <summary>
                             <h3 class="font-heading text-subhead text-navy leading-tight text-balance">The Chicago Dog</h3>
@@ -1018,8 +1020,10 @@
                             <p class="mt-3 italic">Eat it somewhere around hour two.</p>
                         </div>
                     </details>
+                        </div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </div>
         <section class="bg-parchment flex flex-col items-center text-center gap-5 px-6 py-12 md:py-16">
             <h2 class="font-heading text-headline text-navy text-balance">Made something good with Hippey’s?</h2>

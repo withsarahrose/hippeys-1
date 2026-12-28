@@ -51,27 +51,60 @@
 <body>
     <main-layout>
         <article>
-            <header class="area-top torn">
-                <div class="area-grid">
-                    <div class="flex flex-col items-start gap-4">
-                        <a href="/blog.html" class="inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline decoration-rust underline-offset-4">All posts</a>
-                        <h1 class="text-headline leading-tight text-navy font-heading text-balance">What Is Ring Bologna?</h1>
-                        <p class="font-secondary font-bold text-body text-rust"><time datetime="2022-09-01">September 2022</time></p>
-                    </div>
-                    <figure class="print post-photo" style="--tilt:1.5deg">
-                        <img src="/assets/blog/ring-bologna-rack.webp" alt="A worker moving a rack of ring bologna" width="1200" height="801" fetchpriority="high">
-                    </figure>
-                </div>
+            <header class="bg-parchment torn px-6 pt-8 md:pt-10 pb-14 md:pb-18 text-center">
+                <a href="/blog.html" class="side-link">All posts</a>
+                <h1 class="max-w-4xl mx-auto mt-2 text-headline leading-tight text-navy font-heading text-balance">What Is Ring Bologna?</h1>
+                <p class="mt-3 font-secondary font-bold text-body text-rust"><time datetime="2022-09-01">September 2022</time></p>
             </header>
             <div class="bg-cream">
-                <div class="post-body">
-                    <p>The most famous bologna began in Bologna, Italy—home of mortadella, the lovely sausage studded with pork fat and pale green pistachios, but ring bologna has evolved on its own in the United States.</p>
-                    <h2>The Development of Ring Bologna</h2>
-                    <p>Sausages can be so hyper-local that many are named for the towns they originated in. As the people who made those sausages settled in new lands, they adapted familiar foods and embraced new customs. <a href="https://www.hot-dog.org/sausage-basics/guide-to-bologna">Bologna</a> fits into the USDA definition of cured, cooked sausages which also includes hot dogs, cooked bratwursts, and knockwurst, made from different kinds of chopped or ground meats which have been seasoned, cooked, and smoked.</p>
-                    <p>America’s melting pot of the 1800s brought many sausage traditions together for a product different from what they may have found in the old country. Almost every variant of bologna is an emulsified sausage. While basic sausages are simply ground meat mixed with flavorings and salt, the ingredients in an emulsified sausage are pureed into a paste and carefully mixed so that the fat is suspended in the meat and water, creating a smooth, fine-textured result. One of the sausages to come out of these developments is ring bologna.</p>
-                    <h2>German Sausage and Pennsylvania Dutch Traditions</h2>
-                    <p>Germans are serious about their sausages, so it’s no wonder that at <a href="/index.html">Denver Meat Company</a> from Denver, Pennsylvania, we’ve inherited that passion. A descendent of German ringwurst, ring bologna is packed into casings two inches in diameter and formed into loops, giving the sausage its name. As with most processed meats, ring bologna is fully cooked and edible right out of the package. This makes it ideal for use in cold sandwiches. However, the flavor usually is enhanced by simple cooking methods such as pan frying or broiling. Ring Bologna is an authentic Pennsylvania Dutch specialty named for its distinctive ring-shaped casing. In Pennsylvania Dutch traditions, ring bologna is paired with pea soup or sauerkraut, but ring bologna works just as well on any meat plate, stew, pizza, and more!</p>
-                    <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+                <div class="sides">
+                    <div class="sides-main">
+                        <div class="post-photo">
+                            <img src="/assets/blog/ring-bologna-rack.webp" alt="A worker moving a rack of ring bologna" width="1200" height="801" fetchpriority="high">
+                        </div>
+                        <div class="post-body">
+                            <p>The most famous bologna began in Bologna, Italy—home of mortadella, the lovely sausage studded with pork fat and pale green pistachios, but ring bologna has evolved on its own in the United States.</p>
+                            <h2>The Development of Ring Bologna</h2>
+                            <p>Sausages can be so hyper-local that many are named for the towns they originated in. As the people who made those sausages settled in new lands, they adapted familiar foods and embraced new customs. <a href="https://www.hot-dog.org/sausage-basics/guide-to-bologna">Bologna</a> fits into the USDA definition of cured, cooked sausages which also includes hot dogs, cooked bratwursts, and knockwurst, made from different kinds of chopped or ground meats which have been seasoned, cooked, and smoked.</p>
+                            <p>America’s melting pot of the 1800s brought many sausage traditions together for a product different from what they may have found in the old country. Almost every variant of bologna is an emulsified sausage. While basic sausages are simply ground meat mixed with flavorings and salt, the ingredients in an emulsified sausage are pureed into a paste and carefully mixed so that the fat is suspended in the meat and water, creating a smooth, fine-textured result. One of the sausages to come out of these developments is ring bologna.</p>
+                            <h2>German Sausage and Pennsylvania Dutch Traditions</h2>
+                            <p>Germans are serious about their sausages, so it’s no wonder that at <a href="/index.html">Denver Meat Company</a> from Denver, Pennsylvania, we’ve inherited that passion. A descendent of German ringwurst, ring bologna is packed into casings two inches in diameter and formed into loops, giving the sausage its name. As with most processed meats, ring bologna is fully cooked and edible right out of the package. This makes it ideal for use in cold sandwiches. However, the flavor usually is enhanced by simple cooking methods such as pan frying or broiling. Ring Bologna is an authentic Pennsylvania Dutch specialty named for its distinctive ring-shaped casing. In Pennsylvania Dutch traditions, ring bologna is paired with pea soup or sauerkraut, but ring bologna works just as well on any meat plate, stew, pizza, and more!</p>
+                            <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+                        </div>
+                    </div>
+                    <aside class="side side-more" aria-labelledby="more-posts">
+                        <h2 id="more-posts">More posts</h2>
+                        <a href="/blog/fresh.html" class="mini">
+                            <img src="/assets/photos/finished-rings.webp" alt="" width="1000" height="633" loading="lazy">
+                            <span><strong>Why Does Fresh, Never-Frozen Meat Make a Difference?</strong> <small>November 2026</small></span>
+                        </a>
+                        <a href="/blog/charcuterie-board.html" class="mini">
+                            <img src="/assets/areas/big-board.webp" alt="" width="1000" height="750" loading="lazy">
+                            <span><strong>How Can You Build a Fall Charcuterie Board with Ring Bologna?</strong> <small>October 2026</small></span>
+                        </a>
+                        <a href="/blog/meat-sticks-3.html" class="mini">
+                            <img src="/assets/photos/sticks-jar.webp" alt="" width="900" height="712" loading="lazy">
+                            <span><strong>Back-to-School Snacks Made Easy with Denver Meat Co. Meat Sticks</strong> <small>September 2026</small></span>
+                        </a>
+                        <h2>By year</h2>
+                        <p class="side-links">
+                            <a href="/blog.html#y2026" class="side-link">2026</a>
+                            <a href="/blog.html#y2025" class="side-link">2025</a>
+                            <a href="/blog.html#y2024" class="side-link">2024</a>
+                            <a href="/blog.html#y2023" class="side-link">2023</a>
+                            <a href="/blog.html#y2022" class="side-link">2022</a>
+                        </p>
+                    </aside>
+                    <aside class="side side-about" aria-labelledby="about-us">
+                        <h2 id="about-us">About Hippey’s</h2>
+                        <img src="/assets/photos/smokehouse-racks.webp" alt="" width="1707" height="2560" loading="lazy" class="side-photo">
+                        <p>Franks, meat sticks and ring bologna, smoked with real hickory in Denver, PA since 1969.</p>
+                        <p class="mt-2 side-links">
+                            <a href="/our-story.html" class="side-link">Our story</a>
+                            <a href="/recipes.html" class="side-link">Recipes</a>
+                            <a href="https://www.facebook.com/HippeysMeats" class="side-link">Facebook</a>
+                        </p>
+                    </aside>
                 </div>
             </div>
         </article>

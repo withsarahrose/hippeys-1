@@ -51,26 +51,59 @@
 <body>
     <main-layout>
         <article>
-            <header class="area-top torn">
-                <div class="area-grid">
-                    <div class="flex flex-col items-start gap-4">
-                        <a href="/blog.html" class="inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline decoration-rust underline-offset-4">All posts</a>
-                        <h1 class="text-headline leading-tight text-navy font-heading text-balance">Tips For The Ultimate Charcuterie Board</h1>
-                        <p class="font-secondary font-bold text-body text-rust"><time datetime="2022-11-01">November 2022</time></p>
-                    </div>
-                    <figure class="print post-photo" style="--tilt:1.5deg">
-                        <img src="/assets/photos/bologna-board.webp" alt="Sliced bologna with cheese, olives and crackers" width="500" height="500" fetchpriority="high">
-                    </figure>
-                </div>
+            <header class="bg-parchment torn px-6 pt-8 md:pt-10 pb-14 md:pb-18 text-center">
+                <a href="/blog.html" class="side-link">All posts</a>
+                <h1 class="max-w-4xl mx-auto mt-2 text-headline leading-tight text-navy font-heading text-balance">Tips For The Ultimate Charcuterie Board</h1>
+                <p class="mt-3 font-secondary font-bold text-body text-rust"><time datetime="2022-11-01">November 2022</time></p>
             </header>
             <div class="bg-cream">
-                <div class="post-body">
-                    <p>While ingredient choices are undoubtedly important, there are a few easy techniques that make a charcuterie board an easy and appealing appetizer for guests to share when entertaining at home, especially during the holidays!</p>
-                    <h2>Charcuterie Board Ingredients</h2>
-                    <p>Every good charcuterie board has a handful of essential ingredients: fruit, cheese, spreads and dips, meat, and small bites. Your choice of ingredients should largely depend on the season for an immersive experience. Apples and pears are ideal for late fall and winter, with pomegranate seeds being the ideal winter option.</p><p>Pair these fruits with three to five cheeses varied in flavor, shapes, and textures. Finally, your choice of cured meats should offer an equal variety to the cheeses. <a href="/index.html">Denver Meat Co.</a> offers a wide variety of products from ring bologna, franks in many flavors, and a variety of meat sticks! Pair these choices with meats like prosciutto, pancetta, and even bacon.</p>
-                    <h2>Charcuterie Board Organization</h2>
-                    <p>After choosing your ingredients, a good <a href="https://laurajadeprado.com/blog/2020/11/23/charcuterie-board-101-my-tips-tricks-and-shopping-list/">charcuterie board</a> layout offers order to the madness. Start with your bowls or round shapes. Begin styling by arranging your bowls or round shapes, like soft cheeses or big bowls/dips, on your board. Don’t put them next to each other, though. You’ll want them spread out. Remember to work in odd numbers to achieve a more organic instead of a perfect look to seem more natural! Next, move on to your biggest pieces and arrange them by category. Grab your larger cheese blocks and things of that nature and place them where it feels right. Once your cheeses are placed, move on to a new category, like crackers or fruit. Avoid the same category of items touching for board variety – this means no cheese touching cheese and no crackers touching crackers. This will give your board more color and help all guests get a chance at the ingredients without having to reach too far. Abundance is key. Not only will filling your board with overlap and to maximum capacity look prettier, but it also means you won’t have to restock it as often. Win-win!</p>
-                    <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+                <div class="sides">
+                    <div class="sides-main">
+                        <div class="post-photo">
+                            <img src="/assets/photos/bologna-board.webp" alt="Sliced bologna with cheese, olives and crackers" width="500" height="500" fetchpriority="high">
+                        </div>
+                        <div class="post-body">
+                            <p>While ingredient choices are undoubtedly important, there are a few easy techniques that make a charcuterie board an easy and appealing appetizer for guests to share when entertaining at home, especially during the holidays!</p>
+                            <h2>Charcuterie Board Ingredients</h2>
+                            <p>Every good charcuterie board has a handful of essential ingredients: fruit, cheese, spreads and dips, meat, and small bites. Your choice of ingredients should largely depend on the season for an immersive experience. Apples and pears are ideal for late fall and winter, with pomegranate seeds being the ideal winter option.</p><p>Pair these fruits with three to five cheeses varied in flavor, shapes, and textures. Finally, your choice of cured meats should offer an equal variety to the cheeses. <a href="/index.html">Denver Meat Co.</a> offers a wide variety of products from ring bologna, franks in many flavors, and a variety of meat sticks! Pair these choices with meats like prosciutto, pancetta, and even bacon.</p>
+                            <h2>Charcuterie Board Organization</h2>
+                            <p>After choosing your ingredients, a good <a href="https://laurajadeprado.com/blog/2020/11/23/charcuterie-board-101-my-tips-tricks-and-shopping-list/">charcuterie board</a> layout offers order to the madness. Start with your bowls or round shapes. Begin styling by arranging your bowls or round shapes, like soft cheeses or big bowls/dips, on your board. Don’t put them next to each other, though. You’ll want them spread out. Remember to work in odd numbers to achieve a more organic instead of a perfect look to seem more natural! Next, move on to your biggest pieces and arrange them by category. Grab your larger cheese blocks and things of that nature and place them where it feels right. Once your cheeses are placed, move on to a new category, like crackers or fruit. Avoid the same category of items touching for board variety – this means no cheese touching cheese and no crackers touching crackers. This will give your board more color and help all guests get a chance at the ingredients without having to reach too far. Abundance is key. Not only will filling your board with overlap and to maximum capacity look prettier, but it also means you won’t have to restock it as often. Win-win!</p>
+                            <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
+                        </div>
+                    </div>
+                    <aside class="side side-more" aria-labelledby="more-posts">
+                        <h2 id="more-posts">More posts</h2>
+                        <a href="/blog/fresh.html" class="mini">
+                            <img src="/assets/photos/finished-rings.webp" alt="" width="1000" height="633" loading="lazy">
+                            <span><strong>Why Does Fresh, Never-Frozen Meat Make a Difference?</strong> <small>November 2026</small></span>
+                        </a>
+                        <a href="/blog/charcuterie-board.html" class="mini">
+                            <img src="/assets/areas/big-board.webp" alt="" width="1000" height="750" loading="lazy">
+                            <span><strong>How Can You Build a Fall Charcuterie Board with Ring Bologna?</strong> <small>October 2026</small></span>
+                        </a>
+                        <a href="/blog/meat-sticks-3.html" class="mini">
+                            <img src="/assets/photos/sticks-jar.webp" alt="" width="900" height="712" loading="lazy">
+                            <span><strong>Back-to-School Snacks Made Easy with Denver Meat Co. Meat Sticks</strong> <small>September 2026</small></span>
+                        </a>
+                        <h2>By year</h2>
+                        <p class="side-links">
+                            <a href="/blog.html#y2026" class="side-link">2026</a>
+                            <a href="/blog.html#y2025" class="side-link">2025</a>
+                            <a href="/blog.html#y2024" class="side-link">2024</a>
+                            <a href="/blog.html#y2023" class="side-link">2023</a>
+                            <a href="/blog.html#y2022" class="side-link">2022</a>
+                        </p>
+                    </aside>
+                    <aside class="side side-about" aria-labelledby="about-us">
+                        <h2 id="about-us">About Hippey’s</h2>
+                        <img src="/assets/photos/smokehouse-racks.webp" alt="" width="1707" height="2560" loading="lazy" class="side-photo">
+                        <p>Franks, meat sticks and ring bologna, smoked with real hickory in Denver, PA since 1969.</p>
+                        <p class="mt-2 side-links">
+                            <a href="/our-story.html" class="side-link">Our story</a>
+                            <a href="/recipes.html" class="side-link">Recipes</a>
+                            <a href="https://www.facebook.com/HippeysMeats" class="side-link">Facebook</a>
+                        </p>
+                    </aside>
                 </div>
             </div>
         </article>

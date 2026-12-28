@@ -10,5 +10,40 @@
         "name": "Hippey's fans",
         "product": "Garlic Ring Bologna, on Facebook",
         "review": "Not subtle and that's the point."
+    },
+    {
+        "id": 3,
+        "name": "Karen W.",
+        "product": "All Beef Franks",
+        "review": "My husband and I moved to Delaware and could never find that perfect all beef hotdog, we traveled to East Earl, PA and the store we like had them, this was our first time trying Hippy’s. Let us say they did not disappoint. We’re probably going to have to order online since nobody supplies them in Delaware. The Best Hotdog by far!!!"
+    },
+    {
+        "id": 4,
+        "name": "Matt H.",
+        "product": "Franks",
+        "review": "Undeniable quality thanks to the simple ingredients. No fillers = an undeniable “snap” other mushy dogs can’t match. Great with kraut, added to baked beans, naked, or even added to Ramen noodles… The sky’s the limit with a Hippey Hot Dogs!"
+    },
+    {
+        "id": 5,
+        "name": "Anthony W.",
+        "product": "Sweet Bologna",
+        "review": "The underdog makes the best dog! There’s a ton of places in the area that make local namesake Lebanon Bologna, and if you live here a while, you take it for granted. My wife got some Hippeys/Denver Meats sweet bologna on sale the other day, and it really is a noticeable difference."
+    },
+    {
+        "id": 6,
+        "name": "Michael F.",
+        "review": "They have the Best Beef hotdogs, ring bologna, sweet lebanon bologna and sweet sticks. I have been a fan for over 45 years and hopefully 45 more."
+    },
+    {
+        "id": 7,
+        "name": "Chad H.",
+        "product": "Franks",
+        "review": "Had my first Hippey hot dog. One of the best tasting hot dogs I’ve ever had. Going to try more of there meat products."
+    },
+    {
+        "id": 8,
+        "name": "Trey K.",
+        "product": "Ring Bologna and Franks",
+        "review": "Best Ring Bologna, Best Hotdog, Period. Didn’t even like hot dogs until I tried Hippey’s, and now I can’t get enough."
     }
 ]

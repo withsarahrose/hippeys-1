@@ -1,6 +1,7 @@
 // <latest-posts></latest-posts>: the three newest blog posts, above the footer
 // of every page (placed once, in js/layout.js). data/posts.json is made by
-// tools/blog/build.mjs. Blog pages list their own posts, so it skips them.
+// tools/blog/build.mjs. Blog pages and the front page show posts
+// their own way, so it skips them.
 function card(post) {
     const link = document.createElement("a");
     link.className = "post";
@@ -19,11 +20,11 @@ function card(post) {
 
 customElements.define("latest-posts", class extends HTMLElement {
     async connectedCallback() {
-        if (/^\/blog(\/|\.html$|$)/.test(location.pathname)) return;
+        if (/^\/blog(\/|\.html$|$)/.test(location.pathname) || document.querySelector("blog-phone")) return;
         try {
             const response = await fetch(new URL("../data/posts.json", import.meta.url));
             if (!response.ok) throw new Error(`The list answered ${response.status}.`);
-            const posts = await response.json();
+            const posts = (await response.json()).slice(0, 3);
             this.innerHTML = `
                 <section class="bg-cream py-8 lg:py-10" aria-labelledby="blog-title">
                     <div class="max-w-7xl mx-auto px-6 lg:px-12">

@@ -1,4 +1,4 @@
-// Writes recipes.html and recipes/<slug>.html from recipes.mjs: npm run build:recipes
+// Writes recipes.html, recipes/<slug>.html and data/recipes.json from recipes.mjs: npm run build:recipes
 import { mkdirSync, writeFileSync } from "node:fs";
 import { CATS, MEATS, RECIPES } from "./recipes.mjs";
 import { SITE, esc, page as sharedPage } from "../page.mjs";
@@ -19,6 +19,13 @@ const page = parts => sharedPage({
 });
 
 const tags = r => `data-recipe data-cats="${r.cats.join(" ")}${r.quick ? " quick" : ""}" data-words="${esc([r.name, ...r.need].join(" ").toLowerCase())}"`;
+
+const mini = r => `<a href="/recipes/${r.slug}.html" class="mini">
+    <img src="${r.photo[0]}" alt="" width="${r.photo[2]}" height="${r.photo[3]}" loading="lazy">
+    <span><strong>${esc(r.name)}</strong> <small>${facts(r)}</small></span>
+</a>`;
+const count = key => RECIPES.filter(r => key === "quick" ? r.quick : r.cats.includes(key)).length;
+const kinds = [...CATS, ["quick", "20 minutes or less"]];
 
 const star = (r, i) => `<a href="/recipes/${r.slug}.html" class="star-recipe${i ? "" : " star-wide"} group" ${tags(r)}>
     ${photo(r, "star-photo", !i)}
@@ -58,32 +65,35 @@ writeFileSync(new URL("recipes.html", root), page({
             <img src="/assets/products/franks-original.webp" alt="" width="800" height="582" class="recipes-cut recipes-cut-2">
             <h1 class="font-heading text-display text-navy text-balance">What’s for supper?</h1>
             <p class="text-subhead text-rust font-secondary font-bold text-balance">Easy ways to use Hippey’s, from weeknights to game day</p>
-            <div id="recipe-tools" class="w-full" hidden>
-                <label for="recipe-search" class="sr-only">Search recipes or ingredients</label>
-                <input id="recipe-search" type="search" placeholder="Try onions, cheddar or pierogi" autocomplete="off" enterkeyhint="search" class="recipe-search">
-                <div id="recipe-filters" role="group" aria-label="Kinds of recipe" class="recipe-filters">
-                    <button type="button" data-show="" aria-pressed="true">All</button>
-${CATS.map(([key, name]) => `                    <button type="button" data-show="${key}" aria-pressed="false">${name}</button>`).join("\n")}
-                    <button type="button" data-show="quick" aria-pressed="false">20 minutes or less</button>
-                </div>
-            </div>
             <div class="recipes-dog" data-sign="LET’S EAT" aria-hidden="true"></div>
         </section>
         <div class="bg-cream px-6 lg:px-12 pt-10 md:pt-14 pb-12 md:pb-16">
-            <p id="recipe-count" role="status" class="max-w-296 mx-auto text-body text-center"></p>
-            <section class="max-w-296 mx-auto" data-group>
-                <h2 class="font-heading text-headline text-navy mb-6">Start with these</h2>
-                <div class="star-recipes">
+            <div class="recipe-index">
+                <div id="recipe-tools" hidden>
+                    <label for="recipe-search" class="block font-heading text-subhead text-navy mb-2">Find a recipe</label>
+                    <input id="recipe-search" type="search" placeholder="Try cheddar" autocomplete="off" enterkeyhint="search" class="recipe-search">
+                    <div id="recipe-filters" role="group" aria-label="Kinds of recipe" class="recipe-filters">
+                        <button type="button" data-show="" aria-pressed="true">All <span>${RECIPES.length}</span></button>
+${kinds.map(([key, name]) => `                        <button type="button" data-show="${key}" aria-pressed="false">${name} <span>${count(key)}</span></button>`).join("\n")}
+                    </div>
+                </div>
+                <div>
+                    <p id="recipe-count" role="status" class="text-body"></p>
+                    <section data-group>
+                        <h2 class="font-heading text-headline text-navy mb-6">Start with these</h2>
+                        <div class="star-recipes">
                     ${starred.map((r, i) => indent(star(r, i), 20)).join("\n                    ")}
-                </div>
-            </section>
-            <section class="max-w-296 mx-auto mt-12 md:mt-16" data-group>
-                <h2 class="font-heading text-headline text-navy mb-2">More to make</h2>
-                <p class="text-body mb-6">Tap a recipe to open it.</p>
-                <div class="recipe-cards">
+                        </div>
+                    </section>
+                    <section class="mt-12 md:mt-16" data-group>
+                        <h2 class="font-heading text-headline text-navy mb-2">More to make</h2>
+                        <p class="text-body mb-6">Tap a recipe to open it.</p>
+                        <div class="recipe-cards">
                     ${others.map(r => indent(card(r), 20)).join("\n                    ")}
+                        </div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </div>
         <section class="bg-parchment flex flex-col items-center text-center gap-5 px-6 py-12 md:py-16">
             <h2 class="font-heading text-headline text-navy text-balance">Made something good with Hippey’s?</h2>
@@ -104,53 +114,45 @@ for (const r of starred) {
         path: `recipes/${r.slug}`, title: r.name, about: `${r.intro} Ingredients and steps for ${r.name.replace(/^The /, "our ")}.`, image: r.photo[0],
         data: `\n    <script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n    </script>`,
         body: `        <article>
-            <header class="area-top torn">
-                <div class="area-grid">
-                    <div class="flex flex-col items-start gap-4">
-                        <a href="/recipes.html" class="recipe-screen inline-flex items-center min-h-11 font-secondary font-bold text-body text-navy underline decoration-rust underline-offset-4">All recipes</a>
-                        <h1 class="text-title text-navy font-heading text-balance">${esc(r.name)}</h1>
-                        <p class="text-body">${esc(r.intro)}</p>
-                        <p class="recipe-facts">${facts(r)}</p>
-                        <button type="button" id="recipe-print" class="btn btn-secondary mt-2" hidden><span>Print this recipe</span></button>
-                    </div>
-                    <figure class="print" style="--tilt:1.5deg">
-                        ${photo(r, "aspect-[4/3]", true)}
-                    </figure>
-                </div>
+            <header class="bg-parchment torn px-6 pt-8 md:pt-10 pb-14 md:pb-18 text-center">
+                <a href="/recipes.html" class="recipe-screen side-link">All recipes</a>
+                <h1 class="max-w-4xl mx-auto mt-2 text-title text-navy font-heading text-balance">${esc(r.name)}</h1>
+                <p class="mt-3 text-body text-balance">${esc(r.intro)}</p>
+                <p class="mt-1 recipe-facts">${facts(r)}</p>
             </header>
-            <div class="bg-cream px-6 lg:px-12 py-12 md:py-16">
-                <div class="recipe-body">
-                    <section>
-                        <h2 class="font-heading text-headline text-navy mb-4">What you need</h2>
+            <div class="bg-cream">
+                <div class="sides">
+                    <div class="sides-main recipe-body">
+                        <div class="post-photo">
+                            ${photo(r, "", true)}
+                        </div>
+                        <button type="button" id="recipe-print" class="btn btn-secondary mt-6" hidden><span>Print this recipe</span></button>
+                        <h2>What you need</h2>
                         ${indent(list(r.need, "ul", "recipe-need"), 24)}
-                    </section>
-                    <section>
-                        <h2 class="font-heading text-headline text-navy mb-4">How to make it</h2>
+                        <h2>How to make it</h2>
                         ${indent(list(r.steps, "ol", "recipe-steps"), 24)}
-                    </section>
-                </div>
-            </div>
-        </article>
-        <section class="recipe-screen bg-parchment px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 items-center gap-8 lg:gap-16">
-                <img src="/assets/products/${pack}.webp" alt="Hippey’s ${meat}" width="${w}" height="${h}" loading="lazy" class="mx-auto h-48 md:h-64 w-auto max-w-full object-contain">
-                <div class="flex flex-col items-start gap-4">
-                    <h2 class="font-heading text-headline text-navy text-balance">Pick up the Hippey’s first</h2>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
-                        <a href="${link}" class="btn btn-secondary"><span>See the ${meat.toLowerCase()}</span></a>
                     </div>
+                    <aside class="side side-more" aria-labelledby="more-recipes">
+                        <h2 id="more-recipes">More recipes</h2>
+                        ${starred.filter(o => o !== r).map(o => indent(mini(o), 24)).join("\n                        ")}
+                        <h2>By kind</h2>
+                        <ul>
+                            ${kinds.map(([key, name]) => `<li><a href="/recipes.html?show=${key}" class="side-link">${name}</a></li>`).join("\n                            ")}
+                        </ul>
+                    </aside>
+                    <aside class="side side-about" aria-labelledby="pick-up">
+                        <h2 id="pick-up">Pick up the Hippey’s first</h2>
+                        <img src="/assets/products/${pack}.webp" alt="Hippey’s ${meat}" width="${w}" height="${h}" loading="lazy" class="max-h-48 w-auto max-w-full object-contain">
+                        <a href="/where-to-buy.html" class="btn btn-accent mt-4"><span>Where to buy</span></a>
+                        <p class="mt-2"><a href="${link}" class="side-link">See the ${meat.toLowerCase()}</a></p>
+                    </aside>
                 </div>
             </div>
-        </section>
-        <section class="recipe-screen bg-cream px-6 lg:px-12 py-12 md:py-16">
-            <div class="max-w-296 mx-auto">
-                <h2 class="font-heading text-headline text-navy mb-6">Make one of these next</h2>
-                <div class="star-recipes">
-                    ${starred.filter(o => o !== r).map(o => indent(star(o, 1), 20)).join("\n                    ")}
-                </div>
-            </div>
-        </section>`,
+        </article>`,
     }));
 }
+
+// For the phone on the front page (js/blog-phone.js)
+writeFileSync(new URL("data/recipes.json", root), JSON.stringify(starred.map(r =>
+    ({ slug: r.slug, name: r.name, facts: facts(r).replace(/&middot;/g, "·"), photo: r.photo[0] })), null, 4) + "\n");
 console.log(`${RECIPES.length} recipes, ${starred.length} with their own page`);

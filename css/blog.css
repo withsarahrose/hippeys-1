@@ -8,7 +8,7 @@
     .post:hover .post-title { @apply underline; }
 
     .post-photo img { @apply w-full aspect-[3/2] object-cover; }
-    .post-body { @apply max-w-3xl mx-auto px-6 py-10 md:py-14 text-body wrap-break-word; }
+    .post-body { @apply max-w-3xl mx-auto pt-8 text-body wrap-break-word; }
     .post-body h2 { @apply font-heading text-subhead text-navy text-balance mt-10 mb-3; }
     .post-body h3 { @apply font-secondary font-bold text-body text-navy mt-6 mb-2; }
     .post-body > h2:first-child { @apply mt-0; }
