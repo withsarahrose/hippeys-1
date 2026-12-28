@@ -14,6 +14,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Search engines: page list, crawl rules, business details | `sitemap.xml` (add new pages here; blog posts are added for you), `robots.txt`, `index.html` |
 | Service area pages: map, town shapes, photos | `service-area/`, `js/areas.js`, `css/areas.css`, `assets/areas/` |
 | Recipes: every recipe is in one list, then `npm run build:recipes` | `tools/recipes/recipes.mjs`, `js/recipes.js`, `css/recipes.css` |
+| Keeping the draft out of Google (denvermeats.com is never hidden) | `_headers` |
 | Contact page details and form | `contact.html`, `css/contact.css` |
 | Everything else about the look | `style.css` |
 | Products, stores, reviews | `data/` |

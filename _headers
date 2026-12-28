@@ -7,6 +7,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(self)
 
+# The draft only: keep it out of Google and other search engines. These rules match
+# the draft's addresses, so denvermeats.com is never hidden.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
+https://withsarahrose.com/*
+  X-Robots-Tag: noindex
+https://:name.withsarahrose.com/*
+  X-Robots-Tag: noindex
+
 # Cloudflare: keep fonts and photos in the visitor's browser between pages
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
