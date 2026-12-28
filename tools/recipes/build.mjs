@@ -98,7 +98,6 @@ ${kinds.map(([key, name]) => `                        <button type="button" data
         <section class="bg-parchment flex flex-col items-center text-center gap-5 px-6 py-12 md:py-16">
             <h2 class="font-heading text-headline text-navy text-balance">Made something good with Hippey’s?</h2>
             <p class="text-body">Tag us with <strong class="font-secondary text-rust">#ILoveHippeys</strong></p>
-            <a href="/where-to-buy.html" class="btn btn-accent"><span>Where to buy</span></a>
         </section>`,
 }));
 
@@ -143,8 +142,8 @@ for (const r of starred) {
                     <aside class="side side-about" aria-labelledby="pick-up">
                         <h2 id="pick-up">Pick up the Hippey’s first</h2>
                         <img src="/assets/products/${pack}.webp" alt="Hippey’s ${meat}" width="${w}" height="${h}" loading="lazy" class="max-h-48 w-auto max-w-full object-contain">
-                        <a href="/where-to-buy.html" class="btn btn-accent mt-4"><span>Where to buy</span></a>
-                        <p class="mt-2"><a href="${link}" class="side-link">See the ${meat.toLowerCase()}</a></p>
+                        <a href="https://pageneralstore.com/collections/hippeys-meats" class="btn btn-nav mt-4"><span>Shop online</span></a>
+                        <p class="mt-2 side-links"><a href="/where-to-buy.html" class="side-link">Find a store</a> <a href="${link}" class="side-link">See the ${meat.toLowerCase()}</a></p>
                     </aside>
                 </div>
             </div>

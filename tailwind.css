@@ -1328,6 +1328,9 @@
     .max-md\:grid {
       display: grid;
     }
+    .max-md\:hidden {
+      display: none;
+    }
     .max-md\:grid-cols-\[5rem_minmax\(0\,1fr\)\] {
       grid-template-columns: 5rem minmax(0,1fr);
     }
@@ -1362,9 +1365,6 @@
     .xs\:w-28 {
       width: calc(var(--spacing) * 28);
     }
-    .xs\:w-auto {
-      width: auto;
-    }
     .xs\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1376,9 +1376,6 @@
     }
     .xs\:gap-4 {
       gap: calc(var(--spacing) * 4);
-    }
-    .xs\:gap-6 {
-      gap: calc(var(--spacing) * 6);
     }
     .xs\:px-5 {
       padding-inline: calc(var(--spacing) * 5);
@@ -1701,14 +1698,6 @@
     }
     .md\:\[--ease\:45\%\] {
       --ease: 45%;
-    }
-    @media (width < 80rem) {
-      .md\:max-xl\:flex-col {
-        flex-direction: column;
-      }
-      .md\:max-xl\:gap-4 {
-        gap: calc(var(--spacing) * 4);
-      }
     }
     @media (width < 64rem) {
       .md\:max-lg\:h-auto {
@@ -2454,6 +2443,97 @@
     width: 100%;
     max-width: var(--container-sm);
     object-fit: cover;
+  }
+  .two-ways {
+    margin-top: calc(var(--spacing) * 3);
+    display: grid;
+    width: 100%;
+    max-width: var(--container-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--spacing) * 5);
+    row-gap: calc(var(--spacing) * 4);
+    @media (width < 22rem) {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+  }
+  .two-ways > p, .two-ways .btn {
+    width: 100%;
+  }
+  .two-ways .tied {
+    display: flex;
+  }
+  .two-ways small {
+    margin-top: calc(var(--spacing) * 3);
+    display: block;
+    font-size: var(--text-small);
+    line-height: var(--tw-leading, var(--text-small--line-height));
+    text-wrap: balance;
+  }
+  .ways {
+    display: grid;
+    :where(& > :not(:last-child)) {
+      --tw-divide-y-reverse: 0;
+      border-bottom-style: var(--tw-border-style);
+      border-top-style: var(--tw-border-style);
+      border-top-width: calc(1px * var(--tw-divide-y-reverse));
+      border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+    }
+    :where(& > :not(:last-child)) {
+      border-color: color-mix(in srgb, #0F2240 20%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
+      }
+    }
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+    border-color: color-mix(in srgb, #0F2240 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-navy) 20%, transparent);
+    }
+    background-color: var(--color-cream);
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 48rem) {
+      :where(& > :not(:last-child)) {
+        --tw-divide-x-reverse: 0;
+        border-inline-style: var(--tw-border-style);
+        border-inline-start-width: calc(1px * var(--tw-divide-x-reverse));
+        border-inline-end-width: calc(1px * calc(1 - var(--tw-divide-x-reverse)));
+      }
+    }
+    @media (width >= 48rem) {
+      :where(& > :not(:last-child)) {
+        --tw-divide-y-reverse: 0;
+        border-bottom-style: var(--tw-border-style);
+        border-top-style: var(--tw-border-style);
+        border-top-width: calc(0px * var(--tw-divide-y-reverse));
+        border-bottom-width: calc(0px * calc(1 - var(--tw-divide-y-reverse)));
+      }
+    }
+  }
+  .ways > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding-inline: calc(var(--spacing) * 6);
+    padding-block: calc(var(--spacing) * 8);
+    text-align: center;
+    @media (width >= 48rem) {
+      padding-block: calc(var(--spacing) * 10);
+    }
+  }
+  .ways h2 {
+    margin-bottom: calc(var(--spacing) * 2);
+    max-width: var(--container-md);
+    font-family: var(--font-heading);
+    font-size: var(--text-subhead);
+    line-height: var(--tw-leading, var(--text-subhead--line-height));
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+    color: var(--color-navy);
   }
   .recipe-index {
     margin-inline: auto;
@@ -3700,7 +3780,7 @@
   }
 }
 @media print {
-  body:has(.recipe-body) :is(header#navbar, footer, dialog, .recipe-screen, #recipe-print, .hd-stage, .hd-curtain, .menu-tab) {
+  body:has(.recipe-body) :is(header#navbar, footer, dialog, latest-posts, .ways, .recipe-screen, #recipe-print, .hd-stage, .hd-curtain, .menu-tab) {
     display: none !important;
   }
   body:has(.recipe-body) .torn {
