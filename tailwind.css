@@ -2456,6 +2456,9 @@
       grid-template-columns: repeat(1, minmax(0, 1fr));
     }
   }
+  .quiet .bar-way {
+    display: none;
+  }
   .two-ways > p, .two-ways .btn {
     width: 100%;
   }

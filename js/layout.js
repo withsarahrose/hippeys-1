@@ -54,9 +54,11 @@ class MainLayout extends HTMLElement {
         // These pages have their own factory sale form, so the footer skips it
         const hasOwnForm = /^(index|factory-sale)?(\.html)?$/.test(location.pathname.split("/").pop());
 
+        const isHome = pageContent.includes('id="hero"');
+
         this.innerHTML = `
             <a href="#main" class="skip-link">Skip to content</a>
-            <header id="navbar" class="sticky top-0 z-50 bg-parchment border-b border-navy/20">
+            <header id="navbar" class="${isHome ? "quiet " : ""}sticky top-0 z-50 bg-parchment border-b border-navy/20">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-(--header-height) py-2
                             flex flex-wrap items-center justify-between gap-x-3 xl:gap-x-8">
                     <!-- Logo -->
@@ -78,10 +80,10 @@ class MainLayout extends HTMLElement {
                     </nav>
                     <!-- Main actions, then the menu button. Phones have Contact in the menu -->
                     <div class="flex items-center gap-2 xs:gap-4 font-secondary text-navy">
-                        <a href="/contact.html" class="btn btn-accent max-md:hidden min-h-11 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body whitespace-nowrap">
+                        <a href="/contact.html" class="bar-way btn btn-accent max-md:hidden min-h-11 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body whitespace-nowrap">
                             <span>Contact Us</span>
                         </a>
-                        <a href="${SHOP}" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
+                        <a href="${SHOP}" class="bar-way btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
                             <span>Shop Online</span>
                         </a>
                         <button type="button" id="menu-open"
@@ -249,6 +251,16 @@ ${hasOwnForm ? "" : `
         });
 
         // showModal() handles Escape, the focus trap and focus return
+        // Home has its own big buttons: the two in the top bar show only while those are off screen
+        if (isHome) {
+            const bar = this.querySelector("#navbar"), seen = new Set();
+            const watch = new IntersectionObserver(entries => {
+                entries.forEach(({ target, isIntersecting }) => seen[isIntersecting ? "add" : "delete"](target));
+                bar.classList.toggle("quiet", seen.size > 0);
+            }, { rootMargin: `-${bar.offsetHeight}px 0px 0px` });
+            this.querySelectorAll(".two-ways, .ways").forEach(ways => watch.observe(ways));
+        }
+
         const menu = this.querySelector("#menu");
 
         this.querySelectorAll("#menu-open, #menu-tab").forEach(button => {
