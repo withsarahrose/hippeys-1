@@ -6,6 +6,9 @@ const how = document.getElementById("contact-how");
 const note = document.getElementById("contact-note");
 const button = form.querySelector("[type=submit]");
 
+// Buttons for stores and restaurants open the form with "Wholesale" chosen
+if (new URLSearchParams(location.search).get("reason") === "wholesale") form.elements.reason.value = "Wholesale";
+
 const connected = fetch("/api/signup")
     .then(response => response.ok ? response.json() : {})
     .then(({ open }) => { if (open) how.hidden = true; return Boolean(open); })

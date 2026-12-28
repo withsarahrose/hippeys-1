@@ -31,6 +31,23 @@ const menuUnder = pages => {
 const menuList = () => MENU.map(([href, name, under]) =>
     `<li>${menuLink([href, name], "menu-link")}${under ? menuUnder(under) : ""}</li>`).join("");
 
+// Where shoppers order. Every "Shop online" button in this file uses it
+const SHOP = "https://pageneralstore.com/collections/hippeys-meats";
+// Under every page: one way for businesses, one for shoppers. Contact, For Retailers (it ends with the same) and the legal pages skip it
+const waysOut = () => /\/(contact|wholesale|privacy-policy|cookie-policy|terms[^/]*)(\.html)?$/.test(location.pathname) ? "" : `
+            <section class="ways" aria-label="Contact us or shop">
+                <div>
+                    <h2>Want Hippey’s in your store or restaurant?</h2>
+                    <a href="/contact.html?reason=wholesale" class="btn btn-accent"><span>Contact us</span></a>
+                    <a href="/wholesale.html" class="side-link">How it works for retailers</a>
+                </div>
+                <div>
+                    <h2>Want Hippey’s at your house?</h2>
+                    <a href="${SHOP}" class="btn btn-nav"><span>Shop at PA General Store</span></a>
+                    <a href="/where-to-buy.html" class="side-link">Or find a store near you</a>
+                </div>
+            </section>`;
+
 class MainLayout extends HTMLElement {
     connectedCallback() {
         const pageContent = this.innerHTML;
@@ -55,16 +72,17 @@ class MainLayout extends HTMLElement {
                                 font-secondary text-body text-navy">
                         <a href="/products.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Meats</a>
                         <a href="/recipes.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Recipes</a>
-                        <a href="/how-we-make-it.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">How We Make It</a>
+                        <a href="/how-we-make-it.html" class="nav-link inline-flex lg:max-xl:hidden items-center min-h-11 whitespace-nowrap">How We Make It</a>
                         <a href="/our-story.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Our Story</a>
-                        <a href="/reviews.html" class="nav-link inline-flex lg:max-xl:hidden items-center min-h-11 whitespace-nowrap">Reviews</a>
-                        <a href="/wholesale.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">For Retailers</a>
-                        <a href="/contact.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Contact</a>
+                        <a href="/where-to-buy.html" class="nav-link inline-flex items-center min-h-11 whitespace-nowrap">Where to Buy</a>
                     </nav>
-                    <!-- Main action, then the menu button on phones and tablets -->
+                    <!-- Main actions, then the menu button. Phones have Contact in the menu -->
                     <div class="flex items-center gap-2 xs:gap-4 font-secondary text-navy">
-                        <a href="/where-to-buy.html" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
-                            <span>Where to Buy</span>
+                        <a href="/contact.html" class="btn btn-accent max-md:hidden min-h-11 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body whitespace-nowrap">
+                            <span>Contact Us</span>
+                        </a>
+                        <a href="${SHOP}" class="btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
+                            <span>Shop Online</span>
                         </a>
                         <button type="button" id="menu-open"
                             aria-haspopup="dialog" aria-controls="menu"
@@ -101,7 +119,9 @@ class MainLayout extends HTMLElement {
                         </div>
                         <nav aria-label="All pages" class="px-6 pb-6">
                             <ul class="menu-list">${menuList()}</ul>
-                            <a href="tel:+17173366577" class="btn btn-accent w-full mt-6"><span>Call 717-336-6577</span></a>
+                            <a href="/contact.html" class="btn btn-accent w-full mt-6"><span>Contact us</span></a>
+                            <a href="${SHOP}" class="btn btn-nav w-full mt-4"><span>Shop online</span></a>
+                            <a href="tel:+17173366577" class="side-link mt-3">Call 717-336-6577</a>
                         </nav>
                         <div class="menu-scene" aria-hidden="true">
                             ${window.drawHotDog?.("dance", 0) ?? ""}
@@ -112,7 +132,7 @@ class MainLayout extends HTMLElement {
             </header>
             <button type="button" id="menu-tab" class="menu-tab" aria-haspopup="dialog" aria-controls="menu">All pages</button>
             <main id="main" tabindex="-1" class="flex-1 outline-none">
-            ${pageContent}
+            ${pageContent}${waysOut()}
             </main>
             <!-- The three newest blog posts: js/blog.js -->
             <latest-posts></latest-posts>

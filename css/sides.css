@@ -28,6 +28,15 @@
 
     .side-photo { @apply w-full max-w-sm aspect-[3/2] object-cover mb-4; }
 
+    /* The two main actions. Rust is always "Contact us", for businesses. Navy is always "Shop online", for home */
+    .two-ways { @apply grid grid-cols-2 max-[22rem]:grid-cols-1 gap-x-5 gap-y-4 w-full max-w-md mt-3; }
+    .two-ways > p, .two-ways .btn { @apply w-full; }
+    .two-ways .tied { @apply flex; }
+    .two-ways small { @apply block mt-3 text-small text-balance; }
+    .ways { @apply grid md:grid-cols-2 bg-cream border-t border-navy/20 divide-y md:divide-y-0 md:divide-x divide-navy/20; }
+    .ways > div { @apply flex flex-col items-center gap-3 px-6 py-8 md:py-10 text-center; }
+    .ways h2 { @apply font-heading text-subhead text-navy text-balance max-w-md mb-2 leading-tight; }
+
     /* The recipe list: search and kinds on the left */
     .recipe-index { @apply max-w-296 mx-auto grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12; }
 }

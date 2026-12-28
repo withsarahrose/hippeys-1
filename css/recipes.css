@@ -50,7 +50,7 @@
 }
 
 @media print {
-    body:has(.recipe-body) :is(header#navbar, footer, dialog, .recipe-screen, #recipe-print, .hd-stage, .hd-curtain, .menu-tab) { display: none !important; }
+    body:has(.recipe-body) :is(header#navbar, footer, dialog, latest-posts, .ways, .recipe-screen, #recipe-print, .hd-stage, .hd-curtain, .menu-tab) { display: none !important; }
     body:has(.recipe-body) .torn { background: none; padding-block: 0 1rem; }
     body:has(.recipe-body) .post-photo { max-width: 16rem; }
 }
