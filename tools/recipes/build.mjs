@@ -1,10 +1,9 @@
 // Writes recipes.html and recipes/<slug>.html from recipes.mjs: npm run build:recipes
 import { mkdirSync, writeFileSync } from "node:fs";
 import { CATS, MEATS, RECIPES } from "./recipes.mjs";
+import { SITE, esc, page as sharedPage } from "../page.mjs";
 
-const SITE = "https://denvermeats.com";
 const root = new URL("../../", import.meta.url);
-const esc = text => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const starred = RECIPES.filter(r => r.photo);
 const others = RECIPES.filter(r => !r.photo);
 const list = (items, tag, css) => `<${tag} class="${css}">\n${items.map(i => `    <li>${esc(i)}</li>`).join("\n")}\n</${tag}>`;
@@ -14,41 +13,10 @@ const indent = (text, n) => text.replace(/\n/g, "\n" + " ".repeat(n));
 const photo = (r, css, eager) =>
     `<img src="${r.photo[0]}" alt="${esc(r.photo[1])}" width="${r.photo[2]}" height="${r.photo[3]}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="${css}">`;
 
-const page = ({ path, title, about, image, script = "", data = "", body }) => `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Made by tools/recipes/build.mjs. Change tools/recipes/recipes.mjs, then npm run build:recipes -->
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/alfa-slab-one.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rokkitt.woff2" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unna.woff2" crossorigin>
-    <link rel="stylesheet" href="/tailwind.css">
-    <link rel="preload" as="image" href="/assets/photos/mascot.webp">
-    <script src="/js/dogs.js" defer blocking="render"></script>
-    <script src="/js/layout.js" defer blocking="render"></script>
-    <script src="/js/motion.js" type="module"></script>
-    <script src="/js/recipes.js" type="module"></script>
-    <title>${esc(title)} | Hippey’s</title>
-    <meta name="description" content="${esc(about)}">
-    <meta property="og:type" content="${data ? "article" : "website"}">
-    <meta property="og:site_name" content="Hippey’s">
-    <meta property="og:title" content="${esc(title)} | Hippey’s">
-    <meta property="og:description" content="${esc(about)}">
-    <meta property="og:url" content="${SITE}/${path}">
-    <meta property="og:image" content="${SITE}${image}">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="${SITE}/${path}">
-    <link rel="icon" type="image/png" href="/assets/icon.png">
-    <link rel="apple-touch-icon" href="/assets/icon.png">${data}
-</head>
-<body>
-    <main-layout>
-${body}
-    </main-layout>
-</body>
-</html>
-`;
+const page = parts => sharedPage({
+    made: "Made by tools/recipes/build.mjs. Change tools/recipes/recipes.mjs, then npm run build:recipes",
+    scripts: ["recipes"], ...parts,
+});
 
 const tags = r => `data-recipe data-cats="${r.cats.join(" ")}${r.quick ? " quick" : ""}" data-words="${esc([r.name, ...r.need].join(" ").toLowerCase())}"`;
 

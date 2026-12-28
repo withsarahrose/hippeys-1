@@ -8,6 +8,7 @@ const MENU = [
         ["/meat-sticks", "Meat Sticks", ["sticks-smoked-thumb", 113, 176]],
     ]],
     ["/recipes", "Recipes"],
+    ["/blog", "Blog"],
     ["/where-to-buy", "Where to Buy", [["/factory-sale", "Factory Sale"]]],
     ["/how-we-make-it", "How We Make It"],
     ["/our-story", "Our Story", [["/reviews", "Reviews"]]],
@@ -113,7 +114,7 @@ class MainLayout extends HTMLElement {
             <main id="main" tabindex="-1" class="flex-1 outline-none">
             ${pageContent}
             </main>
-            <!-- Reserved for the WordPress blog: js/blog.js -->
+            <!-- The three newest blog posts: js/blog.js -->
             <latest-posts></latest-posts>
             ${window.hotDogStage?.() ?? ""}
             <footer class="bg-navy text-parchment font-body">
@@ -144,10 +145,10 @@ class MainLayout extends HTMLElement {
                         <!-- Explore -->
                         <nav aria-label="Footer">
                             <h2 class="font-secondary font-bold text-rust-light text-body uppercase tracking-wider mb-2">Explore</h2>
-                            <!-- TODO: add a Blog link once that page exists -->
                             <ul class="text-body">
                                 <li><a href="/where-to-buy.html" class="footer-link">Where to Buy</a></li>
                                 <li><a href="/recipes.html" class="footer-link">Recipes</a></li>
+                                <li><a href="/blog.html" class="footer-link">Blog</a></li>
                                 <li><a href="/factory-sale.html" class="footer-link">Factory Sale</a></li>
                                 <li><a href="/faqs.html" class="footer-link">FAQs</a></li>
                                 <li><a href="/service-area.html" class="footer-link">Areas We Serve</a></li>

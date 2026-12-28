@@ -1,9 +1,27 @@
-/* The newest blog posts, above the footer. Built by js/blog.js */
+/* Blog: cards (js/blog.js, blog.html) and posts in blog/ (made by tools/blog/build.mjs) */
 @layer components {
     .posts { @apply grid md:grid-cols-3 *:min-w-0 gap-4 md:gap-6; }
     .post { @apply grid grid-cols-[min(6.5rem,32%)_minmax(0,1fr)] md:flex md:flex-col bg-white border border-charcoal/20 hover:border-rust transition-colors duration-150; }
     .post img { @apply size-full object-cover md:h-auto md:aspect-3/2; }
     .post-text { @apply col-start-2 flex flex-col gap-1 p-4 min-w-0 wrap-break-word; }
-    .post-title { @apply block text-body leading-snug font-secondary text-navy underline-offset-4 decoration-rust; }
+    .post-title { @apply block text-body leading-snug font-secondary font-bold text-navy underline-offset-4 decoration-rust; }
     .post:hover .post-title { @apply underline; }
+
+    .post-photo img { @apply w-full aspect-[3/2] object-cover; }
+    .post-body { @apply max-w-3xl mx-auto px-6 py-10 md:py-14 text-body wrap-break-word; }
+    .post-body h2 { @apply font-heading text-subhead text-navy text-balance mt-10 mb-3; }
+    .post-body h3 { @apply font-secondary font-bold text-body text-navy mt-6 mb-2; }
+    .post-body > h2:first-child { @apply mt-0; }
+    .post-body :is(p, ul, ol) + :is(p, ul, ol) { @apply mt-3; }
+    .post-body ul { @apply list-disc ps-6 marker:text-rust; }
+    .post-body ol { @apply list-decimal ps-6 marker:text-rust; }
+    .post-body li + li { @apply mt-1; }
+    .post-body a:not(.btn) { @apply text-navy underline underline-offset-4 decoration-rust hover:decoration-2; }
+    .post-body .btn { @apply mt-10; }
+    .post-body details { @apply mt-3; }
+    .post-body summary { @apply inline-flex items-center min-h-11 font-secondary font-bold text-navy underline underline-offset-4 decoration-rust cursor-pointer hover:decoration-2; }
+    .post-body img { @apply mt-4 h-auto max-w-full; }
+    .flyer img { @apply w-full max-w-sm; }
+    .post-years { @apply flex flex-wrap justify-center gap-2; }
+    .post-years a { @apply inline-flex items-center min-h-11 px-4 bg-white border border-navy font-secondary text-body text-navy hover:bg-navy hover:text-cream transition-colors; }
 }

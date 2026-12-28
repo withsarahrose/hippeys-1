@@ -2,13 +2,14 @@
 // To turn this off, see comments/README.md.
 // Everything here sits in its own shadow root, so it cannot change the site.
 const API = "/api/comments";
-const page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+// A blog post is "blog-" and the end of its address, so it cannot be mixed up with another page
+const page = (/^\/blog\/./.test(location.pathname) ? "blog-" : "") + (location.pathname.split("/").pop().replace(/\.html$/, "") || "index");
 const PAGES = {
     "index": "Home", "products": "Our Meats", "ring-bologna": "Ring Bologna", "franks": "Franks",
     "meat-sticks": "Meat Sticks", "how-we-make-it": "How We Make It", "our-story": "Our Story",
     "reviews": "Reviews", "wholesale": "For Retailers", "where-to-buy": "Where to Buy", "factory-sale": "Factory Sale",
     "recipes": "Recipes", "slow-cooker-party-franks": "Slow Cooker Cranberry BBQ Franks", "hot-dog-kabobs": "Hot Dog Kabobs",
-    "game-day-board": "The Game Day Board", "faqs": "FAQs", "contact": "Contact", "service-area": "Areas We Serve",
+    "game-day-board": "The Game Day Board", "blog": "Blog", "faqs": "FAQs", "contact": "Contact", "service-area": "Areas We Serve",
     "denver": "Denver", "ronks": "Ronks", "lancaster-county": "Lancaster County", "ephrata": "Ephrata",
     "cocalico": "Cocalico", "stevens": "Stevens",
     "privacy-policy": "Privacy Policy", "cookie-policy": "Cookie Policy", "terms-of-use": "Terms of Use",
@@ -18,7 +19,9 @@ const FOLDERS = {
     "recipes": ["slow-cooker-party-franks", "hot-dog-kabobs", "game-day-board"],
     "service-area": ["denver", "ronks", "lancaster-county", "ephrata", "cocalico", "stevens"],
 };
+const nameOf = key => PAGES[key] ?? key.replace(/^blog-/, "Blog: ").replace(/-/g, " ");
 const addressOf = key => {
+    if (key.startsWith("blog-")) return `/blog/${key.slice(5)}`;
     const folder = Object.keys(FOLDERS).find(name => FOLDERS[name].includes(key));
     return `/${folder ? `${folder}/` : ""}${key === "index" ? "" : key}`;
 };
@@ -314,7 +317,7 @@ function openPanel() {
             openPanel();
         } }), "Show comments marked as done"),
         ...list(`On this page (${here().length})`, here()),
-        ...[...new Set([...Object.keys(PAGES), ...others.map(comment => comment.page)])].flatMap(key => list(PAGES[key] ?? key, others.filter(comment => comment.page === key)))));
+        ...[...new Set([...Object.keys(PAGES), ...others.map(comment => comment.page)])].flatMap(key => list(nameOf(key), others.filter(comment => comment.page === key)))));
 }
 
 function goTo(comment) {

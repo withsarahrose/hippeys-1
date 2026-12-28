@@ -87,7 +87,7 @@ export default {
 
         if (request.method === "POST" && !id) {
             const body = await readBody(request);
-            const page = body && /^[a-z0-9-]{1,40}$/.test(body.page) ? body.page : null;
+            const page = body && /^[a-z0-9-]{1,120}$/.test(body.page) ? body.page : null;
             const name = words(body?.name, 40);
             const text = words(body?.text, 1000);
             if (!page || !name || !text) return reply({ error: "Missing name or comment" }, 400);
