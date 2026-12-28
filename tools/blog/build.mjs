@@ -1,4 +1,4 @@
-// Writes blog.html, blog/<slug>.html and data/posts.json from posts.mjs: npm run build:blog
+// Writes blog.html, blog/<slug>.html and data/posts.json, and the blog lines of sitemap.xml, from posts.mjs: npm run build:blog
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { POSTS } from "./posts.mjs";
 import { SITE, esc, page as sharedPage } from "../page.mjs";
@@ -21,6 +21,7 @@ const card = (post, level) => `<a href="/blog/${post.slug}.html" class="post">
     </span>
 </a>`;
 
+const years = [...new Set(POSTS.map(post => post.date.slice(0, 4)))];
 writeFileSync(new URL("blog.html", root), page({
     path: "blog", title: "Blog", image: POSTS[0].photo[0],
     about: "Grilling tips, snack boards and party ideas with Hippey’s franks, ring bologna and meat sticks, from Denver Meat Co. in Denver, PA.",
@@ -28,11 +29,17 @@ writeFileSync(new URL("blog.html", root), page({
             <h1 class="font-heading text-display text-navy text-balance">From the blog</h1>
             <p class="mt-3 text-subhead text-rust font-secondary font-bold text-balance">Grilling tips, snack boards and party ideas</p>
         </section>
-        <section class="bg-cream px-6 lg:px-12 py-10 md:py-14" aria-label="Posts">
-            <div class="posts max-w-296 mx-auto">
-                ${POSTS.map(post => indent(card(post, 2), 16)).join("\n                ")}
-            </div>
-        </section>`,
+        <div class="bg-cream px-6 lg:px-12 pt-8 pb-12 md:pb-16">
+            <nav class="post-years" aria-label="Years">
+                ${years.map(year => `<a href="#y${year}">${year}</a>`).join("\n                ")}
+            </nav>
+${years.map(year => `            <section id="y${year}" class="max-w-296 mx-auto pt-8 md:pt-10 scroll-mt-(--header-height)">
+                <h2 class="font-heading text-headline text-navy mb-5">${year}</h2>
+                <div class="posts">
+                    ${POSTS.filter(post => post.date.startsWith(year)).map(post => indent(card(post, 3), 20)).join("\n                    ")}
+                </div>
+            </section>`).join("\n")}
+        </div>`,
 }));
 
 mkdirSync(new URL("blog/", root), { recursive: true });
@@ -82,4 +89,8 @@ POSTS.forEach((post, i) => {
 // The three newest, for js/blog.js
 writeFileSync(new URL("data/posts.json", root), JSON.stringify(POSTS.slice(0, 3).map(({ slug, title, date, photo }) =>
     ({ slug, title, month: month(date), photo: photo[0] })), null, 4) + "\n");
+const map = new URL("sitemap.xml", root);
+const line = path => `  <url><loc>${SITE}/${path}</loc></url>\n`;
+writeFileSync(map, readFileSync(map, "utf8").replace(/  <url><loc>[^<]*\/blog\/[^<]*<\/loc><\/url>\n/g, "")
+    .replace(line("blog"), line("blog") + POSTS.map(post => line(`blog/${post.slug}`)).join("")));
 console.log(`${POSTS.length} posts`);

@@ -11,6 +11,7 @@
     --color-slate-900: oklch(20.8% 0.042 265.755);
     --color-white: #fff;
     --spacing: 0.25rem;
+    --container-sm: 24rem;
     --container-md: 28rem;
     --container-xl: 36rem;
     --container-3xl: 48rem;
@@ -663,6 +664,9 @@
   }
   .snap-start {
     scroll-snap-align: start;
+  }
+  .scroll-mt-\(--header-height\) {
+    scroll-margin-top: var(--header-height);
   }
   .scrollbar-none {
     scrollbar-width: none;
@@ -2220,6 +2224,69 @@
   }
   .post-body .btn {
     margin-top: calc(var(--spacing) * 10);
+  }
+  .post-body details {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .post-body summary {
+    display: inline-flex;
+    min-height: calc(var(--spacing) * 11);
+    cursor: pointer;
+    align-items: center;
+    font-family: var(--font-secondary);
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-navy);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-rust);
+    text-underline-offset: 4px;
+    &:hover {
+      @media (hover: hover) {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+  .post-body img {
+    margin-top: calc(var(--spacing) * 4);
+    height: auto;
+    max-width: 100%;
+  }
+  .flyer img {
+    width: 100%;
+    max-width: var(--container-sm);
+  }
+  .post-years {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+  }
+  .post-years a {
+    display: inline-flex;
+    min-height: calc(var(--spacing) * 11);
+    align-items: center;
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-navy);
+    background-color: var(--color-white);
+    padding-inline: calc(var(--spacing) * 4);
+    font-family: var(--font-secondary);
+    font-size: var(--text-body);
+    line-height: var(--tw-leading, var(--text-body--line-height));
+    color: var(--color-navy);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-navy);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-cream);
+      }
+    }
   }
   .legal {
     margin-inline: auto;

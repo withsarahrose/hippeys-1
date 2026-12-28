@@ -18,4 +18,10 @@
     .post-body li + li { @apply mt-1; }
     .post-body a:not(.btn) { @apply text-navy underline underline-offset-4 decoration-rust hover:decoration-2; }
     .post-body .btn { @apply mt-10; }
+    .post-body details { @apply mt-3; }
+    .post-body summary { @apply inline-flex items-center min-h-11 font-secondary font-bold text-navy underline underline-offset-4 decoration-rust cursor-pointer hover:decoration-2; }
+    .post-body img { @apply mt-4 h-auto max-w-full; }
+    .flyer img { @apply w-full max-w-sm; }
+    .post-years { @apply flex flex-wrap justify-center gap-2; }
+    .post-years a { @apply inline-flex items-center min-h-11 px-4 bg-white border border-navy font-secondary text-body text-navy hover:bg-navy hover:text-cream transition-colors; }
 }
