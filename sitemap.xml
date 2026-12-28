@@ -2,6 +2,13 @@
 <!-- Every page of the site. Add new pages here -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://denvermeats.com/</loc></url>
+  <url><loc>https://denvermeats.com/blog</loc></url>
+  <url><loc>https://denvermeats.com/blog/charcuterie-board</loc></url>
+  <url><loc>https://denvermeats.com/blog/fresh</loc></url>
+  <url><loc>https://denvermeats.com/blog/meat-sticks-3</loc></url>
+  <url><loc>https://denvermeats.com/blog/pool-party</loc></url>
+  <url><loc>https://denvermeats.com/blog/road-trip</loc></url>
+  <url><loc>https://denvermeats.com/blog/snack</loc></url>
   <url><loc>https://denvermeats.com/contact</loc></url>
   <url><loc>https://denvermeats.com/cookie-policy</loc></url>
   <url><loc>https://denvermeats.com/factory-sale</loc></url>

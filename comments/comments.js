@@ -8,7 +8,9 @@ const PAGES = {
     "meat-sticks": "Meat Sticks", "how-we-make-it": "How We Make It", "our-story": "Our Story",
     "reviews": "Reviews", "wholesale": "For Retailers", "where-to-buy": "Where to Buy", "factory-sale": "Factory Sale",
     "recipes": "Recipes", "slow-cooker-party-franks": "Slow Cooker Cranberry BBQ Franks", "hot-dog-kabobs": "Hot Dog Kabobs",
-    "game-day-board": "The Game Day Board", "faqs": "FAQs", "contact": "Contact", "service-area": "Areas We Serve",
+    "game-day-board": "The Game Day Board", "blog": "Blog", "fresh": "Blog: Fresh", "charcuterie-board": "Blog: Charcuterie Board", "meat-sticks-3": "Blog: Back to School",
+    "pool-party": "Blog: Pool Party", "road-trip": "Blog: Road Trip", "snack": "Blog: Summer Snacks",
+    "faqs": "FAQs", "contact": "Contact", "service-area": "Areas We Serve",
     "denver": "Denver", "ronks": "Ronks", "lancaster-county": "Lancaster County", "ephrata": "Ephrata",
     "cocalico": "Cocalico", "stevens": "Stevens",
     "privacy-policy": "Privacy Policy", "cookie-policy": "Cookie Policy", "terms-of-use": "Terms of Use",
@@ -16,6 +18,7 @@ const PAGES = {
 // Pages inside a folder
 const FOLDERS = {
     "recipes": ["slow-cooker-party-franks", "hot-dog-kabobs", "game-day-board"],
+    "blog": ["fresh", "charcuterie-board", "meat-sticks-3", "pool-party", "road-trip", "snack"],
     "service-area": ["denver", "ronks", "lancaster-county", "ephrata", "cocalico", "stevens"],
 };
 const addressOf = key => {

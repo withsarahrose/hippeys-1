@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:recipes": "node tools/recipes/build.mjs",
+    "build:blog": "node tools/blog/build.mjs",
     "build:css": "npx @tailwindcss/cli -i ./style.css -o ./tailwind.css",
     "watch:css": "npx @tailwindcss/cli -i ./style.css -o ./tailwind.css --watch"
   },

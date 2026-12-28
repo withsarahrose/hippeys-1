@@ -7,7 +7,8 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Menu (`MENU` lists every page), footer, and what every page shares | `js/layout.js` |
 | Google reviews box (Home, Reviews) | `js/google-reviews.js`, `css/google-reviews.css` |
 | Facebook phone (Home) | `js/facebook-phone.js`, `css/facebook-phone.css` |
-| Blog posts above the footer (every page) | `js/blog.js`, `css/blog.css` |
+| Blog: list each post, put its words in `tools/blog/posts/`, then `npm run build:blog`. Add its page to `sitemap.xml` | `tools/blog/posts.mjs`, `css/blog.css` |
+| Three newest posts above the footer (every page) | `js/blog.js` |
 | Privacy Policy, Cookie Policy, Terms of Use | `privacy-policy.html`, `cookie-policy.html`, `terms-of-use.html`, `css/legal.css` |
 | Factory sale sign-ups and contact messages (to a Google Sheet) | `signup/README.md`, `js/signup.js`, `js/contact.js` |
 | Search engines: page list, crawl rules, business details | `sitemap.xml` (add new pages here), `robots.txt`, `index.html` |
@@ -19,8 +20,8 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Review comments on the draft (on; turn off before launch) | `comments/README.md` |
 | How Cloudflare publishes the site | `wrangler.jsonc`, `.assetsignore` |
 
-The blog section is reserved for WordPress and stays hidden until `WORDPRESS` is
-set in `js/blog.js`. Add `?blog=preview` to a page address to see it.
+The blog has the 6 newest of the 68 posts on the old WordPress site. The rest are
+still to move. Keep each one's old address (`/blog/<slug>`).
 
 After changing a style or a class, rebuild `tailwind.css`:
 
