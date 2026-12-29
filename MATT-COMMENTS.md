@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 3 of 20. Next: number 8.** Number 3 is waiting for photos.
+**Done: 4 of 20. Next: number 9.** Number 3 is waiting for photos.
 
 ## Home
 
@@ -27,7 +27,8 @@ We work through them in order. His words are quoted as he typed them.
 
 - [x] **7. Step 1, the meat.** "prok and beef are sourced locally. add more cases on animation"
   - Now "Our pork and beef are sourced locally." The cart carries 6 cases instead of 2.
-- [ ] **8. Step 1, the boxes.** "add the product photos inside the boxes"
+- [x] **8. Step 1, the boxes.** "add the product photos inside the boxes"
+  - Decision: on the cart cases. Franks, ring bologna and meat sticks are on 3 of the 6. The rest say BEEF or PORK.
 - [ ] **9. Whole page.** "add a similar page for hotdogs"
 - [ ] **10. Photo of the man loading the rack.** "change to photo of when they are stuffing the bologna"
   - Needs: a stuffing photo.
