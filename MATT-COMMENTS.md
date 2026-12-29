@@ -30,6 +30,9 @@ We work through them in order. His words are quoted as he typed them.
 - [x] **8. Step 1, the boxes.** "add the product photos inside the boxes"
   - Decision: on the cart cases. Franks, ring bologna and meat sticks are on 3 of the 6. The rest say BEEF or PORK.
 - [ ] **9. Whole page.** "add a similar page for hotdogs"
+  - Checked all 68 blog posts. They say: American-raised beef and pork, family recipe, a blend of spices, no fillers, no MSG, smoked over real hickory, shipped fresh and never frozen.
+  - Posts to use: `fresh`, `the-secret-to-hippeys-...`, `msg-free`, `lets-be-frank`, `what-is-ring-bologna`.
+  - Ask Matt: how the franks are ground and mixed, what casing and whether it stays on, how they are linked and hung, how long they smoke, how they are cooled and packed, and any photos.
 - [ ] **10. Photo of the man loading the rack.** "change to photo of when they are stuffing the bologna"
   - Needs: a stuffing photo.
 - [ ] **11. Same photo.** "move photo to middle so its step 1-3"
