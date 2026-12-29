@@ -51,6 +51,7 @@ const PAGES = {
     "hot-dog-kabobs": ["juggle"],
     "game-day-board": ["sticks"],
     "how-we-make-it": ["dance"],
+    "how-we-make-franks": ["pan"],
     "our-story": ["year"],
     "where-to-buy": ["here"],
     "wholesale": ["crates"],

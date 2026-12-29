@@ -24,6 +24,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Everything else about the look | `style.css` |
 | Products, stores, reviews | `data/` |
 | Review comments on the draft (on; turn off before launch) | `comments/README.md` |
+| Matt's comments, as a checklist | `MATT-COMMENTS.md` |
 | How Cloudflare publishes the site | `wrangler.jsonc`, `.assetsignore` |
 
 All 68 posts from the old WordPress site are here, at their old addresses
