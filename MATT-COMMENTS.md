@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 5 of 20. Next: number 12.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
+**Done: 6 of 20. Next: number 14.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
 
 ## Home
 
@@ -38,8 +38,8 @@ We work through them in order. His words are quoted as he typed them.
   - Needs: a stuffing photo.
 - [ ] **11. Same photo.** "move photo to middle so its step 1-3"
   - Do it with number 10, so the order is stuffing, racks, finished. Moving it alone would put smoked rings before the racks are loaded.
-- [ ] **12. "Beef from Dillsburg, pork from Souderton" near the bottom.** "change to sourced locally"
-  - Home, Our Meats, Franks and FAQs also name Dillsburg and Souderton. To decide: change them too?
+- [x] **12. "Beef from Dillsburg, pork from Souderton" near the bottom.** "change to sourced locally"
+  - Decision: changed on every page. Home, Our Meats, Franks and FAQs now say it too.
 
 ## Reviews
 
