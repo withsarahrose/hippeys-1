@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 11 of 20. Next: number 18.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
+**Done: 12 of 20. Next: number 18.** Numbers 3, 5, 6, 10, 11, 13 and 15 are waiting for photos or an answer from Matt.
 
 ## Home
 
@@ -16,8 +16,8 @@ We work through them in order. His words are quoted as he typed them.
 
 ## Our Story
 
-- [ ] **4. Photo of three men in Hippey's caps.** "Remove person"
-  - To decide: which person. Crop the photo or use another one.
+- [x] **4. Photo of three men in Hippey's caps.** "Remove person"
+  - Decision: the man on the right is cut out. The other two are unchanged.
 - [ ] **5. Photo looking down at the cap.** "change photo"
   - Needs: a photo.
 - [ ] **6. Picnic table photo.** "a simpler photo"
