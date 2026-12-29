@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 12 of 20. Next: number 18.** Numbers 3, 5, 6, 10, 11, 13 and 15 are waiting for photos or an answer from Matt.
+**Done: 13 of 20.** Numbers 3, 5, 6, 10, 11, 13 and 15 are waiting for photos or an answer from Matt.
 
 ## Home
 
@@ -57,7 +57,7 @@ We work through them in order. His words are quoted as he typed them.
   - Ask Matt: should Bucks County be added too? He mentioned it in the December 29 meeting.
 - [x] **17. Shop Online button.** "check Shop Online to PA General Store check wording"
   - Every shop button now names PA General Store, on all pages.
-- [ ] **18. Store list.** "send matt list of stores here"
+- [x] **18. Store list.** "send matt list of stores here"
 
 ## Our Meats
 
