@@ -17,7 +17,7 @@ We work through them in order. His words are quoted as he typed them.
 ## Our Story
 
 - [x] **4. Photo of three men in Hippey's caps.** "Remove person"
-  - Decision: the man on the right is cut out. The other two are unchanged.
+  - Decision: the man on the right is cut out, and so is his hand on the middle man's shoulder. That bit of shirt is redrawn.
 - [ ] **5. Photo looking down at the cap.** "change photo"
   - Needs: a photo.
 - [ ] **6. Picnic table photo.** "a simpler photo"
