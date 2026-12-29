@@ -8,6 +8,7 @@ wrangler.jsonc
 package.json
 package-lock.json
 README.md
+MATT-COMMENTS.md
 comments/README.md
 comments/worker.js
 signup
