@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 4 of 20. Next: number 9.** Number 3 is waiting for photos.
+**Done: 5 of 20. Next: number 12.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
 
 ## Home
 
@@ -29,13 +29,15 @@ We work through them in order. His words are quoted as he typed them.
   - Now "Our pork and beef are sourced locally." The cart carries 6 cases instead of 2.
 - [x] **8. Step 1, the boxes.** "add the product photos inside the boxes"
   - Decision: on the cart cases. Franks, ring bologna and meat sticks are on 3 of the 6. The rest say BEEF or PORK.
-- [ ] **9. Whole page.** "add a similar page for hotdogs"
+- [x] **9. Whole page.** "add a similar page for hotdogs"
+  - Built `how-we-make-franks.html` with 3 steps, using only what the blog and site already say. Add more steps when Matt answers.
   - Checked all 68 blog posts. They say: American-raised beef and pork, family recipe, a blend of spices, no fillers, no MSG, smoked over real hickory, shipped fresh and never frozen.
   - Posts to use: `fresh`, `the-secret-to-hippeys-...`, `msg-free`, `lets-be-frank`, `what-is-ring-bologna`.
   - Ask Matt: how the franks are ground and mixed, what casing and whether it stays on, how they are linked and hung, how long they smoke, how they are cooled and packed, and any photos.
 - [ ] **10. Photo of the man loading the rack.** "change to photo of when they are stuffing the bologna"
   - Needs: a stuffing photo.
 - [ ] **11. Same photo.** "move photo to middle so its step 1-3"
+  - Do it with number 10, so the order is stuffing, racks, finished. Moving it alone would put smoked rings before the racks are loaded.
 - [ ] **12. "Beef from Dillsburg, pork from Souderton" near the bottom.** "change to sourced locally"
   - Home, Our Meats, Franks and FAQs also name Dillsburg and Souderton. To decide: change them too?
 

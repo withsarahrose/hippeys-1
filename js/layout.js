@@ -10,7 +10,7 @@ const MENU = [
     ["/recipes", "Recipes"],
     ["/blog", "Blog"],
     ["/where-to-buy", "Where to Buy", [["/factory-sale", "Factory Sale"]]],
-    ["/how-we-make-it", "How We Make It"],
+    ["/how-we-make-it", "How We Make It", [["/how-we-make-franks", "How We Make Franks"]]],
     ["/our-story", "Our Story", [["/reviews", "Reviews"]]],
     ["/wholesale", "For Retailers"],
     ["/faqs", "FAQs"],

@@ -378,6 +378,9 @@
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
   }
+  .mb-6\! {
+    margin-bottom: calc(var(--spacing) * 6) !important;
+  }
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
@@ -936,6 +939,9 @@
   .object-cover {
     object-fit: cover;
   }
+  .object-\[50\%_30\%\] {
+    object-position: 50% 30%;
+  }
   .object-\[64\%_30\%\] {
     object-position: 64% 30%;
   }
@@ -1449,6 +1455,9 @@
     .md\:mb-6 {
       margin-bottom: calc(var(--spacing) * 6);
     }
+    .md\:mb-8\! {
+      margin-bottom: calc(var(--spacing) * 8) !important;
+    }
     .md\:block {
       display: block;
     }
@@ -1457,6 +1466,9 @@
     }
     .md\:hidden {
       display: none;
+    }
+    .md\:aspect-\[2\/1\] {
+      aspect-ratio: 2/1;
     }
     .md\:aspect-square {
       aspect-ratio: 1 / 1;

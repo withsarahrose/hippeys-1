@@ -6,7 +6,7 @@ const API = "/api/comments";
 const page = (/^\/blog\/./.test(location.pathname) ? "blog-" : "") + (location.pathname.split("/").pop().replace(/\.html$/, "") || "index");
 const PAGES = {
     "index": "Home", "products": "Our Meats", "ring-bologna": "Ring Bologna", "franks": "Franks",
-    "meat-sticks": "Meat Sticks", "how-we-make-it": "How We Make It", "our-story": "Our Story",
+    "meat-sticks": "Meat Sticks", "how-we-make-it": "How We Make It", "how-we-make-franks": "How We Make Franks", "our-story": "Our Story",
     "reviews": "Reviews", "wholesale": "For Retailers", "where-to-buy": "Where to Buy", "factory-sale": "Factory Sale",
     "recipes": "Recipes", "slow-cooker-party-franks": "Slow Cooker Cranberry BBQ Franks", "hot-dog-kabobs": "Hot Dog Kabobs",
     "game-day-board": "The Game Day Board", "blog": "Blog", "faqs": "FAQs", "contact": "Contact", "service-area": "Areas We Serve",
