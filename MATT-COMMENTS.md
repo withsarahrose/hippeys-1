@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 6 of 20. Next: number 14.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
+**Done: 7 of 20. Next: number 16.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
 
 ## Home
 
@@ -45,8 +45,8 @@ We work through them in order. His words are quoted as he typed them.
 
 - [ ] **13. Top section.** "Make post to get photos of people eating hippeys, then add photos to page"
   - Needs: a social post first, then the photos people send.
-- [ ] **14. "Good meat. Good words." heading.** "Change to Great Meat, Nice Words"
-  - Home uses the same line. Check it too.
+- [x] **14. "Good meat. Good words." heading.** "Change to Great Meat, Nice Words"
+  - Decision: changed on Reviews and Home.
 - [ ] **15. Top section.** "add fun photos"
   - Goes with number 13.
 
