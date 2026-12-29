@@ -44,7 +44,7 @@ We work through them in order. His words are quoted as he typed them.
 ## Reviews
 
 - [ ] **13. Top section.** "Make post to get photos of people eating hippeys, then add photos to page"
-  - Needs: a social post first, then the photos people send.
+  - The post is done. Needs: the photos people send.
 - [x] **14. "Good meat. Good words." heading.** "Change to Great Meat, Nice Words"
   - Changed on Reviews and Home.
 - [ ] **15. Top section.** "add fun photos"
