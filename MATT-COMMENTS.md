@@ -3,14 +3,14 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 1 of 20. Next: number 2.**
+**Done: 2 of 20. Next: number 3.**
 
 ## Home
 
 - [x] **1. "The meats" heading.** "Capitalize"
   - Decision: all caps, THE MEATS.
-- [ ] **2. Top section, behind the food photo.** "Change gradient background to something else"
-  - To decide: what goes there instead.
+- [x] **2. Top section, behind the food photo.** "Change gradient background to something else"
+  - Decision: a solid navy circle.
 - [ ] **3. "How we make it" card.** "Change factory photos to the latest ones."
   - Needs: the latest factory photos.
 
