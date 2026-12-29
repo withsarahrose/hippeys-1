@@ -121,8 +121,18 @@ function createReviewCard(review) {
         .toUpperCase();
 
     // Insert review data
-    card.querySelector("[data-name]").textContent =
-        name;
+    const nameBox = card.querySelector("[data-name]");
+
+    // A review from an article links to it
+    if (review.link) {
+        const link = document.createElement("a");
+        link.href = review.link;
+        link.className = "underline underline-offset-4 decoration-rust";
+        link.textContent = name;
+        nameBox.append(link);
+    } else {
+        nameBox.textContent = name;
+    }
 
     card.querySelector("[data-review]").textContent =
         review.review || "";

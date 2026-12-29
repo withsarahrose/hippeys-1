@@ -75,7 +75,7 @@ POSTS.forEach((post, i) => {
                         </div>
                         <div class="post-body">
                             ${indent(readFileSync(new URL(`posts/${post.slug}.html`, import.meta.url), "utf8"), 28)}
-                            <a href="https://pageneralstore.com/collections/hippeys-meats" class="btn btn-nav"><span>Shop online</span></a>
+                            <a href="https://pageneralstore.com/collections/hippeys-meats" class="btn btn-nav"><span>Shop at PA General Store</span></a>
                         </div>
                     </div>
                     <aside class="side side-more" aria-labelledby="more-posts">

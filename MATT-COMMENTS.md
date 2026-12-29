@@ -3,7 +3,7 @@
 The 20 open review comments Matt left on the draft on December 29, 2026.
 We work through them in order. His words are quoted as he typed them.
 
-**Done: 6 of 20. Next: number 14.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
+**Done: 11 of 20. Next: number 18.** Numbers 3, 4, 5, 6, 10 and 11 are waiting for photos or an answer from Matt.
 
 ## Home
 
@@ -45,24 +45,26 @@ We work through them in order. His words are quoted as he typed them.
 
 - [ ] **13. Top section.** "Make post to get photos of people eating hippeys, then add photos to page"
   - Needs: a social post first, then the photos people send.
-- [ ] **14. "Good meat. Good words." heading.** "Change to Great Meat, Nice Words"
-  - Home uses the same line. Check it too.
+- [x] **14. "Good meat. Good words." heading.** "Change to Great Meat, Nice Words"
+  - Changed on Reviews and Home.
 - [ ] **15. Top section.** "add fun photos"
   - Goes with number 13.
 
 ## Where to Buy
 
-- [ ] **16. Areas we serve.** "Add Berk's county, lebanon county, Leigh High,"
-  - To confirm: "Leigh High" is probably Lehigh.
-- [ ] **17. Shop Online button.** "check Shop Online to PA General Store check wording"
+- [x] **16. Areas we serve.** "Add Berk's county, lebanon county, Leigh High,"
+  - Added Berks, Lebanon and Lehigh to Where to Buy and Areas We Serve. Each opens the store finder.
+  - Ask Matt: should Bucks County be added too? He mentioned it in the December 29 meeting.
+- [x] **17. Shop Online button.** "check Shop Online to PA General Store check wording"
+  - Every shop button now names PA General Store, on all pages.
 - [ ] **18. Store list.** "send matt list of stores here"
 
 ## Our Meats
 
-- [ ] **19. Fine Ground Ring Bologna.** "Remove fine ground ring"
-  - Also on Home, Ring Bologna, Contact and in `data/products.json`.
+- [x] **19. Fine Ground Ring Bologna.** "Remove fine ground ring"
+  - Removed from Our Meats, Home, Ring Bologna, Contact and `data/products.json`. The photo file is kept.
 
 ## Franks
 
-- [ ] **20. The Daily Meal ranking.** "add link to all mentions of article"
-  - Needs: the article's address.
+- [x] **20. The Daily Meal ranking.** "add link to all mentions of article"
+  - Every mention links to the July 2025 ranking: https://www.thedailymeal.com/1916169/cheese-stuffed-hot-dogs-ranked/

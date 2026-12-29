@@ -31,7 +31,7 @@ const menuUnder = pages => {
 const menuList = () => MENU.map(([href, name, under]) =>
     `<li>${menuLink([href, name], "menu-link")}${under ? menuUnder(under) : ""}</li>`).join("");
 
-// Where shoppers order. Every "Shop online" button in this file uses it
+// Where shoppers order. Every PA General Store button in this file uses it
 const SHOP = "https://pageneralstore.com/collections/hippeys-meats";
 // Under every page: one way for businesses, one for shoppers. Contact, For Retailers (it ends with the same) and the legal pages skip it
 const waysOut = () => /\/(contact|wholesale|privacy-policy|cookie-policy|terms[^/]*)(\.html)?$/.test(location.pathname) ? "" : `
@@ -84,7 +84,7 @@ class MainLayout extends HTMLElement {
                             <span>Contact Us</span>
                         </a>
                         <a href="${SHOP}" class="bar-way btn btn-nav min-h-11 max-[22rem]:w-22 px-3 xs:px-5 lg:px-4 xl:px-6 py-2 text-small lg:text-body lg:whitespace-nowrap">
-                            <span>Shop Online</span>
+                            <span>PA General <br class="md:hidden">Store</span>
                         </a>
                         <button type="button" id="menu-open"
                             aria-haspopup="dialog" aria-controls="menu"
@@ -122,7 +122,7 @@ class MainLayout extends HTMLElement {
                         <nav aria-label="All pages" class="px-6 pb-6">
                             <ul class="menu-list">${menuList()}</ul>
                             <a href="/contact.html" class="btn btn-accent w-full mt-6"><span>Contact us</span></a>
-                            <a href="${SHOP}" class="btn btn-nav w-full mt-4"><span>Shop online</span></a>
+                            <a href="${SHOP}" class="btn btn-nav w-full mt-4"><span>Shop at PA General Store</span></a>
                             <a href="tel:+17173366577" class="side-link mt-3">Call 717-336-6577</a>
                         </nav>
                         <div class="menu-scene" aria-hidden="true">
