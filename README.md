@@ -9,7 +9,7 @@ Plain HTML pages, with shared parts in `js/` and styles built by Tailwind.
 | Facebook phone (Home) | `js/facebook-phone.js`, `css/facebook-phone.css` |
 | Blog: list each post, put its words in `tools/blog/posts/`, then `npm run build:blog`. | `tools/blog/posts.mjs`, `css/blog.css` |
 | Three newest posts above the footer (every page but Home) | `js/blog.js` |
-| Main buttons: Contact us (rust, businesses) and Shop online (navy, PA General Store) | Header, menu and the strip under every page: `js/layout.js`. Home: `index.html`. Look: `css/sides.css` |
+| Main buttons: Contact us (rust, businesses) and Shop at PA General Store (navy) | Header, menu and the strip under every page: `js/layout.js`. Home: `index.html`. Look: `css/sides.css` |
 | Phone with the blog and recipes (Home) | `js/blog-phone.js`, `css/blog-phone.css` |
 | Columns beside blog posts and recipes | `tools/blog/build.mjs`, `tools/recipes/build.mjs`, `css/sides.css` |
 | Privacy Policy, Cookie Policy, Terms of Use | `privacy-policy.html`, `cookie-policy.html`, `terms-of-use.html`, `css/legal.css` |

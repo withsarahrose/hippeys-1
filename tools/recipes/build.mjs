@@ -142,7 +142,7 @@ for (const r of starred) {
                     <aside class="side side-about" aria-labelledby="pick-up">
                         <h2 id="pick-up">Pick up the Hippey’s first</h2>
                         <img src="/assets/products/${pack}.webp" alt="Hippey’s ${meat}" width="${w}" height="${h}" loading="lazy" class="max-h-48 w-auto max-w-full object-contain">
-                        <a href="https://pageneralstore.com/collections/hippeys-meats" class="btn btn-nav mt-4"><span>Shop online</span></a>
+                        <a href="https://pageneralstore.com/collections/hippeys-meats" class="btn btn-nav mt-4"><span>Shop at PA General Store</span></a>
                         <p class="mt-2 side-links"><a href="/where-to-buy.html" class="side-link">Find a store</a> <a href="${link}" class="side-link">See the ${meat.toLowerCase()}</a></p>
                     </aside>
                 </div>

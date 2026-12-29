@@ -28,7 +28,7 @@
 
     .side-photo { @apply w-full max-w-sm aspect-[3/2] object-cover mb-4; }
 
-    /* The two main actions. Rust is always "Contact us", for businesses. Navy is always "Shop online", for home */
+    /* The two main actions. Rust is always "Contact us", for businesses. Navy is always PA General Store, for home */
     .two-ways { @apply grid grid-cols-2 max-[22rem]:grid-cols-1 gap-x-5 gap-y-4 w-full max-w-md mt-3; }
     .quiet .bar-way { display: none; } /* js/layout.js: Home's own buttons are on screen */
     .two-ways > p, .two-ways .btn { @apply w-full; }

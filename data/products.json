@@ -3,7 +3,6 @@
     {"id": "ring-honey", "name": "Honey Ring Bologna", "page": "ring-bologna", "line": "A sweeter, smoky ring.", "width": 210, "height": 442},
     {"id": "ring-garlic", "name": "Garlic Ring Bologna", "page": "ring-bologna", "line": "More garlic. That’s it.", "width": 505, "height": 860},
     {"id": "ring-jalapeno", "name": "Jalapeño & Cheese Ring Bologna", "page": "ring-bologna", "line": "A little heat, a lot of cheese.", "width": 557, "height": 860},
-    {"id": "ring-fine-ground", "name": "Fine Ground Ring Bologna", "page": "ring-bologna", "line": "Ground finer, for a smoother slice.", "width": 560, "height": 860},
     {"id": "franks-original", "name": "Original Franks", "page": "franks", "line": "Beef and pork, the classic.", "width": 800, "height": 582},
     {"id": "franks-all-beef", "name": "All Beef Franks", "page": "franks", "line": "Just beef.", "width": 800, "height": 502},
     {"id": "franks-chili-cheese", "name": "Chili Cheese Franks", "page": "franks", "line": "The #1. Chili seasoning and real cheese in every bite.", "width": 800, "height": 707},
